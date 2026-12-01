@@ -1,0 +1,2184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WILDRUN — Pixel Wilderness</title>
+<style>
+:root{color-scheme:dark;--cream:#fff0bd;--lime:#b9df7b;--panel:#172c27eF;--edge:#82966b}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b24;color:var(--cream);font-family:ui-monospace,"Courier New",monospace;overscroll-behavior:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;cursor:crosshair;touch-action:none}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:2px 2px #14231c,0 0 7px #14231c}
+.brand{position:absolute;top:15px;left:18px;font-size:21px;font-weight:1000;letter-spacing:3px}.brand span{color:#a7db83}.brand small{display:block;color:#cad9b2;font-size:8px;letter-spacing:2px}
+.stats{position:absolute;top:14px;right:16px;display:flex;gap:7px}.stat{min-width:76px;padding:7px 9px;border:2px solid var(--edge);background:var(--panel);box-shadow:3px 3px #091512}.stat small{display:block;font-size:8px;color:#c1d19e}.stat b{font-size:15px;color:#fff0bd}
+.objective{position:absolute;top:76px;left:18px;max-width:225px;padding:9px 11px;background:var(--panel);border-left:4px solid var(--lime);font-size:9px;line-height:1.55}.objective b{display:block;color:#e7edb4}
+.bottom{position:absolute;bottom:15px;left:16px;padding:8px 10px;border:2px solid #718a65;background:var(--panel);font-size:9px;line-height:1.75}.bottom b{color:#ffe7a0}
+.rightbottom{position:absolute;right:16px;bottom:15px;width:175px;padding:9px 11px;border:2px solid #718a65;background:var(--panel);font-size:9px}.bar{height:7px;margin:5px 0 7px;border:1px solid #82966b;background:#304238}.fill{height:100%;width:100%;background:#b9df7b;transition:width .12s}
+.hotbar{position:absolute;left:50%;bottom:16px;display:flex;gap:4px;transform:translateX(-50%);pointer-events:auto}
+.hot-slot{position:relative;width:45px;height:45px;display:grid;place-items:center;border:2px solid #718a65;background:#172c27eF;font-size:20px;cursor:pointer}
+.hot-slot.active{border-color:#ffe69a;box-shadow:0 0 0 2px #ffe69a77}.hot-slot small{position:absolute;right:2px;bottom:0;font-size:8px;color:#fff4c9}
+.charge{position:absolute;left:50%;bottom:70px;width:190px;padding:6px 8px;transform:translateX(-50%);border:1px solid #82966b;background:var(--panel);font-size:8px;opacity:0;transition:opacity .1s}
+.charge.active{opacity:1}.charge .bar{margin:4px 0 0}.charge .fill{background:#ffdc7f}
+.hudtools{position:absolute;top:112px;right:16px;display:flex;gap:6px;pointer-events:auto}.hudtools .hidden{display:none}.hudtools button,.maplist button,.homeactions button{padding:7px 9px;border:1px solid #82966b;background:#203d32;color:#fff0bd;font:9px ui-monospace,monospace;cursor:pointer}.hudtools button:hover,.maplist button:hover,.homeactions button:hover{background:#3d624b}
+.maplayout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(170px,.8fr);gap:12px;align-items:start}.mapcanvas{width:100%;aspect-ratio:1.35;border:2px solid #82966b;background:#0d211d;image-rendering:pixelated}.maplist{max-height:52vh;overflow:auto}.maplist h3{margin:4px 0 8px;color:#ffe7a1;font-size:12px}.maplist p{padding:8px;margin:6px 0;background:#10251f;font-size:9px}.maplist button{width:100%;margin-top:5px;text-align:left}.homeactions{display:flex;gap:8px;margin:12px 0}.homeactions .hidden{display:none}.homegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.homecard{padding:10px;border:1px solid #637b59;background:#10251f;font-size:10px;line-height:1.5}.homecard b{display:block;color:#ffe7a1}.homecard button{width:100%;margin-top:8px;padding:7px;background:#b9dc7c;color:#17241b;border:0;font:900 9px ui-monospace,monospace;cursor:pointer}.homecard button:disabled{opacity:.45}
+.map-panel{width:min(980px,calc(100% - 24px))}
+.shopcards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:15px 0}.shopcard{padding:10px;border:1px solid #637b59;background:#10251f;font-size:10px;line-height:1.55}.shopcard b{color:#ffe7a1}.shopcard button{width:100%;margin-top:8px;padding:8px;border:0;background:#b9dc7c;color:#17241b;font:900 10px ui-monospace,monospace;cursor:pointer}.shopcard button:disabled{opacity:.45;cursor:default}.shopbuttons{display:flex;gap:6px}.shopbuttons button{padding:7px;background:#a98ad1;color:#1b1724;border:1px solid #dfcbff;font:900 9px ui-monospace,monospace;cursor:pointer}.invitem button{margin-top:6px;padding:5px;border:0;background:#637b54;color:#fff;font:8px ui-monospace,monospace;cursor:pointer}
+.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.skillcard{padding:10px;background:#10251f;border:1px solid #637b59;font-size:9px;line-height:1.5}.skillcard b{display:block;color:#ffe7a1;font-size:10px}.skillcard button{width:100%;margin-top:8px;padding:7px;border:0;background:#b9dc7c;color:#17241b;font:900 9px ui-monospace,monospace;cursor:pointer}.skillcard button:disabled{opacity:.45;cursor:default}
+.cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:19px;color:#fff3c9}.toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);max-width:80vw;text-align:center;color:#fff0a6;font-weight:bold;font-size:13px;opacity:0;transition:opacity .15s,top .15s}.toast.show{top:22%;opacity:1}.healthfill{background:#d76559}
+.overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#0b1c19d9;backdrop-filter:blur(2px)}.overlay.hidden{display:none}
+.panel{width:min(590px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:24px;border:4px solid #899a70;background:#1b3730;box-shadow:8px 8px #08130f}
+.eyebrow{font-size:9px;letter-spacing:3px;color:#b8dc8f}.panel h1{margin:12px 0;font-size:clamp(44px,9vw,68px);line-height:.82;letter-spacing:-4px;color:#fff0c8}.panel h1 span{color:#a9d77f}.panel p{font-size:11px;line-height:1.75;color:#d0dabc}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:15px 0}.keys div{padding:8px;background:#10251f;border:1px solid #5e7758;font-size:9px}.keys b{color:#ffe5a0}
+.action{width:100%;padding:13px;border:0;background:#b9dc7c;color:#17241b;box-shadow:4px 4px #637b4c;font:900 12px ui-monospace,"Courier New",monospace;letter-spacing:2px;cursor:pointer}.action:hover{background:#d2ec9c}
+.tiny{text-align:center;font-size:8px!important;color:#9fb293!important}
+.invhead{display:flex;justify-content:space-between;align-items:center}.invhead h2{margin:0;font-size:23px}.close{padding:7px 9px;background:#536b49;border:1px solid #9cac7c;color:#fff;font:10px ui-monospace,monospace;cursor:pointer}
+.tabs{display:flex;gap:5px;margin:14px 0}.tabs button{flex:1;padding:8px;border:1px solid #82966b;background:#294438;color:#e0e7ca;font:10px ui-monospace,monospace;cursor:pointer}.tabs button.active{background:#b8d77b;color:#17241a}
+.invgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.invitem{min-height:77px;padding:7px;text-align:center;border:1px solid #637b59;background:#10251f;font-size:9px}.invitem .emoji{display:block;font-size:22px}.invitem b{display:block;margin:4px 0;color:#ffe7a1}.fishrow{display:flex;justify-content:space-between;gap:8px;padding:8px;margin:5px 0;background:#10251f;border:1px solid #526c50;font-size:10px}.fishrow b{color:#f1db95}.sellrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:10px;background:#10251f;font-size:10px}.sellrow button{padding:9px 12px;border:0;background:#badb7b;color:#17241a;font:900 10px ui-monospace,monospace;cursor:pointer}.sellrow button:disabled{opacity:.45;cursor:default}
+#fatal{display:none;position:fixed;z-index:30;inset:0;place-items:center;padding:24px;background:#102019;color:#fff0bd;text-align:center;font:14px ui-monospace,monospace}
+@media(max-width:600px){.brand{top:9px;left:9px;font-size:16px}.brand small{display:none}.stats{top:9px;right:8px;gap:4px}.stat{min-width:53px;padding:5px}.stat small{font-size:6px}.stat b{font-size:12px}.objective{top:56px;left:9px;max-width:175px;font-size:8px}.bottom{left:8px;bottom:8px;font-size:8px}.rightbottom{right:8px;bottom:8px;width:140px;padding:7px;font-size:8px}.invgrid{grid-template-columns:repeat(3,1fr)}.hudtools{top:97px;right:8px}.maplayout{grid-template-columns:1fr}.map-panel{max-height:92vh;padding:14px}.maplist{max-height:24vh}.homegrid{grid-template-columns:1fr}}
+.settingslist{display:grid;gap:12px;margin-top:16px}.settingslist label{display:flex;align-items:center;justify-content:space-between;padding:10px;background:#10251f;font-size:11px}.settingslist input{accent-color:#b9dc7c}.weather-rain{color:#8ed8eb}.weather-fog{color:#d7e2c4}.overlay .panel{transform:scale(var(--ui-scale,1))}
+button{touch-action:manipulation}
+.touch-controls{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+.touch-move,.touch-actions{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));pointer-events:auto}
+.touch-move{left:calc(12px + env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center;gap:7px}
+.touch-modes{display:flex;gap:5px}
+.touch-stick{position:relative;width:116px;height:116px;border:2px solid #d5e6ae88;border-radius:50%;background:#10251f88;touch-action:none}
+.touch-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;border:2px solid #fff0bd;background:#94b66bba;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.touch-actions{right:calc(12px + env(safe-area-inset-right));display:grid;grid-template-columns:repeat(2,58px);gap:7px}
+.touch-controls button{min-width:52px;min-height:50px;padding:5px;border:2px solid #d6e5ad;background:#1a342cdc;color:#fff0bd;box-shadow:2px 2px #07110e;font:900 9px ui-monospace,monospace;touch-action:none;user-select:none;-webkit-user-select:none}
+.touch-controls button:active,.touch-controls button.active{background:#91b765;color:#14251b}
+.touch-controls #touchCast{background:#b9dc7c;color:#17241b}
+@media(max-width:760px),(pointer:coarse){
+  .touch-controls{display:flex}
+  .stats{top:48px;left:8px;right:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  .stat{min-width:0;padding:4px 3px;text-align:center}
+  .stat small{font-size:clamp(5px,1.5vw,7px);white-space:nowrap;overflow:hidden}
+  .stat b{display:block;font-size:clamp(9px,2.4vw,12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand{top:8px;left:9px;font-size:15px}
+  .brand small{display:none}
+  .objective{top:89px;left:8px;max-width:min(48vw,190px);padding:7px 8px;font-size:8px}
+  .hudtools{top:91px;right:8px;left:auto;gap:4px;max-width:50vw;flex-wrap:wrap;justify-content:flex-end}
+  .hudtools button{min-height:40px;padding:7px 6px;font-size:8px}
+  .bottom{display:none}
+  .rightbottom{top:151px;right:8px;bottom:auto;width:150px;padding:7px;font-size:8px}
+  .hotbar{bottom:calc(166px + env(safe-area-inset-bottom));gap:3px}
+  .hot-slot{width:40px;height:42px;font-size:18px}
+  .charge{bottom:66px}
+  .panel{width:calc(100% - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:16px}
+  .invhead{gap:8px;align-items:flex-start}
+  .invhead h2{font-size:clamp(16px,5vw,22px)}
+  .shopbuttons{flex-wrap:wrap;justify-content:flex-end}
+  .shopbuttons button,.close,.tabs button{min-height:42px}
+  .maplayout{grid-template-columns:1fr}
+  .map-panel{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:12px}
+  .maplist{max-height:24vh}
+  .mapcanvas{aspect-ratio:1.15}
+  .shopcards,.skillgrid{grid-template-columns:1fr}
+  .homegrid{grid-template-columns:1fr}
+  .invgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tabs{gap:3px}
+  .tabs button{padding:6px 3px;font-size:9px}
+  .toast{top:29%;font-size:11px}
+  .toast.show{top:27%}
+}
+@media(max-width:420px){
+  .objective{max-width:42vw;font-size:7px}
+  .hudtools{max-width:52vw}
+  .hudtools button{min-height:38px;padding:6px 4px;font-size:7px}
+  .rightbottom{top:155px;width:132px}
+  .touch-actions{grid-template-columns:repeat(2,54px);gap:5px}
+  .touch-controls button{min-width:50px;min-height:48px;font-size:8px}
+  .touch-stick{width:104px;height:104px}
+  .touch-knob{width:44px;height:44px}
+  .hot-slot{width:36px;height:40px}
+  .hot-slot small{font-size:7px}
+}
+.touch-help{display:none}
+body.touch-mode .touch-controls{display:flex}
+body.touch-mode .desktop-help{display:none}
+body.touch-mode .touch-help{display:grid}
+@media(max-height:500px) and (orientation:landscape){
+  .touch-move,.touch-actions{bottom:calc(6px + env(safe-area-inset-bottom))}
+  .touch-stick{width:82px;height:82px}
+  .touch-knob{width:38px;height:38px}
+  .touch-actions{grid-template-columns:repeat(2,52px);gap:4px}
+  .touch-controls button{min-height:42px}
+  .rightbottom{top:auto;bottom:54px}
+  .objective{top:82px}
+  .hudtools{top:83px}
+  .hotbar{bottom:calc(140px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+  .hot-slot{width:34px;height:36px}
+}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <div class="brand">WILD<span>RUN</span><small>OPEN WORLD / FISHING & FIELDCRAFT</small></div>
+  <div class="stats">
+    <div class="stat"><small>WALLET</small><b id="money">$0</b></div>
+    <div class="stat"><small>FISH CAUGHT</small><b id="fishcount">0</b></div>
+    <div class="stat"><small>BEST CATCH</small><b id="bestcatch">—</b></div>
+    <div class="stat"><small>LOCAL TIME</small><b id="timeOfDay">08:00</b></div>
+    <div class="stat"><small>SEASON / WEATHER</small><b id="weatherInfo">Spring · Clear</b></div>
+  </div>
+  <div class="objective"><b id="objectiveTitle">WILDERNESS GUIDE</b><span id="objectiveText">Find a pond, lake, or river. Cast into the water.</span></div>
+  <div class="hudtools"><button id="mapButton" title="Open the exploration map (M)">MAP [M]</button><button id="journalButton" title="Daily work and fish guide (J)">JOURNAL [J]</button><button id="settingsButton" title="Settings (O)">SETTINGS [O]</button><button id="homeButton" title="Cabin upgrades (H)" class="hidden">CABIN [H]</button></div>
+  <div class="cross">+</div><div class="toast" id="toast"></div>
+  <div class="bottom"><b>WASD</b> move &nbsp; <b>SHIFT</b> run &nbsp; <b>CTRL</b> crouch<br><b>SPACE</b> jump / brace &nbsp; <b>MOUSE</b> look<br><b>1–5</b> select item &nbsp; <b>HOLD CLICK</b> charge cast<br><b>E</b> interact &nbsp; <b>I</b> pack &nbsp; <b>M</b> map &nbsp; <b>J</b> journal &nbsp; <b>O</b> settings</div>
+  <div class="rightbottom">HEALTH<div class="bar"><div class="fill healthfill" id="health"></div></div><span id="healthText">100 / 100</span><br>STAMINA<div class="bar"><div class="fill" id="stamina"></div></div><span id="rodstatus">🎣 Rod ready</span><div class="bar"><div class="fill" id="linefill"></div></div><span id="reelstatus">Ready to cast</span></div>
+  <div class="charge" id="castCharge">CAST POWER<div class="bar"><div class="fill" id="castPowerFill"></div></div></div>
+  <div class="hotbar" id="hotbar"></div>
+  <div class="touch-controls" id="touchControls" aria-hidden="true">
+    <div class="touch-move">
+      <div class="touch-stick" id="touchStick" role="application" aria-label="Movement joystick"><div class="touch-knob" id="touchKnob"></div></div>
+      <div class="touch-modes">
+        <button id="touchRun" type="button" aria-pressed="false">RUN</button>
+        <button id="touchCrouch" type="button" aria-pressed="false">CROUCH</button>
+      </div>
+    </div>
+    <div class="touch-actions">
+      <button id="touchInteract" type="button" aria-label="Interact">USE</button>
+      <button id="touchJump" type="button" aria-label="Jump or brace">JUMP<br>BRACE</button>
+      <button id="touchCast" type="button" aria-label="Hold to cast, tap to hook or reel">CAST<br>HOOK</button>
+      <button id="touchPack" type="button" aria-label="Open inventory">PACK</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="intro"><div class="panel">
+  <div class="eyebrow">A LITTLE PIXEL-WORLD ADVENTURE</div><h1>WILD<br><span>RUN.</span></h1>
+  <p>Wander an endless, gently changing wilderness, visit your cabin and the trading post, and fish at your own pace. Your discoveries and location save automatically. Seasons and weather change the world; open your journal for daily fishing contracts and species notes.</p>
+  <div class="keys desktop-help"><div><b>W A S D</b> · Walk</div><div><b>SHIFT</b> · Run</div><div><b>CTRL</b> · Crouch</div><div><b>SPACE</b> · Jump</div><div><b>CLICK</b> · Cast / hook / reel</div><div><b>1–5 / E</b> · Select / use</div></div>
+  <div class="keys touch-help"><div><b>LEFT STICK</b> · Move</div><div><b>DRAG WORLD</b> · Look</div><div><b>RUN / CROUCH</b> · Toggle movement</div><div><b>JUMP / BRACE</b> · Jump or boss move</div><div><b>HOLD CAST</b> · Cast farther</div><div><b>USE / PACK</b> · Interact / inventory</div></div>
+  <button class="action" id="start">ENTER THE WILDERNESS</button><p class="tiny">PROCEDURAL 3D · PIXELATED RENDERING · FISHING & TRADING</p>
+</div></div>
+<div class="overlay hidden" id="shop"><div class="panel">
+  <div class="invhead"><h2>🪵 WAYFARER'S TRADING POST</h2><div class="shopbuttons"><button id="openSuperShop">SUPER SHOP</button><button id="openSkills">SKILLS</button><button class="close" id="closeShop">CLOSE [E]</button></div></div>
+  <p>Trade a little coin for supplies. Your wallet: <b id="shopMoney">$0</b></p>
+  <div class="shopcards" id="shopCards"></div>
+  <p class="tiny">Catch fish and sell them from your field pack to earn more.</p>
+</div></div>
+<div class="overlay hidden" id="superShop"><div class="panel">
+  <div class="invhead"><h2>⚡ WILDRUN OUTFITTERS</h2><button class="close" id="closeSuperShop">CLOSE [E]</button></div>
+  <p>Experimental wilderness tech. Equip gear for movement, stamina, and exploration bonuses.</p>
+  <div class="shopcards" id="superShopCards"></div>
+  <p class="tiny">The Trailblade is a field tool: it improves wood gathering. No wildlife combat.</p>
+</div></div>
+<div class="overlay hidden" id="skills"><div class="panel">
+  <div class="invhead"><h2>🌿 FIELD SKILL TREE</h2><button class="close" id="closeSkills">CLOSE</button></div>
+  <p>Skill points: <b id="skillPoints">0</b> · Earn one with every fish landed.</p>
+  <div class="skillgrid" id="skillGrid"></div>
+</div></div>
+<div class="overlay hidden" id="inventory"><div class="panel">
+  <div class="invhead"><h2>🎒 FIELD PACK</h2><div class="shopbuttons"><button id="inventorySkills">SKILL TREE</button><button class="close" id="closeInv">CLOSE [I]</button></div></div>
+  <div class="tabs"><button class="active" data-tab="items">SUPPLIES</button><button data-tab="gear">RODS & GEAR</button><button data-tab="fish">FISH LOG</button></div>
+  <div id="invcontent"></div>
+  <div class="sellrow"><span id="sellvalue">Fish sale value: $0</span><button id="sellfish" disabled>SELL ALL FISH</button></div>
+</div></div>
+<div class="overlay hidden" id="mapOverlay"><div class="panel map-panel">
+  <div class="invhead"><h2>🧭 WILDERNESS MAP</h2><button class="close" id="closeMap">CLOSE [M]</button></div>
+  <p>New 48m regions appear as you explore. Discover landmarks on foot, then set a waypoint to guide your hike.</p>
+  <div class="maplayout"><canvas class="mapcanvas" id="worldMap" width="720" height="520"></canvas><div class="maplist" id="mapList"></div></div>
+</div></div>
+<div class="overlay hidden" id="homePanel"><div class="panel">
+  <div class="invhead"><h2>🏡 CABIN IMPROVEMENTS</h2><button class="close" id="closeHome">CLOSE [H]</button></div>
+  <p>Your home is a safe place to rest, decorate, and turn fishing trophies into lasting keepsakes. Wallet: <b id="homeMoney">$0</b></p>
+  <div class="homeactions"><button id="restAtHome">SLEEP UNTIL DAWN</button><button id="gardenHarvest" class="hidden">HARVEST GARDEN</button></div>
+  <h3>HOME PROGRESSION</h3><div id="homeProgress" class="homecard"></div>
+  <h3>PRESTIGE</h3><div id="prestigeProgress" class="homecard"></div>
+  <h3>UPGRADES</h3><div class="homegrid" id="homeUpgrades"></div>
+  <h3>DECOR THEMES</h3><div class="homegrid" id="cabinThemes"></div>
+  <h3>FIELD CRAFTING</h3><div class="homegrid" id="craftRecipes"></div>
+</div></div>
+<div class="overlay hidden" id="journalPanel"><div class="panel">
+  <div class="invhead"><h2>📖 TRAIL JOURNAL</h2><button class="close" id="closeJournal">CLOSE [J]</button></div>
+  <section id="dailyContract"></section>
+  <section id="adventureProgress"></section>
+  <h3>FISHING NOTES</h3><div class="homegrid" id="fishJournal"></div>
+</div></div>
+<div class="overlay hidden" id="settingsPanel"><div class="panel">
+  <div class="invhead"><h2>⚙️ GAME SETTINGS</h2><button class="close" id="closeSettings">CLOSE [O]</button></div>
+  <p>Adjust audio, mouse look, and visual motion. Settings are saved in this browser.</p>
+  <div class="settingslist">
+    <label>Sound effects <input id="soundToggle" type="checkbox"></label>
+    <label>Mouse sensitivity <input id="sensitivitySlider" type="range" min="0.5" max="2" step="0.1"></label>
+    <label>Interface scale <input id="uiScaleSlider" type="range" min="0.8" max="1.25" step="0.05"></label>
+    <label>Reduced motion <input id="reducedMotionToggle" type="checkbox"></label>
+  </div>
+</div></div>
+<div id="fatal"></div>
+<script type="module">
+const fatal = document.getElementById('fatal');
+// Tune world streaming, seasons, movement, fishing, crafting, items, and trading here.
+const GAME_CONFIG = {
+  world: { initialRadius: 158, chunkSize: 48, streamRadius: 2, trees: 8, rocks: 3, flowers: 55, grassTufts: 210, pickups: 5, animals: 4, predatorChance: .42 },
+  movement: { walk: 4.6, run: 8.3, crouch: 2.1, jump: 6.4, gravity: 18, radius: .38 },
+  collision: { tree: .55, rock: 1.05, deer: .8, rabbit: .45, cabin: .6 },
+  fishing: { castMin: 5, castMax: 19, chargeSeconds: 1.6, waitMin: 3.2, waitMax: 7, biteSeconds: 3.1, reelSeconds: 5.5, clicksToLand: 8, tether: 24 },
+  clock: { secondsPerDay: 720, startHour: 8 },
+  shop: {
+    x: 20, z: -8, interactionRadius: 5, superX: 34, superZ: -8,
+    goods: [
+      'bait','berries','mushrooms','trailRation','staminaTonic','luckyTea','deluxeBait','glowLure','riverChum','berryPie',
+      'speedBoots','staminaBoots','jumpBoots','luckyCharm','reelGloves','fieldBackpack','trailKnife','fishingVest','luckyBandana','nightLantern',
+      'fineLine','riverCompass','weatherCloak','sturdyGloves','featherCap','softStepBoots','tackleBox','rodOil','coinPouch','flowerPress','flare'
+    ],
+    superGoods: ['jetpack','trailblade','turboBoots','solarPack','scoutDrone','coinMagnet','wildrunnerSuit','rocketBoots','stormCloak','chronoWatch']
+  },
+  home: { x: 10, z: -8, interiorX: 420, interiorZ: 420 },
+  landmarks: [
+    { id:'whispering-arch', name:'Whispering Arch', type:'arch', x:-82, z:30, description:'Old stonework frames a quiet overlook above the river valley.' },
+    { id:'ranger-camp', name:'Old Ranger Camp', type:'camp', x:56, z:-76, description:'A cold firepit and a weathered trail journal mark this forgotten campsite.' },
+    { id:'lookout-bluff', name:'Stargazer Bluff', type:'lookout', x:-116, z:-106, description:'A timber lookout with a wide view of the wilderness.' },
+    { id:'sunmeadow-grove', name:'Sunmeadow Grove', type:'grove', x:112, z:106, description:'A ring of old stones sits beneath a bright stand of trees.' },
+    { id:'willow-dock', name:'Willowmere Fishing Dock', type:'dock', x:48, z:45, description:'A quiet timber pier reaches over Willowmere Pond.' },
+    { id:'old-sawmill', name:'Pinefall Sawmill', type:'mill', x:-25, z:113, description:'A waterwheel and stacked logs mark the old mill site.' },
+    { id:'fallen-waystation', name:'Fallen Waystation', type:'ruins', x:91, z:-119, description:'A ruined trail stop hides a supply cache.' },
+    { id:'crystal-hollow', name:'Crystal Hollow', type:'cave', x:-138, z:65, description:'A glittering cave with an underground pool and an ancient fish.' },
+    { id:'moonwell-cave', name:'Moonwell Cavern', type:'cave', x:137, z:-91, description:'A deep cave where moonlight reaches a clear underground lake.' }
+  ],
+  caves: [
+    {id:'crystal-hollow',name:'Crystal Hollow',entranceX:-138,entranceZ:65,interiorX:520,interiorZ:420,waterX:525,waterZ:417,bossId:'stonejaw'},
+    {id:'moonwell-cave',name:'Moonwell Cavern',entranceX:137,entranceZ:-91,interiorX:580,interiorZ:420,waterX:574,waterZ:416,bossId:'moonleviathan'}
+  ],
+  resources: {
+    berries: { color: 0xc84e5b },
+    mushroom: { color: 0xd9b76c },
+    wood: { color: 0x96633b }
+  },
+  items: {
+    bait: { icon:'🪱', name:'Worm bait', price:3, kind:'bait', biteTimeMultiplier:.8, description:'Your next cast attracts a bite sooner.' },
+    berries: { icon:'🫐', name:'Wild berries', price:5, kind:'consumable', staminaRestore:38, description:'A quick snack that restores stamina.' },
+    mushrooms: { icon:'🍄', name:'Trail mushrooms', price:8, kind:'consumable', staminaRestore:65, description:'A hearty snack that restores more stamina.' },
+    trailRation: { icon:'🥪', name:'Trail ration', price:18, kind:'consumable', staminaRestore:55, description:'A filling meal for a long hike.' },
+    staminaTonic: { icon:'🧪', name:'Stamina tonic', price:32, kind:'consumable', staminaRestore:100, description:'Instantly restores your stamina.' },
+    luckyTea: { icon:'🍵', name:'Lucky tea', price:42, kind:'consumable', luckBoost:.12, buffDuration:90, description:'A warm brew sharpens your fishing luck.' },
+    deluxeBait: { icon:'🪰', name:'Deluxe fly bait', price:14, kind:'bait', biteTimeMultiplier:.62, luckBoost:.04, description:'Faster bites and a small luck boost.' },
+    glowLure: { icon:'✨', name:'Glow lure', price:28, kind:'bait', biteTimeMultiplier:.72, luckBoost:.1, description:'A bright lure that attracts unusual fish.' },
+    riverChum: { icon:'🫙', name:'River chum', price:18, kind:'bait', biteTimeMultiplier:.65, description:'A strong scent draws fish in quickly.' },
+    berryPie: { icon:'🥧', name:'Berry pie', price:24, kind:'consumable', staminaRestore:70, description:'Restores stamina and briefly improves luck.', luckBoost:.06, buffDuration:60 },
+    flare: { icon:'🧨', name:'Wildlife flare', price:48, kind:'consumable', repelSeconds:25, description:'Scares nearby night predators away for a short time.' },
+    speedBoots: { icon:'🥾', name:'Swiftstep boots', price:110, kind:'gear', speedBonus:.15, description:'Run faster through the wilderness.' },
+    staminaBoots: { icon:'👢', name:'Trail-tuned boots', price:95, kind:'gear', staminaDrain:.78, description:'Running uses less stamina.' },
+    jumpBoots: { icon:'🦘', name:'Spring boots', price:125, kind:'gear', jumpBonus:1.2, description:'Jump higher over rough ground.' },
+    luckyCharm: { icon:'🍀', name:'Lucky charm', price:150, kind:'gear', luckBonus:.12, description:'Improves the odds of rare fish.' },
+    reelGloves: { icon:'🧤', name:'Reel gloves', price:135, kind:'gear', reelBonus:.18, description:'Each click reels in more line.' },
+    fieldBackpack: { icon:'🎒', name:'Field backpack', price:90, kind:'gear', gatherBonus:1, description:'Find an extra piece when gathering.' },
+    trailKnife: { icon:'🔪', name:'Trail knife', price:165, kind:'gear', woodBonus:1, description:'A field tool for gathering extra wood.' },
+    fishingVest: { icon:'🦺', name:'Angler vest', price:180, kind:'gear', luckBonus:.06, staminaRegen:5, description:'A practical vest for long fishing days.' },
+    luckyBandana: { icon:'🧣', name:'Lucky bandana', price:210, kind:'gear', luckBonus:.08, speedBonus:.04, description:'A little luck and a little extra pace.' },
+    nightLantern: { icon:'🏮', name:'Wayfarer lantern', price:125, kind:'gear', description:'A cozy light while exploring after dark.', lantern:true },
+    fineLine: { icon:'🧵', name:'Fine fishing line', price:85, kind:'gear', castBonus:2, reelBonus:.05, description:'A longer cast and a smoother reel.' },
+    riverCompass: { icon:'🧭', name:'River compass', price:115, kind:'gear', luckBonus:.05, castBonus:1, description:'Points toward better fishing water.' },
+    weatherCloak: { icon:'🧥', name:'Weather cloak', price:145, kind:'gear', staminaDrain:.9, staminaRegen:3, description:'Keeps your energy up on long walks.' },
+    sturdyGloves: { icon:'🧤', name:'Sturdy gloves', price:100, kind:'gear', reelBonus:.1, woodBonus:1, description:'A secure grip for reels and fieldwork.' },
+    featherCap: { icon:'🪶', name:'Feather cap', price:95, kind:'gear', jumpBonus:.45, speedBonus:.04, description:'A light cap for nimble movement.' },
+    softStepBoots: { icon:'🥾', name:'Soft-step boots', price:165, kind:'gear', speedBonus:.08, staminaDrain:.88, description:'Quiet, comfortable boots for exploring.' },
+    tackleBox: { icon:'🧰', name:'Tackle box', price:130, kind:'gear', luckBonus:.04, reelBonus:.08, description:'Keeps your tackle organized and ready.' },
+    rodOil: { icon:'🛢️', name:'Rod care kit', price:75, kind:'gear', reelBonus:.08, castBonus:1, description:'A polished rod casts and reels smoothly.' },
+    coinPouch: { icon:'👛', name:'Merchant pouch', price:240, kind:'gear', sellBonus:.15, description:'Earn a little more when selling fish.' },
+    flowerPress: { icon:'🌼', name:'Field botanist kit', price:155, kind:'gear', gatherBonus:1, luckBonus:.03, description:'Better at spotting useful field resources.' },
+    jetpack: { icon:'🚀', name:'Wilderness jetpack', price:1800, kind:'gear', jetpack:true, description:'Hold SPACE in the air to fly; drains stamina.' },
+    trailblade: { icon:'⚔️', name:'Trailblade', price:900, kind:'gear', woodBonus:3, gatherBonus:1, description:'A field tool that clears brush for extra supplies.' },
+    turboBoots: { icon:'⚡', name:'Turbo boots', price:1200, kind:'gear', speedBonus:.32, staminaDrain:.9, description:'A major running-speed upgrade.' },
+    solarPack: { icon:'☀️', name:'Solar stamina pack', price:1450, kind:'gear', staminaRegen:18, staminaDrain:.82, description:'Quickly recovers stamina while you travel.' },
+    scoutDrone: { icon:'🛸', name:'Scout drone', price:1650, kind:'gear', luckBonus:.16, castBonus:2, description:'Scouts fish and resources from farther away.' },
+    coinMagnet: { icon:'🧲', name:'Coin magnet', price:1300, kind:'gear', sellBonus:.25, gatherBonus:1, description:'Finds more value in every expedition.' },
+    wildrunnerSuit: { icon:'🧑‍🚀', name:'Wildrunner suit', price:2200, kind:'gear', speedBonus:.18, staminaDrain:.72, staminaRegen:10, description:'A balanced all-terrain movement upgrade.' },
+    rocketBoots: { icon:'🛼', name:'Rocket jump boots', price:1750, kind:'gear', jumpBonus:2, speedBonus:.12, description:'Jump higher and move faster.' },
+    stormCloak: { icon:'🌩️', name:'Storm cloak', price:1950, kind:'gear', luckBonus:.2, staminaDrain:.85, description:'A rare-fish charm with all-weather stamina.' },
+    chronoWatch: { icon:'⌚', name:'Chrono watch', price:2400, kind:'gear', luckBonus:.1, reelBonus:.2, description:'Steadies your timing during a hard catch.' },
+    wood: { icon:'🪵', name:'Wood', sellPrice:4, kind:'trade' }
+  },
+  rods: [
+    { key:'pine', icon:'🎣', name:'Pine starter rod', price:0, color:0x75482d, luck:0, castBonus:0, reelBonus:0, staminaDrain:1, description:'A trusty starter rod.' },
+    { key:'reed', icon:'🎣', name:'Reedrunner rod', price:120, color:0x78a768, luck:.04, castBonus:2, reelBonus:.08, staminaDrain:.96, description:'Longer casts and a lighter reel.' },
+    { key:'silver', icon:'🎣', name:'Silvercurrent rod', price:480, color:0x83b8c2, luck:.13, castBonus:4, reelBonus:.16, staminaDrain:.9, description:'A finely balanced rod for rare catches.' },
+    { key:'moon', icon:'🌙', name:'Moonweaver rod', price:1450, color:0x9a75cc, luck:.27, castBonus:6, reelBonus:.28, staminaDrain:.82, description:'Exceptional luck, range, and reel control.' },
+    { key:'starfall', icon:'🌠', name:'Starfall rod', price:4500, color:0xf5c761, luck:.42, castBonus:8, reelBonus:.4, staminaDrain:.72, description:'Super-shop legendary rod; the best of every stat.' }
+  ],
+  skills: [
+    { key:'keenEye', name:'Keen Eye', icon:'👁️', description:'Raises the chance of uncommon and rare fish.', stat:'luckBonus', amount:.055, max:3 },
+    { key:'strongArms', name:'Strong Arms', icon:'💪', description:'Each reel click pulls in more line.', stat:'reelBonus', amount:.1, max:3, requires:'keenEye' },
+    { key:'trailRunner', name:'Trail Runner', icon:'👟', description:'Move faster and spend less stamina running.', stat:'speedBonus', amount:.06, max:3 },
+    { key:'deepBreath', name:'Deep Breath', icon:'🌬️', description:'Recover stamina faster while walking.', stat:'staminaRegen', amount:4, max:3, requires:'trailRunner' },
+    { key:'longCast', name:'Long Cast', icon:'🎯', description:'Add range to charged casts.', stat:'castBonus', amount:2, max:3, requires:'fieldcraft' },
+    { key:'fieldcraft', name:'Fieldcraft', icon:'🌿', description:'Gather more resources from every find.', stat:'gatherBonus', amount:1, max:3 }
+  ],
+  fish: [
+    { name:'River Minnow', icon:'🐟', rarity:'Common', color:0xe5ca89, min:.15, max:.55, value:8, water:'river' },
+    { name:'Silver Perch', icon:'🐠', rarity:'Common', color:0xb8d0c8, min:.35, max:1.4, value:13, water:'any' },
+    { name:'Redfin Trout', icon:'🐟', rarity:'Uncommon', color:0xd77955, min:.7, max:3.2, value:19, water:'river' },
+    { name:'Golden Carp', icon:'🐠', rarity:'Rare', color:0xe8c654, min:1.1, max:5.5, value:35, water:'pond' },
+    { name:'Bluegill', icon:'🐡', rarity:'Uncommon', color:0x6bb5cb, min:.25, max:1.8, value:17, water:'pond' },
+    { name:'Moonfin', icon:'✨', rarity:'Legendary', color:0x9875d1, min:1.4, max:7.5, value:90, water:'any' },
+    { name:'Autumn Goldfin', icon:'🍂', rarity:'Rare', color:0xe98e3e, min:1.2, max:4.8, value:48, water:'pond', season:'Autumn' },
+    { name:'Frost Whitefish', icon:'❄️', rarity:'Rare', color:0xc9e5ed, min:1.1, max:4.2, value:52, water:'river', season:'Winter' },
+    { name:'Stonejaw Colossus', icon:'🪨', rarity:'Mythic', color:0xd9a05f, min:24, max:68, value:900, water:'cave', boss:true, bossId:'stonejaw', caveId:'crystal-hollow', pattern:['brace','reel','brace','reel','reel','brace','reel','brace'] },
+    { name:'Moonwell Leviathan', icon:'🌑', rarity:'Mythic', color:0x79c6d3, min:32, max:92, value:1400, water:'cave', boss:true, bossId:'moonleviathan', caveId:'moonwell-cave', pattern:['reel','brace','reel','brace','reel','brace','brace','reel','brace','reel'] }
+  ]
+};
+try {
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  startGame(THREE);
+} catch (error) {
+  fatal.style.display = 'grid';
+  fatal.textContent = 'WILDRUN could not load its 3D engine. Check your internet connection and reopen this file.';
+  console.error('Unable to load Three.js', error);
+}
+
+function startGame(THREE) {
+  const $ = id => document.getElementById(id);
+  const rand = (a,b) => a + Math.random() * (b-a);
+  const clamp = THREE.MathUtils.clamp;
+  const SAVE_KEY='wildrunSaveV1';
+  let savedState=null;
+  try {
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(raw){const parsed=JSON.parse(raw);if(parsed&&[1,2,3,4,5,6].includes(parsed.version))savedState=parsed}
+  } catch(error) {
+    console.error('Could not read the Wildrun save',error);
+  }
+  const validLandmarkIds=new Set(GAME_CONFIG.landmarks.map(item=>item.id));
+  const validCaveIds=new Set(GAME_CONFIG.caves.map(cave=>cave.id));
+  const validBossIds=new Set(GAME_CONFIG.fish.filter(fish=>fish.boss).map(fish=>fish.bossId));
+  const discoveredLandmarks=new Set(Array.isArray(savedState&&savedState.discoveredLandmarks)?savedState.discoveredLandmarks.filter(id=>validLandmarkIds.has(id)):[]);
+  const exploredChunks=new Set(Array.isArray(savedState&&savedState.exploredChunks)?savedState.exploredChunks.filter(key=>/^-?\d+,-?\d+$/.test(key)):[]);
+  const bossesDefeated=new Set(Array.isArray(savedState&&savedState.bossesDefeated)?savedState.bossesDefeated.filter(id=>validBossIds.has(id)):[]);
+  const caveRelicsFound=new Set(Array.isArray(savedState&&savedState.caveRelicsFound)?savedState.caveRelicsFound.filter(id=>validCaveIds.has(id)):[]);
+  let prestigeLevel=savedState&&Number.isInteger(savedState.prestigeLevel)?Math.max(0,savedState.prestigeLevel):0;
+  let waypointId=savedState&&validLandmarkIds.has(savedState.waypointId)&&discoveredLandmarks.has(savedState.waypointId)?savedState.waypointId:null;
+  const CABIN_THEMES={
+    pine:{name:'Pine Lodge',cost:0,wall:0x9b754b,inside:0xb18a5a,floor:0x896340,rug:0x9d5745,blanket:0x527a69},
+    lakeside:{name:'Lakeside',cost:280,wall:0x6f8974,inside:0x9bb394,floor:0x647b62,rug:0x4b8390,blanket:0x567d9a},
+    ember:{name:'Ember Glow',cost:360,wall:0x8e5944,inside:0xb77a58,floor:0x75463a,rug:0xb45b45,blanket:0x8c4f54},
+    wildflower:{name:'Wildflower',cost:420,wall:0x7d7750,inside:0xb1a877,floor:0x7e6a43,rug:0x8e668c,blanket:0x64855a}
+  };
+  const cabinUpgradeKeys=['hearth','trophyWall','garden','porch'];
+  const cabinUpgrades={};
+  cabinUpgradeKeys.forEach(key=>cabinUpgrades[key]=Boolean(savedState&&savedState.cabinUpgrades&&savedState.cabinUpgrades[key]));
+  const ownedCabinThemes=new Set(Array.isArray(savedState&&savedState.ownedCabinThemes)?savedState.ownedCabinThemes.filter(key=>CABIN_THEMES[key]):['pine']);
+  ownedCabinThemes.add('pine');
+  let cabinTheme=ownedCabinThemes.has(savedState&&savedState.cabinTheme)?savedState.cabinTheme:'pine';
+  let homeTier=savedState&&Number.isInteger(savedState.homeTier)?Math.min(5,Math.max(1,savedState.homeTier)):1;
+  let worldDay=savedState&&Number.isInteger(savedState.worldDay)?Math.max(0,savedState.worldDay):0;
+  const SEASONS=['Spring','Summer','Autumn','Winter'];
+  function getSeasonName(){return SEASONS[Math.floor(worldDay/7)%SEASONS.length]}
+  function getWeatherName(){
+    const season=getSeasonName(),day=Math.floor(worldDay/2);
+    return season==='Winter'?['Clear','Snow','Fog'][day%3]:['Clear','Breezy','Rain','Fog'][day%4];
+  }
+  let gardenHarvestDay=savedState&&Number.isInteger(savedState.gardenHarvestDay)?savedState.gardenHarvestDay:-1;
+  let trophyFish=savedState&&savedState.trophyFish?GAME_CONFIG.fish.find(fish=>fish.name===savedState.trophyFish.name)||null:null;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9dbd9a);
+  scene.fog = new THREE.Fog(0x9dbd9a, 44, 155);
+  const camera = new THREE.PerspectiveCamera(72, innerWidth/innerHeight, .1, 260);
+  const renderer = new THREE.WebGLRenderer({canvas:$('game'),antialias:false,powerPreference:'high-performance'});
+  renderer.setPixelRatio(1);
+  renderer.setSize(Math.max(320,Math.floor(innerWidth*.62)),Math.max(200,Math.floor(innerHeight*.62)),false);
+  renderer.domElement.style.width='100%';
+  renderer.domElement.style.height='100%';
+  renderer.shadowMap.enabled=false;
+  renderer.toneMapping=THREE.NoToneMapping;
+  const hemisphere=new THREE.HemisphereLight(0xe6f4d0,0x526b48,2);scene.add(hemisphere);
+  const sun=new THREE.DirectionalLight(0xffedbd,2.1);
+  sun.position.set(-25,40,15);scene.add(sun);scene.add(sun.target);
+  const mat=(color,roughness=1,extra={})=>new THREE.MeshStandardMaterial({color,roughness,...extra});
+  const mats={
+    grass:mat(0x668c50),grass2:mat(0x789d5b),trunk:mat(0x65442e),
+    leaf:mat(0x315f3e),leaf2:mat(0x4d8249),rock:mat(0x727c68),
+    sand:mat(0xc6b47b),wood:mat(0x91603b)
+  };
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),mats.grass);
+  ground.rotation.x=-Math.PI/2;ground.position.y=-.2;scene.add(ground);
+  const initialWorldRadius=GAME_CONFIG.world.initialRadius;
+  const waterBodies=[];
+  function makeWater(x,z,rx,rz,name,shore=true,chunk=null) {
+    const meshes=[];
+    if(shore){
+      const bank=new THREE.Mesh(new THREE.CircleGeometry(1,48),mats.sand);
+      bank.rotation.x=-Math.PI/2;bank.position.set(x,-.13,z);bank.scale.set(rx+1.5,rz+1.5,1);scene.add(bank);meshes.push(bank);
+    }
+    const waterMat=mat(0x318e9a,.28,{metalness:.08,transparent:true,opacity:.94});
+    const water=new THREE.Mesh(new THREE.CircleGeometry(1,48),waterMat);
+    water.rotation.x=-Math.PI/2;water.position.set(x,-.055,z);water.scale.set(rx,rz,1);scene.add(water);meshes.push(water);
+    const body={x,z,rx,rz,name,shape:'ellipse',meshes,waterMaterial:waterMat,chunk};
+    waterBodies.push(body);if(chunk)chunk.waterBodies.push(body);
+    return body;
+  }
+  makeWater(0,-29,22,15,'Pineglass Lake');
+  makeWater(-62,-77,10,7,'Fern Pond');
+  makeWater(64,57,12,8,'Willowmere Pond');
+  function makeRiver(points,width) {
+    const curve=new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z)));
+    const vertices=[],indices=[],steps=80;
+    for(let i=0;i<=steps;i++){
+      const p=curve.getPoint(i/steps),tangent=curve.getTangent(i/steps);
+      const nx=-tangent.z,nz=tangent.x;
+      const w=width*(.85+.15*Math.sin(i/steps*Math.PI*5));
+      vertices.push(p.x+nx*w/2,-.045,p.z+nz*w/2,p.x-nx*w/2,-.045,p.z-nz*w/2);
+      if(i<steps){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2)}
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    geo.setIndex(indices);geo.computeVertexNormals();
+    const riverMat=mat(0x328c98,.3,{transparent:true,opacity:.94,side:THREE.DoubleSide});
+    const river=new THREE.Mesh(geo,riverMat);scene.add(river);
+    waterBodies.push({name:'Silverrun River',shape:'river',curve,width,points:curve.getPoints(90)});
+  }
+  makeRiver([[-145,-92],[-112,-67],[-95,-30],[-106,8],[-82,43],[-45,62]],8);
+  GAME_CONFIG.caves.forEach(cave=>{
+    const body=makeWater(cave.waterX,cave.waterZ,8,5.5,`${cave.name} Underground Lake`,false);
+    body.caveId=cave.id;body.bossId=cave.bossId;
+  });
+
+  function inWater(x,z,body) {
+    if(body.shape==='river'){
+      const p=body.points;
+      for(let i=0;i<p.length-1;i++){
+        const a=p[i],b=p[i+1],dx=b.x-a.x,dz=b.z-a.z;
+        const q=clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz),0,1);
+        if(Math.hypot(x-(a.x+q*dx),z-(a.z+q*dz))<body.width*.44)return true;
+      }
+      return false;
+    }
+    return ((x-body.x)/body.rx)**2+((z-body.z)/body.rz)**2<.88;
+  }
+  const colliders=[];
+  function addCollider(x,z,r,kind){const collider={x,z,r,kind};colliders.push(collider);return collider}
+  function tree(x,z,s=1,chunk=null) {
+    const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
+    const t=new THREE.Mesh(new THREE.CylinderGeometry(.22,.34,2.3,5),mats.trunk);t.position.y=1.15;g.add(t);
+    for(let i=0;i<3;i++){const crown=new THREE.Mesh(new THREE.ConeGeometry(1.5-i*.22,2.5,6),i===1?mats.leaf2:mats.leaf);crown.position.y=2.6+i*.85;g.add(crown)}
+    scene.add(g);const collider=addCollider(x,z,GAME_CONFIG.collision.tree*s,'tree');
+    if(chunk)chunk.colliders.push(collider);
+    return g;
+  }
+  const trees=[];
+  for(let i=0;i<GAME_CONFIG.world.trees;i++){
+    const x=rand(-initialWorldRadius,initialWorldRadius),z=rand(-initialWorldRadius,initialWorldRadius);
+    if(Math.hypot(x,z)<28||waterBodies.some(w=>inWater(x,z,w)))continue;
+    trees.push({g:tree(x,z,rand(.65,1.5)),phase:rand(0,6)});
+  }
+  for(let i=0;i<GAME_CONFIG.world.rocks;i++){
+    const x=rand(-initialWorldRadius,initialWorldRadius),z=rand(-initialWorldRadius,initialWorldRadius);
+    if(Math.hypot(x,z)<12||Math.hypot(x-GAME_CONFIG.home.x,z-GAME_CONFIG.home.z)<8||waterBodies.some(w=>inWater(x,z,w)))continue;
+    const r=rand(.2,.7),o=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),mats.rock);
+    o.position.set(x,r*.45,z);o.rotation.set(rand(0,2),rand(0,2),rand(0,2));scene.add(o);
+    addCollider(x,z,r*GAME_CONFIG.collision.rock,'rock');
+  }
+  const flowerMats=[mat(0xf4c76b),mat(0xd99bb4),mat(0xf0e7cf),mat(0x91c9bc)];
+  const flowerGeometry=new THREE.SphereGeometry(.12,6,4);
+  const flowerMeshes=flowerMats.map(material=>new THREE.InstancedMesh(
+    flowerGeometry,material,Math.ceil(GAME_CONFIG.world.flowers/flowerMats.length)
+  ));
+  const flowerCounts=flowerMeshes.map(()=>0),flowerMatrix=new THREE.Object3D();
+  for(let i=0;i<GAME_CONFIG.world.flowers;i++){
+    const x=rand(-initialWorldRadius,initialWorldRadius),z=rand(-initialWorldRadius,initialWorldRadius);
+    if(waterBodies.some(w=>inWater(x,z,w)))continue;
+    const colorIndex=i%flowerMeshes.length,flower=flowerMeshes[colorIndex],slot=flowerCounts[colorIndex]++;
+    flowerMatrix.position.set(x,.17,z);flowerMatrix.rotation.y=rand(0,Math.PI);
+    flowerMatrix.scale.setScalar(rand(.7,1.3));flowerMatrix.updateMatrix();
+    flower.setMatrixAt(slot,flowerMatrix.matrix);
+  }
+  flowerMeshes.forEach((f,i)=>{f.count=flowerCounts[i];f.instanceMatrix.needsUpdate=true;scene.add(f)});
+  function makeGrassGeometry(){
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute([
+      -.06,0,0,.06,0,0,.06,.38,0,-.06,.38,0,
+      0,0,-.06,0,0,.06,0,.38,.06,0,.38,-.06
+    ],3));
+    geometry.setIndex([0,1,2,0,2,3,4,5,6,4,6,7]);geometry.computeVertexNormals();return geometry;
+  }
+  const grassBlade=makeGrassGeometry();
+  const grassMesh=new THREE.InstancedMesh(grassBlade,mat(0x77964d,1,{side:THREE.DoubleSide}),GAME_CONFIG.world.grassTufts);
+  const grassMatrix=new THREE.Object3D();
+  for(let i=0;i<GAME_CONFIG.world.grassTufts;i++){
+    let x=0,z=0;
+    for(let attempt=0;attempt<8;attempt++){
+      x=rand(-initialWorldRadius,initialWorldRadius);z=rand(-initialWorldRadius,initialWorldRadius);
+      if(!waterBodies.some(w=>inWater(x,z,w)))break;
+    }
+    grassMatrix.position.set(x,.02,z);grassMatrix.rotation.set(0,rand(0,Math.PI),0);
+    const scale=rand(.45,1.3);grassMatrix.scale.set(scale,scale,scale);grassMatrix.updateMatrix();
+    grassMesh.setMatrixAt(i,grassMatrix.matrix);
+    grassMesh.setColorAt(i,new THREE.Color().setHSL(rand(.20,.29),rand(.28,.52),rand(.28,.43)));
+  }
+  grassMesh.instanceMatrix.needsUpdate=true;scene.add(grassMesh);
+  const pickups=[];
+  const generatedGathered=new Set(savedState&&Array.isArray(savedState.generatedGathered)?savedState.generatedGathered:[]);
+  function makePickup(type,x,z,got=false,id=null,chunk=null) {
+    const group=new THREE.Group(),color=GAME_CONFIG.resources[type].color;
+    for(let i=0;i<(type==='wood'?2:5);i++){
+      const item=new THREE.Mesh(new THREE.BoxGeometry(type==='wood'?.35:.14,type==='wood'?.13:.14,.14),mat(color));
+      item.position.set(rand(-.2,.2),.2+rand(0,.15),rand(-.2,.2));group.add(item);
+    }
+    group.position.set(x,0,z);scene.add(group);got=got||Boolean(id&&generatedGathered.has(id));group.visible=!got;
+    const pickup={type,x,z,group,got,phase:rand(0,6),id,chunk};
+    pickups.push(pickup);if(chunk)chunk.pickups.push(pickup);
+  }
+  if(savedState&&Array.isArray(savedState.pickups)&&savedState.pickups.length){
+    savedState.pickups.forEach(p=>{
+      if(p&&GAME_CONFIG.resources[p.type]&&Number.isFinite(p.x)&&Number.isFinite(p.z))makePickup(p.type,p.x,p.z,Boolean(p.got));
+    });
+  }else if(site.type==='dock'){
+    addBox(group,wood,0,.18,0,5,.3,2.6);
+    for(const x of [-2,0,2])addBox(group,darkStone,x,.08,1.4,.15,.65,.15);
+    for(const x of [-2,2])for(const z of [-1,1])addBox(group,wood,x,.95,z,.16,1.9,.16);
+    addBox(group,canvas,0,2,-.1,5.2,.2,2.8);
+    landmarkColliders.push(addCollider(site.x-2,site.z-1,.35,'dock post'),addCollider(site.x+2,site.z-1,.35,'dock post'));
+  }else if(site.type==='mill'){
+    addBox(group,wood,0,1.15,0,4.4,2.3,3.8);addBox(group,canvas,0,2.45,0,5.1,.3,4.5);
+    addBox(group,darkStone,-2.25,1.25,0,.3,2.5,4);
+    const wheel=new THREE.Group();
+    const axle=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,2.5,8),darkStone);axle.rotation.z=Math.PI/2;wheel.add(axle);
+    for(let spoke=0;spoke<8;spoke++){
+      const blade=addBox(wheel,wood,0,0,0,.13,2.2,.22);
+      blade.rotation.z=spoke*Math.PI/4;blade.position.set(0,Math.sin(spoke*Math.PI/4)*1.1,Math.cos(spoke*Math.PI/4)*1.1);
+    }
+    wheel.position.set(-2.6,1.05,1.7);group.add(wheel);site.animations=[{object:wheel,axis:'x'}];
+    landmarkColliders.push(addCollider(site.x,site.z,.9,'mill'));
+  }else if(site.type==='ruins'){
+    addBox(group,stone,-1.7,1.1,0,.55,2.2,.55);addBox(group,stone,1.7,1.1,0,.55,2.2,.55);
+    addBox(group,darkStone,0,2.15,0,4,.45,.65);addBox(group,wood,0,.45,1.1,1.1,.9,.7);
+    addBox(group,canvas,0,.95,1.1,.9,.12,.58);
+    landmarkColliders.push(addCollider(site.x-1.7,site.z,.45,'ruin'),addCollider(site.x+1.7,site.z,.45,'ruin'));
+  }else if(site.type==='cave'){
+    const boulders=[[-2.2,1.2],[-1.3,2.2],[0,2.7],[1.3,2.2],[2.2,1.2]];
+    boulders.forEach(([x,y],i)=>{
+      const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.8+(i%2)*.22,0),i%2?stone:darkStone);
+      rock.position.set(x,y,0);group.add(rock);
+    });
+    addBox(group,darkStone,0,.08,-.2,2.4,.12,.25);
+    landmarkColliders.push(addCollider(site.x-2.6,site.z,.5,'cave rock'),addCollider(site.x+2.6,site.z,.5,'cave rock'));
+    site.animations=[{object:group,axis:'y',glow:true}];
+  }else{
+    for(let i=0;i<GAME_CONFIG.world.pickups;i++){
+      const x=rand(-initialWorldRadius,initialWorldRadius),z=rand(-initialWorldRadius,initialWorldRadius);
+      if(waterBodies.some(w=>inWater(x,z,w)))continue;
+      makePickup(['berries','mushroom','wood'][i%3],x,z);
+    }
+  }
+  const animals=[],predators=[];
+  function makePredator(x,z,chunk=null){
+    const group=new THREE.Group(),fur=mat(0x3f4543),eye=mat(0xe4b35a,.5,{emissive:0x684012,emissiveIntensity:.5});
+    const body=new THREE.Mesh(new THREE.BoxGeometry(1.05,.58,.48),fur);body.position.y=.72;group.add(body);
+    const head=new THREE.Mesh(new THREE.BoxGeometry(.48,.43,.44),fur);head.position.set(0,.92,-.42);group.add(head);
+    for(const side of [-1,1]){
+      const ear=new THREE.Mesh(new THREE.ConeGeometry(.13,.3,4),fur);ear.position.set(side*.14,1.25,-.48);group.add(ear);
+      const eyeMesh=new THREE.Mesh(new THREE.SphereGeometry(.055,5,4),eye);eyeMesh.position.set(side*.16,.98,-.66);group.add(eyeMesh);
+      for(const zOffset of [-.24,.24]){
+        const leg=new THREE.Mesh(new THREE.BoxGeometry(.14,.46,.14),fur);leg.position.set(side*.32,.3,zOffset);group.add(leg);
+      }
+    }
+    group.position.set(x,0,z);group.visible=false;scene.add(group);
+    const actor={g:group,x,z,targetX:x,targetZ:z,turnTimer:rand(2,6),phase:rand(0,8),speed:rand(.9,1.3),attackCooldown:0,chunk,fur,eye};
+    predators.push(actor);if(chunk)chunk.predators.push(actor);
+  }
+  function animal(type,x,z,chunk=null) {
+    const deer=type==='deer',bird=type==='bird',g=new THREE.Group(),fur=mat(deer?0x98643d:bird?0x4d6d55:0xc5bba5),uniqueMaterials=[fur];
+    const body=new THREE.Mesh(new THREE.BoxGeometry(deer?1.25:bird?.38:.55,deer?.62:bird?.28:.35,deer?.48:bird?.34:.4),fur);
+    body.position.y=deer?1.05:bird?.7:.42;g.add(body);
+    const head=new THREE.Mesh(new THREE.BoxGeometry(.3,.32,.3),fur);
+    head.position.set(0,deer?1.45:bird?.76:.57,bird?-.28:-.34);g.add(head);
+    if(bird){
+      for(const side of [-1,1]){const wing=new THREE.Mesh(new THREE.BoxGeometry(.42,.07,.2),fur);wing.position.set(side*.24,.72,0);g.add(wing)}
+    }else for(let j=0;j<4;j++){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,deer?.65:.28,.12),mats.trunk);leg.position.set((j%2?1:-1)*(deer?.37:.16),deer?.43:.2,j<2?-.14:.14);g.add(leg)}
+    if(deer)for(const side of [-1,1]){const antMaterial=mat(0xe3cc91),ant=new THREE.Mesh(new THREE.BoxGeometry(.06,.48,.06),antMaterial);uniqueMaterials.push(antMaterial);ant.position.set(side*.17,1.8,-.34);g.add(ant)}
+    g.position.set(x,0,z);scene.add(g);
+    const actor={g,type,x,z,targetX:x,targetZ:z,turnTimer:rand(1,5),phase:rand(0,8),speed:rand(.45,1.1),chunk,uniqueMaterials};
+    animals.push(actor);if(chunk)chunk.animals.push(actor);
+  }
+  for(let i=0;i<GAME_CONFIG.world.animals;i++){
+    let x=rand(-initialWorldRadius,initialWorldRadius),z=rand(-initialWorldRadius,initialWorldRadius),attempts=0;
+    while((waterBodies.some(w=>inWater(x,z,w))||Math.hypot(x,z)<22)&&attempts++<12){x=rand(-initialWorldRadius,initialWorldRadius);z=rand(-initialWorldRadius,initialWorldRadius)}
+    animal(['deer','rabbit','bird'][i%3],x,z);
+  }
+  const fishSwim=[],fishColors=GAME_CONFIG.fish.map(f=>f.color);
+  for(const body of waterBodies){
+    for(let i=0;i<(body.name==='Silverrun River'?8:12);i++){
+      const x=body.shape==='river'?rand(-100,-50):body.x+rand(-body.rx*.65,body.rx*.65);
+      const z=body.shape==='river'?rand(-55,35):body.z+rand(-body.rz*.6,body.rz*.6);
+      if(!inWater(x,z,body))continue;
+      const group=new THREE.Group(),color=mat(fishColors[i%fishColors.length]);
+      const mesh=new THREE.Mesh(new THREE.BoxGeometry(rand(.45,.9),.18,.24),color);group.add(mesh);
+      const tail=new THREE.Mesh(new THREE.ConeGeometry(.15,.28,4),color);tail.rotation.z=Math.PI/2;tail.position.x=-.48;group.add(tail);
+      group.position.set(x,-.38,z);scene.add(group);fishSwim.push({group,x,z,phase:rand(0,6),speed:rand(.3,.8)});
+    }
+  }
+  const home=GAME_CONFIG.home,interior={x:GAME_CONFIG.home.interiorX,z:GAME_CONFIG.home.interiorZ};
+  const chunks=new Map(),chunkSize=GAME_CONFIG.world.chunkSize;
+  function seededRandom(seed){
+    let value=seed|0;
+    return ()=>{value=(value+0x6D2B79F5)|0;let t=value;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
+  }
+  function buildChunk(cx,cz){
+    const key=`${cx},${cz}`,seed=((cx*73856093)^(cz*19349663))|0,rng=seededRandom(seed);
+    const chunk={cx,cz,key,colliders:[],trees:[],pickups:[],animals:[],predators:[],objects:[],waterBodies:[]};
+    const nearLandmark=(x,z,radius)=>landmarks.some(site=>Math.hypot(x-site.x,z-site.z)<radius);
+    chunks.set(key,chunk);
+    const minX=cx*chunkSize,minZ=cz*chunkSize;
+    if(rng()<.28){
+      const pondX=minX+7+rng()*(chunkSize-14),pondZ=minZ+7+rng()*(chunkSize-14);
+      if(Math.hypot(pondX-home.x,pondZ-home.z)>26&&!waterBodies.some(w=>inWater(pondX,pondZ,w))){
+        makeWater(pondX,pondZ,4+rng()*3,4+rng()*2.5,`Quiet Pond ${Math.abs(cx)+Math.abs(cz)+1}`,true,chunk);
+      }
+    }
+    for(let i=0;i<GAME_CONFIG.world.trees;i++){
+      const x=minX+3+rng()*(chunkSize-6),z=minZ+3+rng()*(chunkSize-6);
+      if(Math.hypot(x-home.x,z-home.z)<28||nearLandmark(x,z,7)||waterBodies.some(w=>inWater(x,z,w)))continue;
+      const g=tree(x,z,.7+rng()*.8,chunk),entry={g,phase:rng()*6,chunk};
+      trees.push(entry);chunk.trees.push(entry);
+    }
+    for(let i=0;i<GAME_CONFIG.world.rocks;i++){
+      const x=minX+2+rng()*(chunkSize-4),z=minZ+2+rng()*(chunkSize-4);
+      if(Math.hypot(x-home.x,z-home.z)<14||nearLandmark(x,z,4)||waterBodies.some(w=>inWater(x,z,w)))continue;
+      const size=.2+rng()*.5,o=new THREE.Mesh(new THREE.DodecahedronGeometry(size,0),mats.rock);
+      o.position.set(x,size*.45,z);o.rotation.set(rng()*2,rng()*2,rng()*2);scene.add(o);chunk.objects.push(o);
+      chunk.colliders.push(addCollider(x,z,size*GAME_CONFIG.collision.rock,'rock'));
+    }
+    const flowers=[];
+    for(let i=0;i<GAME_CONFIG.world.flowers;i++){
+      const x=minX+rng()*chunkSize,z=minZ+rng()*chunkSize;
+      if(waterBodies.some(w=>inWater(x,z,w)))continue;
+      flowers.push([x,z,rng(),rng()]);
+    }
+    flowerMeshes.forEach((mesh,colorIndex)=>{
+      if(!flowers.length)return;
+      const geometry=new THREE.SphereGeometry(.12,6,4),instanced=new THREE.InstancedMesh(geometry,flowerMats[colorIndex],flowers.length);
+      const dummy=new THREE.Object3D();let count=0;
+      flowers.forEach((flower,index)=>{
+        if(index%flowerMeshes.length!==colorIndex)return;
+        dummy.position.set(flower[0],.17,flower[1]);dummy.rotation.y=flower[2]*Math.PI*2;
+        dummy.scale.setScalar(.7+flower[3]*.6);dummy.updateMatrix();instanced.setMatrixAt(count++,dummy.matrix);
+      });
+      instanced.count=count;instanced.instanceMatrix.needsUpdate=true;scene.add(instanced);chunk.objects.push(instanced);
+    });
+    const grassGeometry=makeGrassGeometry();
+    const grassMaterial=mat(0x77964d,1,{side:THREE.DoubleSide});
+    const grass=new THREE.InstancedMesh(grassGeometry,grassMaterial,GAME_CONFIG.world.grassTufts);
+    const dummy=new THREE.Object3D();
+    for(let i=0;i<GAME_CONFIG.world.grassTufts;i++){
+      let x=minX+rng()*chunkSize,z=minZ+rng()*chunkSize;
+      for(let attempt=0;attempt<6&&waterBodies.some(w=>inWater(x,z,w));attempt++){x=minX+rng()*chunkSize;z=minZ+rng()*chunkSize}
+      dummy.position.set(x,.02,z);dummy.rotation.set(0,rng()*Math.PI,0);
+      const size=.45+rng()*.85;dummy.scale.set(size,size,size);dummy.updateMatrix();grass.setMatrixAt(i,dummy.matrix);
+      grass.setColorAt(i,new THREE.Color().setHSL(.2+rng()*.09,.28+rng()*.24,.28+rng()*.15));
+    }
+    grass.instanceMatrix.needsUpdate=true;grass.userData.ownedMaterial=true;scene.add(grass);chunk.objects.push(grass);
+    for(let i=0;i<GAME_CONFIG.world.pickups;i++){
+      const x=minX+5+rng()*(chunkSize-10),z=minZ+5+rng()*(chunkSize-10);
+      if(Math.hypot(x-home.x,z-home.z)<11||nearLandmark(x,z,3)||waterBodies.some(w=>inWater(x,z,w)))continue;
+      makePickup(['berries','mushroom','wood'][i%3],x,z,false,`${key}:${i}`,chunk);
+    }
+    for(let i=0;i<GAME_CONFIG.world.animals;i++){
+      let x=minX+6+rng()*(chunkSize-12),z=minZ+6+rng()*(chunkSize-12),attempt=0;
+      while(waterBodies.some(w=>inWater(x,z,w))&&attempt++<8){x=minX+6+rng()*(chunkSize-12);z=minZ+6+rng()*(chunkSize-12)}
+      if(!waterBodies.some(w=>inWater(x,z,w)))animal(['deer','rabbit','bird'][i%3],x,z,chunk);
+    }
+    if(rng()<Math.min(.88,GAME_CONFIG.world.predatorChance+prestigeLevel*.08)){
+      let x=minX+7+rng()*(chunkSize-14),z=minZ+7+rng()*(chunkSize-14),attempt=0;
+      while((Math.hypot(x-home.x,z-home.z)<34||waterBodies.some(w=>inWater(x,z,w)))&&attempt++<8){
+        x=minX+7+rng()*(chunkSize-14);z=minZ+7+rng()*(chunkSize-14);
+      }
+      if(Math.hypot(x-home.x,z-home.z)>=34&&!waterBodies.some(w=>inWater(x,z,w)))makePredator(x,z,chunk);
+    }
+  }
+  function unloadChunk(chunk){
+    function disposeGeometry(object){
+      object.traverse(child=>{if(child.geometry)child.geometry.dispose()});
+      scene.remove(object);
+    }
+    chunk.trees.forEach(entry=>disposeGeometry(entry.g));
+    chunk.objects.forEach(object=>{
+      disposeGeometry(object);
+      if(object.userData.ownedMaterial)object.material.dispose();
+    });
+    chunk.pickups.forEach(pickup=>{
+      disposeGeometry(pickup.group);
+      pickup.group.traverse(child=>{if(child.material)child.material.dispose()});
+      const index=pickups.indexOf(pickup);if(index>=0)pickups.splice(index,1);
+    });
+    chunk.animals.forEach(actor=>{
+      disposeGeometry(actor.g);actor.uniqueMaterials.forEach(material=>material.dispose());
+      const index=animals.indexOf(actor);if(index>=0)animals.splice(index,1);
+    });
+    chunk.predators.forEach(actor=>{
+      disposeGeometry(actor.g);actor.fur.dispose();actor.eye.dispose();
+      const index=predators.indexOf(actor);if(index>=0)predators.splice(index,1);
+    });
+    chunk.waterBodies.forEach(body=>{
+      body.meshes.forEach(mesh=>{scene.remove(mesh);mesh.geometry.dispose()});
+      body.waterMaterial.dispose();
+      const index=waterBodies.indexOf(body);if(index>=0)waterBodies.splice(index,1);
+    });
+    chunk.colliders.forEach(collider=>{const index=colliders.indexOf(collider);if(index>=0)colliders.splice(index,1)});
+    chunk.trees.forEach(entry=>{const index=trees.indexOf(entry);if(index>=0)trees.splice(index,1)});
+    chunks.delete(chunk.key);
+  }
+  let loadedChunkX=null,loadedChunkZ=null;
+  function updateChunks(){
+    const inInterior=playerState.insideHouse||playerState.inCave;
+    const worldX=inInterior?(playerState.outsideReturn?.x||home.x):player.x;
+    const worldZ=inInterior?(playerState.outsideReturn?.z||home.z):player.z;
+    const cx=Math.floor(worldX/chunkSize),cz=Math.floor(worldZ/chunkSize),radius=GAME_CONFIG.world.streamRadius;
+    if(cx===loadedChunkX&&cz===loadedChunkZ)return;
+    loadedChunkX=cx;loadedChunkZ=cz;
+    for(let x=cx-radius;x<=cx+radius;x++)for(let z=cz-radius;z<=cz+radius;z++){
+      const key=`${x},${z}`;exploredChunks.add(key);if(!chunks.has(key))buildChunk(x,z);
+    }
+    for(const chunk of Array.from(chunks.values())){
+      if(Math.abs(chunk.cx-cx)>radius+1||Math.abs(chunk.cz-cz)>radius+1)unloadChunk(chunk);
+    }
+    ground.position.x=cx*chunkSize;ground.position.z=cz*chunkSize;
+  }
+  const savedInside=Boolean(savedState&&savedState.insideHouse);
+  const savedCaveId=savedState&&validCaveIds.has(savedState.caveId)?savedState.caveId:null;
+  const savedPlayer=savedState&&savedState.player?savedState.player:null;
+  const player={
+    x:savedPlayer&&Number.isFinite(savedPlayer.x)?savedPlayer.x:0,
+    y:1.7,
+    z:savedPlayer&&Number.isFinite(savedPlayer.z)?savedPlayer.z:0,
+    vx:0,vz:0,stamina:100,jumpY:0,verticalSpeed:0,grounded:true
+  };
+  const weatherParticleCount=150,weatherPositions=new Float32Array(weatherParticleCount*3);
+  for(let i=0;i<weatherParticleCount;i++){
+    weatherPositions[i*3]=player.x+rand(-18,18);weatherPositions[i*3+1]=rand(2,18);weatherPositions[i*3+2]=player.z+rand(-18,18);
+  }
+  const weatherGeometry=new THREE.BufferGeometry();
+  weatherGeometry.setAttribute('position',new THREE.BufferAttribute(weatherPositions,3));
+  const weatherMaterial=new THREE.PointsMaterial({color:0x9bdbe7,size:.11,transparent:true,opacity:.65});
+  const weatherParticles=new THREE.Points(weatherGeometry,weatherMaterial);weatherParticles.frustumCulled=false;weatherParticles.visible=false;scene.add(weatherParticles);
+  function addBox(parent,material,x,y,z,width,height,depth){
+    const object=new THREE.Mesh(new THREE.BoxGeometry(width,height,depth),material);
+    object.position.set(x,y,z);parent.add(object);return object;
+  }
+  const landmarks=GAME_CONFIG.landmarks.map(item=>({...item}));
+  const landmarkColliders=[];
+  function buildLandmark(site){
+    const group=new THREE.Group(),stone=mat(0x74776a),darkStone=mat(0x4e5e54),wood=mat(0x76513a),canvas=mat(0x967447);
+    if(site.type==='arch'){
+      addBox(group,stone,-2,1.8,0,.8,3.6,.9);addBox(group,stone,2,1.8,0,.8,3.6,.9);
+      addBox(group,darkStone,0,3.65,0,4.7,.7,.95);
+      landmarkColliders.push(addCollider(site.x-2,site.z, .75,'landmark'),addCollider(site.x+2,site.z,.75,'landmark'));
+    }else if(site.type==='camp'){
+      addBox(group,wood,0,.65,0,2.4,1.3,.16);addBox(group,canvas,0,1.38,0,2.8,.18,1.2);
+      addBox(group,darkStone,-1.7,.22,1.3,1.6,.18,.2);addBox(group,darkStone,1.7,.22,1.3,1.6,.18,.2);
+      const fire=new THREE.Mesh(new THREE.CylinderGeometry(.55,.65,.14,8),stone);fire.position.set(0,.08,1.6);group.add(fire);
+      landmarkColliders.push(addCollider(site.x,site.z,.9,'landmark'));
+    }else if(site.type==='lookout'){
+      for(const x of [-1.6,1.6])for(const z of [-1.4,1.4]){
+        addBox(group,wood,x,2.1,z,.2,4.2,.2);
+        landmarkColliders.push(addCollider(site.x+x,site.z+z,.3,'landmark'));
+      }
+      addBox(group,wood,0,2.3,0,3.8,.22,3.5);
+      addBox(group,canvas,0,4.5,0,4.2,.25,3.8);
+      addBox(group,wood,0,3.2,-1.55,3.2,.1,.12);
+    }else{
+      const stones=[[0,-2],[-1.8,-1],[1.8,-1],[-2,1],[2,1],[0,2]];
+      stones.forEach(([x,z],i)=>{
+        const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.55+(i%2)*.12,0),i%2?stone:darkStone);
+        rock.position.set(x,.35,z);group.add(rock);
+      });
+      addBox(group,canvas,0,1.65,0,1.6,.32,.1);
+      landmarkColliders.push(addCollider(site.x,site.z,.45,'landmark'));
+    }
+    group.position.set(site.x,0,site.z);scene.add(group);site.group=group;
+  }
+  landmarks.forEach(buildLandmark);
+  const caveRooms=[];
+  function buildCaveRoom(cave){
+    const group=new THREE.Group(),stone=mat(0x46504c),floorMaterial=mat(0x37423e),crystal=mat(cave.id==='crystal-hollow'?0x71d2db:0x9b83d8,.45,{emissive:cave.id==='crystal-hollow'?0x144e54:0x392453,emissiveIntensity:.75});
+    const floorMesh=new THREE.Mesh(new THREE.PlaneGeometry(28,20),floorMaterial);floorMesh.rotation.x=-Math.PI/2;floorMesh.position.y=-.12;group.add(floorMesh);
+    addBox(group,stone,0,1.7,-9.6,28,3.5,.8);addBox(group,stone,-13.6,1.7,0,.8,3.5,20);addBox(group,stone,13.6,1.7,0,.8,3.5,20);
+    addBox(group,stone,0,1.7,9.6,10,3.5,.8);
+    addBox(group,stone,0,3.65,0,28,.5,20);
+    for(let i=0;i<7;i++){
+      const shard=new THREE.Mesh(new THREE.ConeGeometry(.25+i%3*.08,1.1+i%2*.5,5),crystal);
+      shard.position.set(-10+i*3,.5+(i%2)*.1,-7+(i%3)*3);group.add(shard);
+    }
+    group.position.set(cave.interiorX,0,cave.interiorZ);scene.add(group);
+    const light=new THREE.PointLight(cave.id==='crystal-hollow'?0x82e0ea:0xa99afa,2,24);
+    light.position.set(cave.interiorX,2.5,cave.interiorZ-1);scene.add(light);
+    caveRooms.push({id:cave.id,name:cave.name,x:cave.interiorX,z:cave.interiorZ,group,light});
+  }
+  GAME_CONFIG.caves.forEach(buildCaveRoom);
+  const cabinPalette=CABIN_THEMES[cabinTheme];
+  const cabinMaterials={
+    wall:mat(cabinPalette.wall),darkWood:mat(0x573d2c),roof:mat(0x594738),
+    trim:mat(0xd0b27a),glass:mat(0x81b9b7,.35,{emissive:0x244e4b}),
+    floor:mat(cabinPalette.floor),insideWall:mat(cabinPalette.inside),rug:mat(cabinPalette.rug),
+    bedding:mat(0xd4c59a),blanket:mat(cabinPalette.blanket),stone:mat(0x77766b),
+    metal:mat(0x393d37),fire:mat(0xff9a42,.3,{emissive:0xff5711,emissiveIntensity:1.6})
+  };
+  const doorWorld={x:home.x,z:home.z-3.8};
+  addBox(scene,cabinMaterials.darkWood,home.x,1.15,home.z-3.57,1.15,2.3,.16);
+  for(const side of [-1,1]){
+    addBox(scene,cabinMaterials.trim,home.x+side*2.7,1.35,home.z-3.66,1.25,1.05,.05);
+    addBox(scene,cabinMaterials.glass,home.x+side*2.7,1.35,home.z-3.7,1.05,.85,.035);
+    addBox(scene,cabinMaterials.wall,home.x+side*4.48,1.5,home.z,.18,3,7);
+    addCollider(home.x+side*4.48,home.z,GAME_CONFIG.collision.cabin,'cabin');
+  }
+  addBox(scene,cabinMaterials.wall,home.x,1.5,home.z+3.48,9,3,.18);
+  addBox(scene,cabinMaterials.wall,home.x-2.95,1.5,home.z-3.48,3.1,3,.18);
+  addBox(scene,cabinMaterials.wall,home.x+2.95,1.5,home.z-3.48,3.1,3,.18);
+  addBox(scene,cabinMaterials.wall,home.x,2.65,home.z-3.48,2.8,.7,.18);
+  const roofNear=addBox(scene,cabinMaterials.roof,home.x,3.75,home.z-1.15,10,.25,4.3);
+  const roofFar=addBox(scene,cabinMaterials.roof,home.x,3.75,home.z+1.15,10,.25,4.3);
+  roofNear.rotation.x=-.48;roofFar.rotation.x=.48;
+  const gableGeometry=new THREE.BufferGeometry();
+  gableGeometry.setAttribute('position',new THREE.Float32BufferAttribute([
+    home.x-4.5,3,home.z-3.58,home.x,5.05,home.z-3.58,home.x+4.5,3,home.z-3.58,
+    home.x+4.5,3,home.z+3.58,home.x,5.05,home.z+3.58,home.x-4.5,3,home.z+3.58
+  ],3));
+  gableGeometry.setIndex([0,1,2,3,4,5]);gableGeometry.computeVertexNormals();
+  scene.add(new THREE.Mesh(gableGeometry,mat(0x8c6844,1,{side:THREE.DoubleSide})));
+  addBox(scene,cabinMaterials.stone,home.x+3.1,4.25,home.z+1.15,.72,1.4,.72);
+  addBox(scene,cabinMaterials.darkWood,home.x+3.1,5,home.z+1.15,.92,.16,.92);
+  addBox(scene,cabinMaterials.metal,home.x-1.2,2.08,home.z-3.78,.22,.38,.16);
+  const cabinLampGlass=addBox(scene,cabinMaterials.fire,home.x-1.2,2.06,home.z-3.88,.12,.19,.04);
+  cabinLampGlass.material=mat(0xffc56d,.3,{emissive:0x9b4a12,emissiveIntensity:.7});
+  addBox(scene,cabinMaterials.trim,home.x-1.2,2.32,home.z-3.78,.34,.06,.24);
+  const cabinLampLight=new THREE.PointLight(0xffb95e,.4,7);cabinLampLight.position.set(home.x-1.2,2.1,home.z-4.1);scene.add(cabinLampLight);
+  let porchBuilt=false,gardenBuilt=false;
+  function buildCabinPorch(){
+    if(porchBuilt)return;
+    addBox(scene,cabinMaterials.darkWood,home.x,.08,home.z-4.35,5.4,.16,1.5);
+    addBox(scene,cabinMaterials.trim,home.x,2.8,home.z-4.8,5.5,.16,.18);
+    for(const side of [-1,1]){
+      addBox(scene,cabinMaterials.darkWood,home.x+side*2.5,1.4,home.z-4.8,.14,2.8,.14);
+      addCollider(home.x+side*2.5,home.z-4.8,.2,'porch post');
+    }
+    porchBuilt=true;
+  }
+  function buildCabinGarden(){
+    if(gardenBuilt)return;
+    addBox(scene,cabinMaterials.darkWood,home.x+5.3,.22,home.z+2.2,2.8,.44,1.4);
+    addCollider(home.x+5.3,home.z+2.2,.9,'garden planter');
+    for(let i=0;i<5;i++){
+      const plant=addBox(scene,mat(i%2?0x78914d:0x587647),home.x+4.3+i*.5,.62,home.z+2.2,.12,.65,.12);
+      plant.rotation.z=(i%2?1:-1)*.2;
+    }
+    gardenBuilt=true;
+  }
+  if(cabinUpgrades.porch)buildCabinPorch();
+  if(cabinUpgrades.garden)buildCabinGarden();
+  addCollider(home.x-2.95,home.z-3.48,GAME_CONFIG.collision.cabin,'cabin');
+  addCollider(home.x+2.95,home.z-3.48,GAME_CONFIG.collision.cabin,'cabin');
+  addCollider(home.x,home.z+3.48,GAME_CONFIG.collision.cabin,'cabin');
+  addCollider(doorWorld.x,doorWorld.z,.6,'door');
+  const cabinSign=addBox(scene,mats.wood,home.x,2.35,home.z-3.72,1.35,.35,.08);
+  cabinSign.material=mat(0x9d7446);
+  const homeTierGroups=[];
+  function makeHomeTier(tier,build){
+    const group=new THREE.Group();group.position.set(home.x,0,home.z);build(group);group.visible=homeTier>=tier;scene.add(group);homeTierGroups.push({tier,group});
+  }
+  makeHomeTier(2,group=>{
+    addBox(group,cabinMaterials.darkWood,0,.12,-5.2,8,.2,2.3);
+    for(const x of [-3.6,3.6])for(const z of [-6.1,-4.3])addBox(group,cabinMaterials.trim,x,1.2,z,.14,2.2,.14);
+    addBox(group,cabinMaterials.trim,0,2.3,-6.1,7.4,.15,.15);
+  });
+  makeHomeTier(3,group=>{
+    addBox(group,cabinMaterials.wall,0,4.35,.4,4.2,1.5,2.4);
+    addBox(group,cabinMaterials.roof,-1,5.25,.4,2.4,.18,2.8).rotation.z=-.52;
+    addBox(group,cabinMaterials.roof,1,5.25,.4,2.4,.18,2.8).rotation.z=.52;
+    addBox(group,cabinMaterials.glass,0,4.35,-.84,1.3,.75,.05);
+  });
+  makeHomeTier(4,group=>{
+    addBox(group,cabinMaterials.wall,-6,1.25,1.1,3.4,2.5,5.2);
+    addBox(group,cabinMaterials.roof,-6,2.65,1.1,3.8,.22,5.6);
+    addBox(group,cabinMaterials.glass,-6,1.5,-1.56,1.2,.85,.05);
+    addBox(group,cabinMaterials.darkWood,-6,.12,3.9,3.6,.2,1.4);
+  });
+  makeHomeTier(5,group=>{
+    addBox(group,cabinMaterials.darkWood,6,2.2,1,2.8,4.4,2.8);
+    addBox(group,cabinMaterials.trim,6,4.5,1,3.2,.2,3.2);
+    addBox(group,cabinMaterials.roof,6,5.25,1,3.5,.2,3.5);
+    const flag=addBox(group,mat(0xd8865a),7.65,5.2,1,.08,1.4,.08);
+    addBox(group,mat(0xe5ca89),8.05,5.55,1,.8,.42,.06);
+  });
+  function updateHomeTierVisuals(){homeTierGroups.forEach(item=>item.group.visible=homeTier>=item.tier)}
+  const shopPos=GAME_CONFIG.shop;
+  const shopWood=mat(0x745039),shopRoof=mat(0x6a4934),shopCloth=mat(0xb55245);
+  addBox(scene,shopWood,shopPos.x,1.05,shopPos.z,4.4,2.1,.2);
+  addBox(scene,shopRoof,shopPos.x,2.25,shopPos.z,5.2,.25,2.6);
+  addBox(scene,shopWood,shopPos.x,1.05,shopPos.z-1.1,4.1,1.8,.15);
+  addBox(scene,shopCloth,shopPos.x,2.05,shopPos.z-1.27,4.6,.38,.12);
+  addBox(scene,cabinMaterials.trim,shopPos.x,2.5,shopPos.z-1.35,2.4,.48,.12);
+  addCollider(shopPos.x,shopPos.z+1.4,1.2,'trading post');
+  const superPos={x:shopPos.superX,z:shopPos.superZ};
+  addBox(scene,mat(0x324d68),superPos.x,1.05,superPos.z,4.2,2.1,.2);
+  addBox(scene,mat(0x536987),superPos.x,2.25,superPos.z,5,.25,2.6);
+  addBox(scene,mat(0x9c80cc),superPos.x,2.1,superPos.z-1.25,3.8,.35,.12);
+  addBox(scene,mat(0xffd260),superPos.x,1.65,superPos.z-1.38,.55,.55,.08);
+  addCollider(superPos.x,superPos.z+1.35,1.2,'outfitter');
+
+  const insideX=interior.x,insideZ=interior.z;
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,7),cabinMaterials.floor);
+  floor.rotation.x=-Math.PI/2;floor.position.set(insideX,-.12,insideZ);scene.add(floor);
+  const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(8,7),cabinMaterials.darkWood);
+  ceiling.rotation.x=Math.PI/2;ceiling.position.set(insideX,2.92,insideZ);scene.add(ceiling);
+  for(let beam=-1;beam<=1;beam++)addBox(scene,cabinMaterials.trim,insideX,2.78,insideZ+beam*2.15,8.1,.12,.16);
+  addBox(scene,cabinMaterials.insideWall,insideX-4.1,1.45,insideZ, .2,2.9,7.2);
+  addBox(scene,cabinMaterials.insideWall,insideX+4.1,1.45,insideZ, .2,2.9,7.2);
+  addBox(scene,cabinMaterials.insideWall,insideX,1.45,insideZ+3.55,8.4,2.9,.2);
+  addBox(scene,cabinMaterials.insideWall,insideX-2.8,1.45,insideZ-3.55,2.8,2.9,.2);
+  addBox(scene,cabinMaterials.insideWall,insideX+2.8,1.45,insideZ-3.55,2.8,2.9,.2);
+  addBox(scene,cabinMaterials.insideWall,insideX,2.7,insideZ-3.55,2.8,.4,.2);
+  for(const side of [-1,1]){
+    addBox(scene,cabinMaterials.trim,insideX+side*3.98,1.8,insideZ-1.15,.06,1.2,1.65);
+    addBox(scene,cabinMaterials.glass,insideX+side*3.94,1.8,insideZ-1.15,.04,.92,1.35);
+  }
+  addCollider(insideX-4.1,insideZ,.55,'home wall');addCollider(insideX+4.1,insideZ,.55,'home wall');
+  addCollider(insideX,insideZ+3.55,.55,'home wall');
+  addCollider(insideX-2.8,insideZ-3.55,.55,'home wall');addCollider(insideX+2.8,insideZ-3.55,.55,'home wall');
+  addBox(scene,cabinMaterials.rug,insideX, -.035,insideZ+.5,3.3,.025,2.3);
+  // Bed, blanket, bedside chest and lantern.
+  addBox(scene,cabinMaterials.darkWood,insideX+2.6,.28,insideZ+1.65,2.1,.45,2.7);
+  addBox(scene,cabinMaterials.bedding,insideX+2.6,.56,insideZ+1.65,2, .22,2.55);
+  addBox(scene,cabinMaterials.blanket,insideX+2.6,.7,insideZ+2.35,2,.12,1.15);
+  addBox(scene,cabinMaterials.bedding,insideX+2.6,.71,insideZ+.82,1.6,.12,.55);
+  addCollider(insideX+2.6,insideZ+1.65,1.35,'bed');
+  addBox(scene,cabinMaterials.darkWood,insideX+1.1,.35,insideZ+.6,.75,.7,.75);
+  addBox(scene,cabinMaterials.trim,insideX+1.1,.75,insideZ+.6,.85,.1,.85);
+  const lantern=addBox(scene,cabinMaterials.fire,insideX+1.1,1.02,insideZ+.6,.18,.22,.18);
+  lantern.material=mat(0xffc56d,.3,{emissive:0x8e4910,emissiveIntensity:.8});
+  addCollider(insideX+1.1,insideZ+.6,.55,'bedside table');
+  // Table, chairs, shelf, books and warm little hearth.
+  addBox(scene,cabinMaterials.darkWood,insideX-2.1,.82,insideZ+1.75,2,.16,1.35);
+  for(const [dx,dz] of [[-.85,-.5],[.85,-.5],[-.85,.5],[.85,.5]])addBox(scene,cabinMaterials.darkWood,insideX-2.1+dx,.38,insideZ+1.75+dz,.12,.76,.12);
+  addCollider(insideX-2.1,insideZ+1.75,1.1,'table');
+  addBox(scene,cabinMaterials.darkWood,insideX-2.3,.38,insideZ+.2,.75,.72,.72);
+  addCollider(insideX-2.3,insideZ+.2,.65,'chair');
+  addBox(scene,cabinMaterials.stone,insideX-3.05,.8,insideZ-2.25,1.35,1.55,.55);
+  addBox(scene,cabinMaterials.metal,insideX-3.05,1.9,insideZ-2.25,1.15,.18,.45);
+  addBox(scene,cabinMaterials.fire,insideX-3.05,.45,insideZ-1.94,.45,.5,.08);
+  addCollider(insideX-3.05,insideZ-2.25,.95,'hearth');
+  const fireLight=new THREE.PointLight(0xff9a42,1.6,9);fireLight.position.set(insideX-3.05,1,insideZ-1.5);scene.add(fireLight);
+  addBox(scene,cabinMaterials.darkWood,insideX+3.45,1.35,insideZ-2.1,.55,2.4,1.15);
+  for(let shelf=0;shelf<3;shelf++)addBox(scene,cabinMaterials.trim,insideX+3.1, .7+shelf*.7,insideZ-2.1,.75,.09,1.2);
+  for(let book=0;book<6;book++)addBox(scene,mat([0x9d5147,0x597c68,0xceb06d][book%3]),insideX+3.18+(book%2)*.24,.98+Math.floor(book/2)*.7,insideZ-2.42,.16,.42,.12);
+  addCollider(insideX+3.45,insideZ-2.1,.85,'bookcase');
+  const homeDoorInside={x:insideX,z:insideZ-2.6};
+  addBox(scene,cabinMaterials.darkWood,insideX,1.15,insideZ-3.42,1.25,2.25,.12);
+  addBox(scene,cabinMaterials.darkWood,insideX,2.05,insideZ+3.42,1.8,1.25,.1);
+  addBox(scene,mat(0x5c826b),insideX,2.05,insideZ+3.35,1.5,.95,.05);
+  addBox(scene,mat(0x557c9a),insideX,1.8,insideZ+3.31,1.5,.22,.04);
+  const homeLight=new THREE.PointLight(0xffd69a,1.1,13);homeLight.position.set(insideX,2.65,insideZ);scene.add(homeLight);
+  const trophyDisplay=new THREE.Group();
+  addBox(trophyDisplay,cabinMaterials.darkWood,0,0,0,2.6,.95,.18);
+  const trophyBody=new THREE.Mesh(new THREE.BoxGeometry(1.05,.28,.16),mat(0xb8d0c8));
+  const trophyTail=new THREE.Mesh(new THREE.ConeGeometry(.2,.34,4),mat(0xb8d0c8));
+  trophyTail.rotation.z=Math.PI/2;trophyTail.position.set(-.65,.02,-.02);
+  trophyBody.position.set(0,.02,-.12);trophyDisplay.add(trophyBody,trophyTail);
+  trophyDisplay.position.set(insideX,2.12,insideZ+3.4);scene.add(trophyDisplay);
+  function updateTrophyDisplay(){
+    const active=cabinUpgrades.trophyWall&&Boolean(trophyFish);
+    trophyDisplay.visible=active;
+    if(active){trophyBody.material.color.setHex(trophyFish.color);trophyTail.material.color.setHex(trophyFish.color)}
+  }
+  updateTrophyDisplay();
+  let legacyCash=0;
+  try {legacyCash=Number(localStorage.getItem('wildrunCash')||0)} catch(error) {console.error('Could not read the wallet save',error)}
+  const savedMoney=savedState&&Number.isFinite(savedState.money)?savedState.money:legacyCash;
+  const rod=new THREE.Group(),rodMat=mat(0x75482d);
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.018,.035,1.35,5),rodMat);
+  shaft.rotation.x=-.5;shaft.rotation.z=-.25;shaft.position.set(.42,-.68,-1.15);rod.add(shaft);
+  const grip=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.22,5),mat(0xc19a62));
+  grip.position.set(.48,-.98,-1.08);rod.add(grip);camera.add(rod);scene.add(camera);
+  const playerLantern=new THREE.PointLight(0xffc56d,.75,9);playerLantern.position.set(.2,.2,-.25);playerLantern.visible=false;camera.add(playerLantern);
+  const bobber=new THREE.Group(),bobTop=new THREE.Mesh(new THREE.SphereGeometry(.15,6,4),mat(0xff765d)),bobBottom=new THREE.Mesh(new THREE.SphereGeometry(.11,6,4),mat(0xf7edc9));
+  bobTop.position.y=.12;bobBottom.position.y=-.06;bobber.add(bobTop,bobBottom);scene.add(bobber);bobber.visible=false;
+  const line=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xf5e9c5}));
+  scene.add(line);line.visible=false;
+  const playerState={
+    yaw:savedPlayer&&Number.isFinite(savedPlayer.yaw)?savedPlayer.yaw:0,
+    pitch:savedPlayer&&Number.isFinite(savedPlayer.pitch)?clamp(savedPlayer.pitch,-.72,.72):0,
+    locked:false,started:false,inventoryOpen:false,shopOpen:false,superShopOpen:false,skillsOpen:false,mapOpen:false,homeOpen:false,journalOpen:false,settingsOpen:false,activeTab:'items',
+    insideHouse:savedInside&&!savedCaveId,inCave:Boolean(savedCaveId),caveId:savedCaveId,
+    outsideReturn:savedState&&savedState.outsideReturn&&Number.isFinite(savedState.outsideReturn.x)&&Number.isFinite(savedState.outsideReturn.z)?savedState.outsideReturn:null
+  };
+  updateChunks();
+  let dragPointer=null;
+  let money=Number.isFinite(savedMoney)?Math.max(0,savedMoney):0;
+  let playerHealth=savedState&&Number.isFinite(savedState.playerHealth)?clamp(savedState.playerHealth,1,100):100;
+  let fishCaught=savedState&&Number.isFinite(savedState.fishCaught)?Math.max(0,Math.floor(savedState.fishCaught)):0;
+  let bestCatch=savedState&&typeof savedState.bestCatch==='string'?savedState.bestCatch:'—';
+  let fishing='ready',biteTimer=0,reelTimer=0,reelProgress=0,reelClicksNeeded=GAME_CONFIG.fishing.clicksToLand,fishOnLine=null,castWater=null,castLuckBonus=0,castPos=null,castOrigin=null,toastTime=0,fightPulse=0;
+  let bossSequence=[],bossActionIndex=0,bossErrors=0,predatorRepelTimer=0;
+  let chargeStartedAt=0,suppressNextClick=false,castAnimation=0,catchAnimation=0;
+  const savedInventory=savedState&&savedState.inventory?savedState.inventory:{};
+  const savedFish=Array.isArray(savedInventory.fish)?savedInventory.fish.filter(f=>f&&typeof f.name==='string'&&Number.isFinite(f.value)&&Number.isFinite(Number(f.weight))):[];
+  const inventory={
+    berries:Number.isFinite(savedInventory.berries)?Math.max(0,Math.floor(savedInventory.berries)):0,
+    mushrooms:Number.isFinite(savedInventory.mushrooms)?Math.max(0,Math.floor(savedInventory.mushrooms)):0,
+    wood:Number.isFinite(savedInventory.wood)?Math.max(0,Math.floor(savedInventory.wood)):0,
+    bait:Number.isFinite(savedInventory.bait)?Math.max(0,Math.floor(savedInventory.bait)):0,
+    fish:savedFish
+  };
+  Object.entries(GAME_CONFIG.items).forEach(([key,item])=>{
+    if(item.kind==='consumable'||item.kind==='bait'){
+      const savedCount=savedInventory[key];
+      inventory[key]=Number.isFinite(savedCount)?Math.max(0,Math.floor(savedCount)):0;
+    }
+  });
+  const ownedRods=new Set(Array.isArray(savedState&&savedState.ownedRods)?savedState.ownedRods.filter(key=>GAME_CONFIG.rods.some(rodInfo=>rodInfo.key===key)):[]);
+  ownedRods.add('pine');
+  let equippedRod=ownedRods.has(savedState&&savedState.equippedRod)?savedState.equippedRod:'pine';
+  const ownedGear=new Set(Array.isArray(savedState&&savedState.ownedGear)?savedState.ownedGear.filter(key=>GAME_CONFIG.items[key]&&GAME_CONFIG.items[key].kind==='gear'):[]);
+  const equippedGear=new Set(Array.isArray(savedState&&savedState.equippedGear)?savedState.equippedGear.filter(key=>ownedGear.has(key)):[]);
+  const skillLevels={};
+  GAME_CONFIG.skills.forEach(skill=>{
+    const level=savedState&&savedState.skills&&savedState.skills[skill.key];
+    skillLevels[skill.key]=Number.isInteger(level)?clamp(level,0,skill.max):0;
+  });
+  let skillPoints=savedState&&Number.isFinite(savedState.skillPoints)?Math.max(0,Math.floor(savedState.skillPoints)):0;
+  let temporaryLuck=savedState&&Number.isFinite(savedState.temporaryLuck)?savedState.temporaryLuck:0;
+  let temporaryBuffSeconds=savedState&&Number.isFinite(savedState.temporaryBuffSeconds)?Math.max(0,savedState.temporaryBuffSeconds):0;
+  let gameClock=savedState&&Number.isFinite(savedState.gameClock)?((savedState.gameClock%1)+1)%1:GAME_CONFIG.clock.startHour/24;
+  let baitArmedKey=savedState&&typeof savedState.baitArmedKey==='string'&&inventory[savedState.baitArmedKey]>0?savedState.baitArmedKey:(savedState&&savedState.baitArmed&&inventory.bait>0?'bait':null);
+  let activeSlot=savedState&&Number.isInteger(savedState.activeSlot)?clamp(savedState.activeSlot,0,4):0;
+  if(!fishCaught)fishCaught=inventory.fish.length;
+  const species=GAME_CONFIG.fish;
+  const DAILY_CONTRACTS=[
+    {id:'angler',title:'Steady Angler',goal:2,reward:90,description:'Catch any 2 fish today.'},
+    {id:'rare',title:'A Special Find',goal:1,reward:140,description:'Catch an Uncommon, Rare, or Legendary fish.'},
+    {id:'heavy',title:'Big One',goal:1,reward:160,description:'Catch a fish weighing at least 2 kg.'}
+  ];
+  let contractDay=savedState&&Number.isInteger(savedState.contractDay)?savedState.contractDay:worldDay;
+  let contractProgress=savedState&&Number.isInteger(savedState.contractProgress)?Math.max(0,savedState.contractProgress):0;
+  let contractCompleted=Boolean(savedState&&savedState.contractCompleted);
+  const knownFish=new Set(Array.isArray(savedState&&savedState.knownFish)?savedState.knownFish.filter(name=>species.some(fish=>fish.name===name)):[]);
+  const gameSettings={sound:true,sensitivity:1,uiScale:1,reducedMotion:false,...(savedState&&savedState.settings&&typeof savedState.settings==='object'?savedState.settings:{})};
+  gameSettings.sound=gameSettings.sound!==false;
+  gameSettings.sensitivity=clamp(Number(gameSettings.sensitivity)||1,.5,2);
+  gameSettings.uiScale=clamp(Number(gameSettings.uiScale)||1,.8,1.25);
+  gameSettings.reducedMotion=Boolean(gameSettings.reducedMotion);
+  let audioContext=null;
+  const keys={};
+  let touchMode=false;
+  let touchRunning=false,touchCrouching=false,touchMovePointer=null,touchCastPointer=null,touchCastCharging=false;
+  function updateTouchMode(){
+    touchMode=navigator.maxTouchPoints>0||matchMedia('(pointer: coarse)').matches||innerWidth<=760;
+    $('touchControls').setAttribute('aria-hidden',String(!touchMode));
+    document.body.classList.toggle('touch-mode',touchMode);
+  }
+  updateTouchMode();addEventListener('resize',updateTouchMode);
+  function clearTouchMovement(){
+    keys.KeyW=keys.KeyA=keys.KeyS=keys.KeyD=false;
+    $('touchKnob').style.left='50%';$('touchKnob').style.top='50%';
+    touchMovePointer=null;
+  }
+  function updateTouchMovement(event){
+    if(!touchMovePointer||event.pointerId!==touchMovePointer.id)return;
+    const rect=$('touchStick').getBoundingClientRect(),max=rect.width*.31;
+    let dx=event.clientX-touchMovePointer.x,dy=event.clientY-touchMovePointer.y;
+    const distance=Math.hypot(dx,dy);
+    if(distance>max){dx=dx/distance*max;dy=dy/distance*max}
+    $('touchKnob').style.left=`calc(50% + ${dx}px)`;$('touchKnob').style.top=`calc(50% + ${dy}px)`;
+    keys.KeyW=dy<-10;keys.KeyS=dy>10;keys.KeyA=dx<-10;keys.KeyD=dx>10;
+  }
+  $('touchStick').addEventListener('pointerdown',event=>{
+    event.preventDefault();event.stopPropagation();
+    const rect=$('touchStick').getBoundingClientRect();
+    touchMovePointer={id:event.pointerId,x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+    $('touchStick').setPointerCapture(event.pointerId);updateTouchMovement(event);
+  });
+  $('touchStick').addEventListener('pointermove',updateTouchMovement);
+  $('touchStick').addEventListener('pointerup',event=>{if(touchMovePointer&&event.pointerId===touchMovePointer.id)clearTouchMovement()});
+  $('touchStick').addEventListener('pointercancel',clearTouchMovement);
+  $('touchRun').addEventListener('click',()=>{
+    touchRunning=!touchRunning;
+    $('touchRun').classList.toggle('active',touchRunning);
+    $('touchRun').setAttribute('aria-pressed',String(touchRunning));
+  });
+  $('touchCrouch').addEventListener('click',()=>{
+    touchCrouching=!touchCrouching;
+    $('touchCrouch').classList.toggle('active',touchCrouching);
+    $('touchCrouch').setAttribute('aria-pressed',String(touchCrouching));
+  });
+  $('touchInteract').addEventListener('click',interact);
+  $('touchPack').addEventListener('click',()=>toggleInventory());
+  $('touchJump').addEventListener('pointerdown',event=>{
+    event.preventDefault();event.stopPropagation();keys.Space=true;handleSpacePress();
+    $('touchJump').setPointerCapture(event.pointerId);
+  });
+  ['pointerup','pointercancel'].forEach(type=>$('touchJump').addEventListener(type,()=>{keys.Space=false}));
+  $('touchCast').addEventListener('pointerdown',event=>{
+    event.preventDefault();event.stopPropagation();
+    if(!playerState.started)return;
+    touchCastPointer=event.pointerId;
+    touchCastCharging=activeSlot===0&&fishing==='ready';
+    if(touchCastCharging)chargeStartedAt=performance.now();
+    $('touchCast').setPointerCapture(event.pointerId);
+  });
+  $('touchCast').addEventListener('pointerup',event=>{
+    if(event.pointerId!==touchCastPointer)return;
+    event.preventDefault();event.stopPropagation();
+    if(touchCastCharging&&chargeStartedAt>0){
+      const power=clamp((performance.now()-chargeStartedAt)/(GAME_CONFIG.fishing.chargeSeconds*1000),0,1);
+      chargeStartedAt=0;cast(power);updateHud();
+    }else useSelectedItem();
+    touchCastPointer=null;touchCastCharging=false;
+  });
+  $('touchCast').addEventListener('pointercancel',event=>{
+    if(event.pointerId!==touchCastPointer)return;
+    chargeStartedAt=0;touchCastPointer=null;touchCastCharging=false;updateHud();
+  });
+  function notify(text){
+    $('toast').textContent=text;$('toast').classList.add('show');toastTime=2.5;
+    if(!gameSettings.sound)return;
+    try{
+      const AudioEngine=window.AudioContext||window.webkitAudioContext;
+      if(!AudioEngine)return;
+      audioContext=audioContext||new AudioEngine();
+      const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
+      oscillator.type='square';oscillator.frequency.value=660;gain.gain.setValueAtTime(.035,audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.09);
+      oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start();oscillator.stop(audioContext.currentTime+.09);
+    }catch(error){console.warn('Wildrun sound effect unavailable',error)}
+  }
+  function getDailyContract(){
+    if(contractDay!==worldDay){contractDay=worldDay;contractProgress=0;contractCompleted=false}
+    return DAILY_CONTRACTS[worldDay%DAILY_CONTRACTS.length];
+  }
+  function recordContractCatch(fish,weight){
+    const contract=getDailyContract();
+    if(contractCompleted)return;
+    const qualifies=contract.id==='angler'||(contract.id==='rare'&&['Uncommon','Rare','Legendary'].includes(fish.rarity))||(contract.id==='heavy'&&weight>=2);
+    if(!qualifies)return;
+    contractProgress=Math.min(contract.goal,contractProgress+1);
+    if(contractProgress>=contract.goal){
+      contractCompleted=true;money+=contract.reward;inventory.bait+=2;
+      notify(`CONTRACT COMPLETE · +$${contract.reward} · +2 BAIT`);
+    }
+  }
+  function renderJournal(){
+    const contract=getDailyContract(),progress=Math.min(contract.goal,contractProgress);
+    $('dailyContract').innerHTML=`<div class="homecard"><b>📌 ${contract.title} · Day ${worldDay+1}</b>${contract.description}<p>Progress: ${progress}/${contract.goal} · Reward: $${contract.reward} + 2 bait</p><div class="meter"><i style="width:${progress/contract.goal*100}%"></i></div><strong>${contractCompleted?'COMPLETE — REWARD PAID':'Contract reward is paid automatically when complete.'}</strong></div>`;
+    $('adventureProgress').innerHTML=`<div class="homecard"><b>🏕️ WILDERNESS CAMPAIGN · TIER ${homeTier}/5 · PRESTIGE ${prestigeLevel}</b>${landmarks.filter(site=>discoveredLandmarks.has(site.id)).length}/${landmarks.length} landmarks · ${caveRelicsFound.size}/${GAME_CONFIG.caves.length} cave relics · ${bossesDefeated.size}/${GAME_CONFIG.caves.length} bosses defeated<p>${GAME_CONFIG.caves.map(cave=>`${cave.name}: ${bossesDefeated.has(cave.bossId)?'BOSS DEFEATED':caveRelicsFound.has(cave.id)?'RELIC FOUND':'UNEXPLORED'}`).join(' · ')}</p></div>`;
+    $('fishJournal').innerHTML=species.map(fish=>knownFish.has(fish.name)
+      ?`<div class="homecard"><b>${fish.icon} ${fish.name}</b>${fish.rarity} · ${fish.min}–${fish.max} kg · ${fish.season||'All seasons'}</div>`
+      :'<div class="homecard"><b>❔ Unknown fish</b>Discover this species by catching it.</div>').join('');
+  }
+  function applyGameSettings(){
+    document.documentElement.style.setProperty('--ui-scale',String(clamp(Number(gameSettings.uiScale)||1,.8,1.25)));
+  }
+  function saveGame(){
+    try {
+      const inventorySave={wood:inventory.wood,fish:inventory.fish};
+      Object.entries(GAME_CONFIG.items).forEach(([key,item])=>{
+        if(item.kind==='consumable'||item.kind==='bait')inventorySave[key]=inventory[key]||0;
+      });
+      localStorage.setItem(SAVE_KEY,JSON.stringify({
+        version:6,money,fishCaught,bestCatch,insideHouse:playerState.insideHouse,inCave:playerState.inCave,caveId:playerState.caveId,
+        gameClock,baitArmed:Boolean(baitArmedKey),baitArmedKey,activeSlot,
+        ownedRods:Array.from(ownedRods),equippedRod,ownedGear:Array.from(ownedGear),equippedGear:Array.from(equippedGear),
+        skills:skillLevels,skillPoints,temporaryLuck,temporaryBuffSeconds,
+        exploredChunks:Array.from(exploredChunks),discoveredLandmarks:Array.from(discoveredLandmarks),waypointId,
+        cabinUpgrades,ownedCabinThemes:Array.from(ownedCabinThemes),cabinTheme,homeTier,worldDay,gardenHarvestDay,trophyFish:trophyFish?{name:trophyFish.name,color:trophyFish.color}:null,
+        prestigeLevel,playerHealth,bossesDefeated:Array.from(bossesDefeated),caveRelicsFound:Array.from(caveRelicsFound),
+        contractDay,contractProgress,contractCompleted,knownFish:Array.from(knownFish),settings:gameSettings,
+        outsideReturn:playerState.outsideReturn,
+        player:{x:player.x,z:player.z,yaw:playerState.yaw,pitch:playerState.pitch},
+        inventory:inventorySave,
+        pickups:pickups.filter(p=>!p.id).map(p=>({type:p.type,x:p.x,z:p.z,got:p.got})),
+        generatedGathered:Array.from(generatedGathered)
+      }));
+      localStorage.setItem('wildrunCash',String(money));
+    } catch(error) {
+      console.error('Could not save Wildrun progress',error);
+      notify('Progress could not be saved in this browser');
+    }
+  }
+  function getBonuses(){
+    const rodInfo=GAME_CONFIG.rods.find(item=>item.key===equippedRod)||GAME_CONFIG.rods[0];
+    const bonuses={
+      luck:rodInfo.luck+temporaryLuck,castBonus:rodInfo.castBonus,reelBonus:rodInfo.reelBonus,
+      staminaDrain:rodInfo.staminaDrain,staminaRegen:0,speedMultiplier:1,jumpBonus:0,
+      gatherBonus:0,woodBonus:0,sellBonus:0,jetpack:false,lantern:false
+    };
+    if(playerState.insideHouse&&cabinUpgrades.hearth)bonuses.staminaRegen+=28;
+    equippedGear.forEach(key=>{
+      const item=GAME_CONFIG.items[key];
+      if(!item)return;
+      bonuses.luck+=item.luckBonus||0;bonuses.castBonus+=item.castBonus||0;
+      bonuses.reelBonus+=item.reelBonus||0;bonuses.staminaDrain*=item.staminaDrain||1;
+      bonuses.staminaRegen+=item.staminaRegen||0;bonuses.speedMultiplier+=item.speedBonus||0;
+      bonuses.jumpBonus+=item.jumpBonus||0;bonuses.gatherBonus+=item.gatherBonus||0;
+      bonuses.woodBonus+=item.woodBonus||0;bonuses.sellBonus+=item.sellBonus||0;
+      bonuses.jetpack=bonuses.jetpack||Boolean(item.jetpack);bonuses.lantern=bonuses.lantern||Boolean(item.lantern);
+    });
+    GAME_CONFIG.skills.forEach(skill=>{
+      const level=skillLevels[skill.key]||0;
+      if(skill.stat==='luckBonus')bonuses.luck+=skill.amount*level;
+      else if(skill.stat==='speedBonus')bonuses.speedMultiplier+=skill.amount*level;
+      else if(skill.stat==='staminaDrain')bonuses.staminaDrain*=Math.pow(1-skill.amount,level);
+      else bonuses[skill.stat]+=skill.amount*level;
+    });
+    bonuses.jetpackFuelMultiplier=bonuses.staminaDrain;
+    return bonuses;
+  }
+  function prestigeDifficulty(){return 1+prestigeLevel*.65}
+  function prestigeReward(base){return Math.max(1,Math.round(base/(1+prestigeLevel*.22)))}
+  function updateRodAppearance(){
+    const rodInfo=GAME_CONFIG.rods.find(item=>item.key===equippedRod)||GAME_CONFIG.rods[0];
+    rodMat.color.setHex(rodInfo.color);
+  }
+  updateRodAppearance();
+  function updateHud(){
+    $('money').textContent='$'+money.toLocaleString();
+    $('fishcount').textContent=fishCaught;
+    $('bestcatch').textContent=bestCatch;
+    $('homeButton').classList.toggle('hidden',!playerState.insideHouse);
+    $('stamina').style.width=player.stamina+'%';
+    $('health').style.width=playerHealth+'%';$('healthText').textContent=`${Math.ceil(playerHealth)} / 100`;
+    $('rodstatus').textContent=fishing==='ready'?`🎣 ${GAME_CONFIG.rods.find(item=>item.key===equippedRod).name}`:fishing==='waiting'?'🪝 Waiting for a bite':fishing==='bite'?'‼ BITE — CLICK TO HOOK':fishing==='boss'?'🐉 BOSS CHALLENGE':'🐟 Fish on the line!';
+    const touchCastLabel=activeSlot!==0?'USE':fishing==='ready'?'HOLD<br>CAST':fishing==='waiting'?'WAIT':fishing==='bite'?'HOOK':'REEL';
+    if($('touchCast').innerHTML!==touchCastLabel)$('touchCast').innerHTML=touchCastLabel;
+    $('linefill').style.width=fishing==='hooked'||fishing==='boss'?Math.max(0,100-reelProgress*100)+'%':'100%';
+    $('reelstatus').textContent=fishing==='boss'?`${bossSequence[bossActionIndex]==='brace'?'SPACE · BRACE':'CLICK · REEL'} · ${bossActionIndex}/${bossSequence.length} · ${Math.ceil(reelTimer)}s`:
+      fishing==='hooked'?`${fishOnLine.rarity} · ${Math.ceil(reelTimer)}s · ${Math.round(reelProgress*100)}%`:baitArmedKey?`${GAME_CONFIG.items[baitArmedKey].name} ready`:'Ready to cast';
+    const charging=chargeStartedAt>0&&playerState.started&&activeSlot===0&&fishing==='ready';
+    $('castCharge').classList.toggle('active',charging);
+    $('castPowerFill').style.width=`${charging?clamp((performance.now()-chargeStartedAt)/(GAME_CONFIG.fishing.chargeSeconds*1000),0,1)*100:0}%`;
+    const hour=Math.floor(gameClock*24),minute=Math.floor((gameClock*24-hour)*60);
+    $('timeOfDay').textContent=`${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')}`;
+    const season=getSeasonName(),weather=getWeatherName(),weatherLabel=$('weatherInfo');
+    weatherLabel.textContent=`${season} · ${weather}`;
+    weatherLabel.classList.toggle('weather-rain',weather==='Rain'||weather==='Snow');
+    weatherLabel.classList.toggle('weather-fog',weather==='Fog');
+  }
+  function drawWorldMap(){
+    const canvas=$('worldMap'),context=canvas.getContext('2d'),width=canvas.width,height=canvas.height;
+    const scale=Math.min(width,height)/(chunkSize*9),centerX=width/2,centerY=height/2,cellSize=chunkSize*scale;
+    const activeCave=GAME_CONFIG.caves.find(cave=>cave.id===playerState.caveId);
+    const mapCenter=playerState.outsideReturn|| (playerState.inCave&&activeCave?{x:activeCave.entranceX,z:activeCave.entranceZ}:null) || {x:player.x,z:player.z};
+    const toMap=(x,z)=>({x:centerX+(x-mapCenter.x)*scale,y:centerY+(z-mapCenter.z)*scale});
+    context.clearRect(0,0,width,height);context.fillStyle='#10231e';context.fillRect(0,0,width,height);
+    for(let x=0;x<Math.ceil(width/cellSize)+2;x++)for(let z=0;z<Math.ceil(height/cellSize)+2;z++){
+      const worldX=mapCenter.x+(x-Math.ceil(width/cellSize)/2)*chunkSize;
+      const worldZ=mapCenter.z+(z-Math.ceil(height/cellSize)/2)*chunkSize;
+      const cx=Math.floor(worldX/chunkSize),cz=Math.floor(worldZ/chunkSize);
+      const point=toMap(cx*chunkSize,cz*chunkSize);
+      if(exploredChunks.has(`${cx},${cz}`)){
+        context.fillStyle='#365443';context.fillRect(point.x,point.y,cellSize,cellSize);
+      }
+      context.strokeStyle='#54715b';context.lineWidth=1;context.strokeRect(point.x,point.y,cellSize,cellSize);
+    }
+    context.save();context.beginPath();context.rect(0,0,width,height);context.clip();
+    waterBodies.forEach(body=>{
+      if(body.shape==='river'){
+        context.strokeStyle='#54b8c2';context.lineWidth=Math.max(3,body.width*scale*.72);context.lineCap='round';
+        for(let i=0;i<body.points.length-1;i++){
+          const a=body.points[i],b=body.points[i+1],midX=(a.x+b.x)/2,midZ=(a.z+b.z)/2;
+          if(!exploredChunks.has(`${Math.floor(midX/chunkSize)},${Math.floor(midZ/chunkSize)}`))continue;
+          const pa=toMap(a.x,a.z),pb=toMap(b.x,b.z);context.beginPath();context.moveTo(pa.x,pa.y);context.lineTo(pb.x,pb.y);context.stroke();
+        }
+      }else if(exploredChunks.has(`${Math.floor(body.x/chunkSize)},${Math.floor(body.z/chunkSize)}`)){
+        const point=toMap(body.x,body.z);
+        context.fillStyle='#328e9c';context.beginPath();context.ellipse(point.x,point.y,body.rx*scale,body.rz*scale,0,0,Math.PI*2);context.fill();
+      }
+    });
+    landmarks.filter(site=>discoveredLandmarks.has(site.id)).forEach(site=>{
+      const point=toMap(site.x,site.z),selected=waypointId===site.id;
+      context.fillStyle=selected?'#ffd66e':'#f0e5bc';context.beginPath();context.arc(point.x,point.y,selected?7:5,0,Math.PI*2);context.fill();
+      context.fillStyle='#fff0bd';context.font='bold 11px monospace';context.fillText(site.name,point.x+8,point.y-7);
+    });
+    context.fillStyle='#ffe77e';const playerPoint=toMap(mapCenter.x,mapCenter.z);
+    context.beginPath();context.moveTo(playerPoint.x,playerPoint.y-9);context.lineTo(playerPoint.x-6,playerPoint.y+6);context.lineTo(playerPoint.x+6,playerPoint.y+6);context.closePath();context.fill();
+    context.restore();
+    $('mapList').innerHTML='<h3>KNOWN LANDMARKS</h3>'+(landmarks.filter(site=>discoveredLandmarks.has(site.id)).map(site=>`<p><b>${site.name}</b><br>${site.description}<button data-waypoint="${site.id}">${waypointId===site.id?'WAYPOINT SET':'SET WAYPOINT'}</button></p>`).join('')||'<p>None discovered yet. Look for unusual structures as you explore.</p>')+
+      `<p>${exploredChunks.size} wilderness regions explored · ${discoveredLandmarks.size}/${landmarks.length} landmarks found</p>`;
+    $('mapList').querySelectorAll('[data-waypoint]').forEach(button=>button.addEventListener('click',()=>{
+      waypointId=waypointId===button.dataset.waypoint?null:button.dataset.waypoint;
+      saveGame();drawWorldMap();updateInteractionHint();
+    }));
+  }
+  function toggleMap(force){
+    playerState.mapOpen=typeof force==='boolean'?force:!playerState.mapOpen;
+    $('mapOverlay').classList.toggle('hidden',!playerState.mapOpen);
+    if(playerState.mapOpen){document.exitPointerLock?.();drawWorldMap();saveGame()}
+    else saveGame();
+  }
+  function toggleJournal(force){
+    const opening=typeof force==='boolean'?force:!playerState.journalOpen;
+    if(opening&&(playerState.mapOpen||playerState.homeOpen||playerState.settingsOpen||playerState.inventoryOpen||playerState.shopOpen||playerState.superShopOpen||playerState.skillsOpen))return;
+    playerState.journalOpen=opening;$('journalPanel').classList.toggle('hidden',!opening);
+    if(opening){document.exitPointerLock?.();renderJournal()}else saveGame();
+  }
+  function toggleSettings(force){
+    const opening=typeof force==='boolean'?force:!playerState.settingsOpen;
+    if(opening&&(playerState.mapOpen||playerState.homeOpen||playerState.journalOpen||playerState.inventoryOpen||playerState.shopOpen||playerState.superShopOpen||playerState.skillsOpen))return;
+    playerState.settingsOpen=opening;$('settingsPanel').classList.toggle('hidden',!opening);
+    if(opening){
+      document.exitPointerLock?.();
+      $('soundToggle').checked=gameSettings.sound;$('sensitivitySlider').value=gameSettings.sensitivity;
+      $('uiScaleSlider').value=gameSettings.uiScale;$('reducedMotionToggle').checked=gameSettings.reducedMotion;
+    }else saveGame();
+  }
+  function settingsChanged(){
+    gameSettings.sound=$('soundToggle').checked;
+    gameSettings.sensitivity=clamp(Number($('sensitivitySlider').value),.5,2);
+    gameSettings.uiScale=clamp(Number($('uiScaleSlider').value),.8,1.25);
+    gameSettings.reducedMotion=$('reducedMotionToggle').checked;
+    applyGameSettings();saveGame();
+  }
+  applyGameSettings();
+  function saleValue(){return inventory.fish.reduce((sum,f)=>sum+f.value,0)}
+  const hotbarItems=[
+    {key:'rod',icon:'🎣',name:'Fishing rod'},
+    ...['berries','mushrooms','bait','wood'].map(key=>({key,...GAME_CONFIG.items[key]}))
+  ];
+  function itemCount(slot){
+    const key=hotbarItems[slot].key;
+    return key==='rod'?'∞':inventory[key];
+  }
+  function renderHotbar(){
+    $('hotbar').innerHTML=hotbarItems.map((item,index)=>
+      `<button class="hot-slot${index===activeSlot?' active':''}" data-slot="${index}" title="${index+1}: ${item.name}">${item.icon}<small>${index+1} · ${itemCount(index)}</small></button>`
+    ).join('');
+    $('hotbar').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+      activeSlot=Number(button.dataset.slot);renderHotbar();updateHud();
+    }));
+  }
+  function renderCatalogCards(goods,containerId,rods=[]){
+    const cards=goods.map(key=>{
+      const item=GAME_CONFIG.items[key],owned=ownedGear.has(key),equipped=equippedGear.has(key);
+      const action=item.kind==='gear'?(owned?(equipped?'EQUIPPED · UNEQUIP':'EQUIP'): `BUY · $${item.price}`):`BUY ONE · $${item.price}`;
+      const disabled=item.kind==='gear'?(!owned&&money<item.price):money<item.price;
+      return `<div class="shopcard"><b>${item.icon} ${item.name}${item.kind==='gear'?` · ${owned?'OWNED':'$'+item.price}`:` · $${item.price}`}</b><br>${item.description}<button data-item="${key}" ${disabled?'disabled':''}>${action}</button></div>`;
+    });
+    rods.forEach(rod=>{
+      const owned=ownedRods.has(rod.key),equipped=equippedRod===rod.key;
+      const action=owned?(equipped?'EQUIPPED':'EQUIP'):`BUY · $${rod.price}`;
+      cards.push(`<div class="shopcard"><b>${rod.icon} ${rod.name} · ${owned?'OWNED':'$'+rod.price}</b><br>${rod.description}<br>Luck +${Math.round(rod.luck*100)}% · Cast +${rod.castBonus}m · Reel +${Math.round(rod.reelBonus*100)}%<button data-rod="${rod.key}" ${!owned&&money<rod.price?'disabled':''}>${action}</button></div>`);
+    });
+    const container=$(containerId);
+    if(containerId==='shopCards')$('shopMoney').textContent='$'+money.toLocaleString();
+    container.innerHTML=cards.join('');
+    container.querySelectorAll('[data-item]').forEach(button=>button.addEventListener('click',()=>{
+      const key=button.dataset.item,item=GAME_CONFIG.items[key];
+      if(item.kind==='gear'&&ownedGear.has(key)){
+        if(equippedGear.has(key))equippedGear.delete(key);else equippedGear.add(key);
+        saveGame();renderCatalogCards(goods,containerId,rods);updateHud();notify(`${item.name.toUpperCase()} ${equippedGear.has(key)?'EQUIPPED':'UNEQUIPPED'}`);return;
+      }
+      if(money<item.price){notify('NOT ENOUGH COINS');return}
+      money-=item.price;
+      if(item.kind==='gear'){ownedGear.add(key);equippedGear.add(key)}
+      else inventory[key]=(inventory[key]||0)+1;
+      saveGame();renderCatalogCards(goods,containerId,rods);renderHotbar();updateHud();notify(`BOUGHT ${item.name.toUpperCase()}`);
+    }));
+    container.querySelectorAll('[data-rod]').forEach(button=>button.addEventListener('click',()=>{
+      const rod=GAME_CONFIG.rods.find(item=>item.key===button.dataset.rod);
+      if(ownedRods.has(rod.key))equippedRod=rod.key;
+      else if(money>=rod.price){money-=rod.price;ownedRods.add(rod.key);equippedRod=rod.key}
+      else{notify('NOT ENOUGH COINS');return}
+      updateRodAppearance();saveGame();renderCatalogCards(goods,containerId,rods);updateHud();notify(`${rod.name.toUpperCase()} EQUIPPED`);
+    }));
+  }
+  function renderShop(){
+    $('shopMoney').textContent='$'+money.toLocaleString();
+    renderCatalogCards(GAME_CONFIG.shop.goods,'shopCards',GAME_CONFIG.rods.filter(rod=>rod.key!=='pine'&&rod.key!=='starfall'));
+    $('shopCards').insertAdjacentHTML('beforeend',`<div class="shopcard"><b>${GAME_CONFIG.items.wood.icon} Sell gathered wood</b><br>You have ${inventory.wood} pieces · $${GAME_CONFIG.items.wood.sellPrice} each<button data-sell-wood ${inventory.wood?'':'disabled'}>SELL ALL · $${inventory.wood*GAME_CONFIG.items.wood.sellPrice}</button></div>`);
+    $('shopCards').querySelector('[data-sell-wood]').addEventListener('click',()=>{
+      if(!inventory.wood){notify('YOU HAVE NO WOOD TO SELL');return}
+      const quantity=inventory.wood,total=quantity*GAME_CONFIG.items.wood.sellPrice;inventory.wood=0;money+=total;
+      saveGame();renderShop();renderHotbar();updateHud();notify(`SOLD ${quantity} WOOD · +$${total}`);
+    });
+  }
+  function renderSuperShop(){
+    renderCatalogCards(GAME_CONFIG.shop.superGoods,'superShopCards',GAME_CONFIG.rods.filter(rod=>rod.key==='starfall'));
+  }
+  function renderSkills(){
+    $('skillPoints').textContent=skillPoints;
+    $('skillGrid').innerHTML=GAME_CONFIG.skills.map(skill=>{
+      const level=skillLevels[skill.key],locked=skill.requires&&skillLevels[skill.requires]===0,done=level>=skill.max;
+      const disabled=locked||done||skillPoints===0;
+      const action=done?'MAX LEVEL':locked?'LOCKED':`UPGRADE · 1 POINT`;
+      return `<div class="skillcard"><b>${skill.icon} ${skill.name} · ${level}/${skill.max}</b>${skill.description}<button data-skill="${skill.key}" ${disabled?'disabled':''}>${action}</button></div>`;
+    }).join('');
+    $('skillGrid').querySelectorAll('[data-skill]').forEach(button=>button.addEventListener('click',()=>{
+      const skill=GAME_CONFIG.skills.find(item=>item.key===button.dataset.skill);
+      if(!skill||skillPoints<1||skillLevels[skill.key]>=skill.max||(skill.requires&&!skillLevels[skill.requires]))return;
+      skillPoints--;skillLevels[skill.key]++;saveGame();renderSkills();updateHud();notify(`${skill.name.toUpperCase()} UPGRADED`);
+    }));
+  }
+  function toggleSuperShop(force){
+    playerState.superShopOpen=typeof force==='boolean'?force:!playerState.superShopOpen;
+    $('superShop').classList.toggle('hidden',!playerState.superShopOpen);
+    if(playerState.superShopOpen){document.exitPointerLock?.();renderSuperShop()}
+    else saveGame();
+  }
+  function toggleSkills(force){
+    playerState.skillsOpen=typeof force==='boolean'?force:!playerState.skillsOpen;
+    $('skills').classList.toggle('hidden',!playerState.skillsOpen);
+    if(playerState.skillsOpen){document.exitPointerLock?.();renderSkills()}
+    else saveGame();
+  }
+  const CABIN_UPGRADES=[
+    {key:'hearth',name:'Stone Hearth',icon:'🔥',cost:260,description:'Restores stamina faster while you are inside.'},
+    {key:'trophyWall',name:'Angler’s Trophy Wall',icon:'🐟',cost:420,description:'Displays your latest catch as a cabin keepsake.'},
+    {key:'garden',name:'Kitchen Garden',icon:'🌱',cost:560,description:'Harvest berries and mushrooms once each in-game day.'},
+    {key:'porch',name:'Wraparound Porch',icon:'🪵',cost:780,description:'Adds a covered porch to your cabin exterior.'}
+  ];
+  const CRAFT_RECIPES=[
+    {key:'bait',name:'Bait bundle',icon:'🪱',ingredients:{wood:1,berries:2},output:3,description:'1 wood + 2 berries'},
+    {key:'trailRation',name:'Trail ration',icon:'🥪',ingredients:{berries:2,mushrooms:1},output:1,description:'2 berries + 1 mushroom'},
+    {key:'luckyTea',name:'Lucky tea',icon:'🍵',ingredients:{mushrooms:2,wood:1},output:1,description:'2 mushrooms + 1 wood'},
+    {key:'deluxeBait',name:'Deluxe fly bait',icon:'🪰',ingredients:{wood:2,berries:1,mushrooms:1},output:1,description:'2 wood + 1 berry + 1 mushroom'},
+    {key:'flare',name:'Wildlife flare',icon:'🧨',ingredients:{wood:2,mushrooms:2},output:1,description:'2 wood + 2 mushrooms'}
+  ];
+  const HOME_TIERS=[
+    {tier:2,name:'Trailside Porch',cost:500,wood:6,fish:3,bosses:0,description:'A covered porch, entry lights, and a place to sort supplies.'},
+    {tier:3,name:'Angler’s Loft',cost:1800,wood:14,fish:10,bosses:1,description:'A loft addition and trophy lookout. Prove yourself against a cave boss.'},
+    {tier:4,name:'Ranger Wing',cost:5200,wood:28,fish:25,bosses:1,description:'A complete side wing for long expeditions and harder nights.'},
+    {tier:5,name:'Wildrun Lodge',cost:12000,wood:48,fish:50,bosses:2,description:'The finished lodge. Defeat both cave bosses to complete the wilderness campaign.'}
+  ];
+  function upgradeHomeTier(){
+    const tier=HOME_TIERS.find(item=>item.tier===homeTier+1);
+    if(!tier)return;
+    const cost=Math.ceil(tier.cost*prestigeDifficulty()),wood=tier.wood+prestigeLevel*2;
+    if(money<cost||inventory.wood<wood||fishCaught<tier.fish||bossesDefeated.size<tier.bosses){
+      notify('MORE COINS, LUMBER, FISHING EXPERIENCE, OR BOSS TROPHIES ARE NEEDED');return;
+    }
+    money-=cost;inventory.wood-=wood;homeTier=tier.tier;updateHomeTierVisuals();
+    saveGame();renderHome();updateHud();renderHotbar();notify(`${tier.name.toUpperCase()} COMPLETED · HOME TIER ${homeTier}`);
+  }
+  function prestige(){
+    if(homeTier<5||bossesDefeated.size<GAME_CONFIG.caves.length){notify('FINISH THE TIER 5 LODGE AND DEFEAT BOTH CAVE BOSSES FIRST');return}
+    if(!confirm(`Begin Prestige ${prestigeLevel+1}? Your wallet, fish, skills, map, home tier, boss records, and gathered materials reset. Owned rods, gear, cabin upgrades, and themes remain. The wilderness becomes 65% harder per Prestige.`))return;
+    prestigeLevel++;money=0;fishCaught=0;bestCatch='—';skillPoints=0;playerHealth=100;player.stamina=100;
+    Object.keys(skillLevels).forEach(key=>skillLevels[key]=0);
+    Object.keys(inventory).forEach(key=>{if(key==='fish')inventory.fish=[];else inventory[key]=0});
+    homeTier=1;worldDay=0;gameClock=GAME_CONFIG.clock.startHour/24;gardenHarvestDay=-1;
+    bossesDefeated.clear();caveRelicsFound.clear();knownFish.clear();exploredChunks.clear();discoveredLandmarks.clear();waypointId=null;trophyFish=null;
+    contractDay=worldDay;contractProgress=0;contractCompleted=false;temporaryLuck=0;temporaryBuffSeconds=0;predatorRepelTimer=0;
+    playerState.insideHouse=true;playerState.inCave=false;playerState.caveId=null;playerState.outsideReturn=null;
+    player.x=insideX;player.z=homeDoorInside.z+1.4;player.vx=player.vz=0;cancelFishing(null);
+    pickups.forEach(pickup=>{pickup.got=false;pickup.group.visible=true});generatedGathered.clear();
+    updateHomeTierVisuals();updateTrophyDisplay();updateChunks();
+    saveGame();renderHome();renderHotbar();updateHud();
+    notify(`PRESTIGE ${prestigeLevel} · WILDERNESS DIFFICULTY +65%`);
+  }
+  function craftRecipe(recipe){
+    if(!playerState.insideHouse||!recipe||Object.entries(recipe.ingredients).some(([key,count])=>(inventory[key]||0)<count)){
+      notify('NOT ENOUGH MATERIALS TO CRAFT THAT');return;
+    }
+    Object.entries(recipe.ingredients).forEach(([key,count])=>inventory[key]-=count);
+    inventory[recipe.key]=(inventory[recipe.key]||0)+recipe.output;
+    saveGame();renderHome();renderHotbar();notify(`CRAFTED ${recipe.output} ${GAME_CONFIG.items[recipe.key].name.toUpperCase()}`);
+  }
+  function applyCabinTheme(key){
+    const theme=CABIN_THEMES[key];
+    if(!theme||!ownedCabinThemes.has(key))return false;
+    cabinTheme=key;
+    cabinMaterials.wall.color.setHex(theme.wall);cabinMaterials.insideWall.color.setHex(theme.inside);
+    cabinMaterials.floor.color.setHex(theme.floor);cabinMaterials.rug.color.setHex(theme.rug);
+    cabinMaterials.blanket.color.setHex(theme.blanket);
+    return true;
+  }
+  function renderHome(){
+    $('homeMoney').textContent='$'+money.toLocaleString();
+    const nextTier=HOME_TIERS.find(item=>item.tier===homeTier+1);
+    if(nextTier){
+      const cost=Math.ceil(nextTier.cost*prestigeDifficulty()),wood=nextTier.wood+prestigeLevel*2;
+      const bossesReady=bossesDefeated.size>=nextTier.bosses;
+      $('homeProgress').innerHTML=`<b>HOME TIER ${homeTier} / 5 · ${nextTier.name}</b>${nextTier.description}<p>Requirements: $${cost} · ${wood} wood · ${nextTier.fish} fish caught · ${nextTier.bosses} boss ${nextTier.bosses===1?'trophy':'trophies'}</p><button id="buildHomeTier" ${money<cost||inventory.wood<wood||fishCaught<nextTier.fish||!bossesReady?'disabled':''}>BUILD TIER ${nextTier.tier}</button>`;
+      $('buildHomeTier').addEventListener('click',upgradeHomeTier);
+    }else $('homeProgress').innerHTML='<b>HOME TIER 5 / 5 · WILDRUN LODGE</b>Campaign complete. Both cave bosses are the final prestige challenge.';
+    const prestigeReady=homeTier>=5&&bossesDefeated.size>=GAME_CONFIG.caves.length;
+    $('prestigeProgress').innerHTML=`<b>PRESTIGE ${prestigeLevel}</b>Difficulty multiplier: ×${prestigeDifficulty().toFixed(2)}. Prestige resets your run while keeping owned rods, gear, cabin comforts, and decor.<p>Requirement: Tier 5 lodge and both cave bosses defeated.</p><button id="prestigeButton" ${prestigeReady?'':'disabled'}>PRESTIGE · RESET & RAISE DIFFICULTY</button>`;
+    $('prestigeButton').addEventListener('click',prestige);
+    $('homeUpgrades').innerHTML=CABIN_UPGRADES.map(upgrade=>{
+      const owned=cabinUpgrades[upgrade.key];
+      return `<div class="homecard"><b>${upgrade.icon} ${upgrade.name}</b>${upgrade.description}<button data-home-upgrade="${upgrade.key}" ${owned||money<upgrade.cost?'disabled':''}>${owned?'INSTALLED':`UPGRADE · $${upgrade.cost}`}</button></div>`;
+    }).join('');
+    $('cabinThemes').innerHTML=Object.entries(CABIN_THEMES).map(([key,theme])=>{
+      const owned=ownedCabinThemes.has(key),active=cabinTheme===key;
+      return `<div class="homecard"><b>🎨 ${theme.name}</b>${active?'Current cabin palette':`Warm interior and exterior color set.`}<button data-cabin-theme="${key}" ${!owned&&money<theme.cost?'disabled':''}>${active?'APPLIED':owned?'APPLY':`UNLOCK · $${theme.cost}`}</button></div>`;
+    }).join('');
+    $('craftRecipes').innerHTML=CRAFT_RECIPES.map(recipe=>{
+      const available=Object.entries(recipe.ingredients).every(([key,count])=>(inventory[key]||0)>=count);
+      return `<div class="homecard"><b>${recipe.icon} ${recipe.name} ×${recipe.output}</b>${recipe.description}<button data-craft="${recipe.key}" ${available?'':'disabled'}>CRAFT</button></div>`;
+    }).join('');
+    $('gardenHarvest').classList.toggle('hidden',!cabinUpgrades.garden);
+    $('gardenHarvest').disabled=gardenHarvestDay===worldDay;
+    $('homeUpgrades').querySelectorAll('[data-home-upgrade]').forEach(button=>button.addEventListener('click',()=>{
+      const upgrade=CABIN_UPGRADES.find(item=>item.key===button.dataset.homeUpgrade);
+      if(!upgrade||cabinUpgrades[upgrade.key]||money<upgrade.cost)return;
+      money-=upgrade.cost;cabinUpgrades[upgrade.key]=true;
+      if(upgrade.key==='porch')buildCabinPorch();
+      if(upgrade.key==='garden')buildCabinGarden();
+      if(upgrade.key==='trophyWall')updateTrophyDisplay();
+      saveGame();renderHome();updateHud();notify(`${upgrade.name.toUpperCase()} INSTALLED`);
+    }));
+    $('cabinThemes').querySelectorAll('[data-cabin-theme]').forEach(button=>button.addEventListener('click',()=>{
+      const key=button.dataset.cabinTheme,theme=CABIN_THEMES[key];
+      if(!theme)return;
+      if(!ownedCabinThemes.has(key)){
+        if(money<theme.cost)return;
+        money-=theme.cost;ownedCabinThemes.add(key);
+      }
+      applyCabinTheme(key);saveGame();renderHome();updateHud();notify(`${theme.name.toUpperCase()} CABIN THEME APPLIED`);
+    }));
+    $('craftRecipes').querySelectorAll('[data-craft]').forEach(button=>button.addEventListener('click',()=>{
+      craftRecipe(CRAFT_RECIPES.find(recipe=>recipe.key===button.dataset.craft));
+    }));
+  }
+  function toggleHome(force){
+    if(!playerState.insideHouse){notify('CABIN IMPROVEMENTS ARE ONLY AVAILABLE AT HOME');return}
+    playerState.homeOpen=typeof force==='boolean'?force:!playerState.homeOpen;
+    $('homePanel').classList.toggle('hidden',!playerState.homeOpen);
+    if(playerState.homeOpen){document.exitPointerLock?.();renderHome()}
+    else saveGame();
+  }
+  function toggleShop(force){
+    playerState.shopOpen=typeof force==='boolean'?force:!playerState.shopOpen;
+    $('shop').classList.toggle('hidden',!playerState.shopOpen);
+    if(playerState.shopOpen){document.exitPointerLock?.();renderShop()}
+    else saveGame();
+  }
+  function useItem(key){
+    const item=GAME_CONFIG.items[key];
+    if(!item)return false;
+    if(item.kind==='bait'){
+      if(!inventory[key]){notify(`NO ${item.name.toUpperCase()} LEFT`);return true}
+      baitArmedKey=key;notify(`${item.name.toUpperCase()} READY · NEXT CAST`);saveGame();updateHud();return true;
+    }
+    if(item.kind==='consumable'){
+      if(!inventory[key]){notify(`NO ${item.name.toUpperCase()} LEFT`);return true}
+      inventory[key]--;
+      if(item.staminaRestore)player.stamina=Math.min(100,player.stamina+item.staminaRestore);
+      if(item.luckBoost){temporaryLuck+=item.luckBoost;temporaryBuffSeconds=Math.max(temporaryBuffSeconds,item.buffDuration||60)}
+      if(item.repelSeconds)predatorRepelTimer=Math.max(predatorRepelTimer,item.repelSeconds);
+      notify(`${item.name.toUpperCase()} USED${item.staminaRestore?' · STAMINA RESTORED':''}${item.luckBoost?' · LUCK BOOSTED':''}${item.repelSeconds?' · PREDATORS SCATTERED':''}`);
+      saveGame();renderHotbar();updateHud();return true;
+    }
+    return false;
+  }
+  function useSelectedItem(){
+    const selected=hotbarItems[activeSlot];
+    if(selected.key==='rod'){if(fishing==='ready')cast();else if(fishing==='waiting')notify('THE FISH IS CHECKING YOUR BAIT...');else if(fishing==='bite')hookFish();else reelFish();return}
+    if(useItem(selected.key))return;
+    notify("SELL WOOD AT THE WAYFARER'S TRADING POST");
+  }
+  function renderInventory(){
+    const c=$('invcontent');
+    if(playerState.activeTab==='items'){
+      const goods=Object.entries(GAME_CONFIG.items).filter(([,item])=>item.kind==='consumable'||item.kind==='bait');
+      c.innerHTML='<div class="invgrid">'+goods.map(([key,item])=>`<div class="invitem"><span class="emoji">${item.icon}</span><b>${item.name}</b>${inventory[key]||0}${inventory[key]?`<button data-use-item="${key}">USE</button>`:''}</div>`).join('')+
+        `<div class="invitem"><span class="emoji">🪵</span><b>Wood</b>${inventory.wood}</div></div><p>Choose an item with 1–5 or use supplies here. Food restores stamina; bait improves the next cast.</p>`;
+      c.querySelectorAll('[data-use-item]').forEach(button=>button.addEventListener('click',()=>{useItem(button.dataset.useItem);renderInventory()}));
+    }else if(playerState.activeTab==='gear'){
+      const rods=GAME_CONFIG.rods.map(rod=>`<div class="invitem"><span class="emoji">${rod.icon}</span><b>${rod.name}</b>${equippedRod===rod.key?'Equipped':ownedRods.has(rod.key)?'Owned':'Not owned'}${ownedRods.has(rod.key)?`<button data-equip-rod="${rod.key}">EQUIP</button>`:''}</div>`).join('');
+      const gear=Array.from(ownedGear).map(key=>{const item=GAME_CONFIG.items[key];return `<div class="invitem"><span class="emoji">${item.icon}</span><b>${item.name}</b>${equippedGear.has(key)?'Equipped':'Owned'}<button data-equip-item="${key}">${equippedGear.has(key)?'UNEQUIP':'EQUIP'}</button></div>`}).join('');
+      c.innerHTML=`<div class="invgrid">${rods}${gear}</div><p>Rods and gear are purchased at the trading post and outfitter. Equip them here to apply their bonuses.</p>`;
+      c.querySelectorAll('[data-equip-rod]').forEach(button=>button.addEventListener('click',()=>{equippedRod=button.dataset.equipRod;updateRodAppearance();saveGame();renderInventory();updateHud()}));
+      c.querySelectorAll('[data-equip-item]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.equipItem;if(equippedGear.has(key))equippedGear.delete(key);else equippedGear.add(key);saveGame();renderInventory();updateHud()}));
+    }else{
+      c.innerHTML=inventory.fish.length?inventory.fish.map(f=>`<div class="fishrow"><span>${f.icon} <b>${f.name}</b> · ${f.rarity}</span><span>${f.weight} kg · <b>$${f.value}</b></span></div>`).join(''):'<p>Your fish log is empty. Cast from the edge of a pond, lake, or river.</p>';
+    }
+    $('sellvalue').textContent='Fish sale value: $'+saleValue();
+    $('sellfish').disabled=inventory.fish.length===0;
+    renderHotbar();
+  }
+  function toggleInventory(force){
+    playerState.inventoryOpen=typeof force==='boolean'?force:!playerState.inventoryOpen;
+    $('inventory').classList.toggle('hidden',!playerState.inventoryOpen);
+    if(playerState.inventoryOpen){document.exitPointerLock?.();renderInventory()}
+    else saveGame();
+  }
+  document.querySelectorAll('.tabs button').forEach(button=>button.addEventListener('click',()=>{
+    playerState.activeTab=button.dataset.tab;
+    document.querySelectorAll('.tabs button').forEach(other=>other.classList.toggle('active',other===button));
+    renderInventory();
+  }));
+  $('closeInv').addEventListener('click',()=>toggleInventory(false));
+  $('closeShop').addEventListener('click',()=>toggleShop(false));
+  $('openSuperShop').addEventListener('click',()=>toggleSuperShop(true));
+  $('openSkills').addEventListener('click',()=>toggleSkills(true));
+  $('inventorySkills').addEventListener('click',()=>toggleSkills(true));
+  $('closeSuperShop').addEventListener('click',()=>toggleSuperShop(false));
+  $('closeSkills').addEventListener('click',()=>toggleSkills(false));
+  $('mapButton').addEventListener('click',()=>toggleMap(true));
+  $('closeMap').addEventListener('click',()=>toggleMap(false));
+  $('journalButton').addEventListener('click',()=>toggleJournal(true));
+  $('closeJournal').addEventListener('click',()=>toggleJournal(false));
+  $('settingsButton').addEventListener('click',()=>toggleSettings(true));
+  $('closeSettings').addEventListener('click',()=>toggleSettings(false));
+  ['soundToggle','sensitivitySlider','uiScaleSlider','reducedMotionToggle'].forEach(id=>$(id).addEventListener('input',settingsChanged));
+  $('homeButton').addEventListener('click',()=>toggleHome(true));
+  $('closeHome').addEventListener('click',()=>toggleHome(false));
+  $('restAtHome').addEventListener('click',()=>{
+    if(!playerState.insideHouse){notify('REST AT YOUR CABIN');return}
+    if(gameClock*24>=6)worldDay++;
+    player.stamina=100;playerHealth=100;gameClock=6/24;applySeasonVisuals();
+    saveGame();renderHome();updateHud();notify('SLEPT SAFELY · DAWN HAS ARRIVED');
+  });
+  $('gardenHarvest').addEventListener('click',()=>{
+    if(!cabinUpgrades.garden||gardenHarvestDay===worldDay)return;
+    gardenHarvestDay=worldDay;inventory.berries+=4;inventory.mushrooms+=2;
+    saveGame();renderHome();renderHotbar();notify('GARDEN HARVEST · +4 BERRIES · +2 MUSHROOMS');
+  });
+  $('sellfish').addEventListener('click',()=>{
+    if(!inventory.fish.length)return;
+    const total=saleValue(),count=inventory.fish.length;
+    money+=total;inventory.fish=[];saveGame();
+    toggleInventory(true);renderInventory();notify(`SOLD ${count} FISH · +$${total}`);updateHud();
+  });
+  function requestMouseLock(){
+    try {
+      const request=renderer.domElement.requestPointerLock?.();
+      if(request&&typeof request.catch==='function')request.catch(()=>notify('Click the game view to enable mouse look'));
+    } catch {
+      notify('Drag the game view to look around');
+    }
+  }
+  $('start').addEventListener('click',()=>{
+    if(!playerState.insideHouse&&!canOccupy(player.x,player.z)){
+      for(let radius=1;radius<=12;radius++){
+        let placed=false;
+        for(let angle=0;angle<Math.PI*2;angle+=Math.PI/8){
+          const x=player.x+Math.cos(angle)*radius,z=player.z+Math.sin(angle)*radius;
+          if(canOccupy(x,z)){player.x=x;player.z=z;placed=true;break}
+        }
+        if(placed)break;
+      }
+    }
+    playerState.started=true;$('intro').classList.add('hidden');
+    if(!touchMode)requestMouseLock();
+    notify('Find the water ahead and cast your line');
+    updateInteractionHint();saveGame();
+  });
+  document.addEventListener('pointerlockchange',()=>{playerState.locked=document.pointerLockElement===renderer.domElement});
+  renderer.domElement.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'){
+    e.preventDefault();
+    if(playerState.started&&!playerState.inventoryOpen&&!playerState.shopOpen&&!playerState.superShopOpen&&!playerState.skillsOpen&&!playerState.mapOpen&&!playerState.homeOpen&&!playerState.journalOpen&&!playerState.settingsOpen){
+      dragPointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+      renderer.domElement.setPointerCapture(e.pointerId);
+    }
+    return;
+  }
+  if(playerState.started&&!playerState.inventoryOpen&&!playerState.shopOpen&&!playerState.superShopOpen&&!playerState.skillsOpen&&!playerState.mapOpen&&!playerState.homeOpen&&!playerState.journalOpen&&!playerState.settingsOpen&&activeSlot===0&&fishing==='ready'){
+    chargeStartedAt=performance.now();
+    if(!playerState.locked)dragPointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+    if(!playerState.locked)requestMouseLock();
+    e.preventDefault();return;
+  }
+  if(playerState.started&&!playerState.locked)dragPointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+  });
+  renderer.domElement.addEventListener('pointerup',e=>{
+  if(e.pointerType==='touch'){
+    dragPointer=null;suppressNextClick=true;setTimeout(()=>{suppressNextClick=false},250);return;
+  }
+  dragPointer=null;
+  if(chargeStartedAt>0){
+    const power=clamp((performance.now()-chargeStartedAt)/(GAME_CONFIG.fishing.chargeSeconds*1000),0,1);
+    chargeStartedAt=0;suppressNextClick=true;setTimeout(()=>{suppressNextClick=false},250);cast(power);updateHud();
+  }
+  });
+  renderer.domElement.addEventListener('click',()=>{
+  if(suppressNextClick){suppressNextClick=false;return}
+  if(!playerState.started||playerState.inventoryOpen||playerState.shopOpen||playerState.superShopOpen||playerState.skillsOpen||playerState.mapOpen||playerState.homeOpen||playerState.journalOpen||playerState.settingsOpen)return;
+    if(activeSlot!==0){useSelectedItem();return}
+    if(!playerState.locked)requestMouseLock();
+    useSelectedItem();
+  });
+  document.addEventListener('mousemove',e=>{
+    if(!playerState.locked)return;
+    playerState.yaw-=e.movementX*.0022*gameSettings.sensitivity;
+    playerState.pitch=clamp(playerState.pitch-e.movementY*.0017*gameSettings.sensitivity,-.72,.72);
+  });
+  renderer.domElement.addEventListener('pointermove',e=>{
+    if(playerState.locked||!dragPointer||dragPointer.id!==e.pointerId)return;
+    playerState.yaw-=(e.clientX-dragPointer.x)*.004*gameSettings.sensitivity;
+    playerState.pitch=clamp(playerState.pitch-(e.clientY-dragPointer.y)*.003*gameSettings.sensitivity,-.72,.72);
+    dragPointer={id:e.pointerId,x:e.clientX,y:e.clientY};
+  });
+  renderer.domElement.addEventListener('pointercancel',e=>{if(e.pointerType==='touch')dragPointer=null});
+  function handleSpacePress(){
+    if(!playerState.started||playerState.inventoryOpen||playerState.shopOpen||playerState.superShopOpen||playerState.skillsOpen||playerState.mapOpen||playerState.homeOpen||playerState.journalOpen||playerState.settingsOpen)return;
+    if(fishing==='bite')hookFish();
+    else if(fishing==='boss')performBossAction('brace');
+    else if(player.grounded){player.verticalSpeed=GAME_CONFIG.movement.jump+getBonuses().jumpBonus;player.grounded=false}
+  }
+  document.addEventListener('keydown',e=>{
+    keys[e.code]=true;
+    if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();
+    if(/^Digit[1-5]$/.test(e.code)&&!e.repeat){activeSlot=Number(e.code.slice(-1))-1;renderHotbar();updateHud()}
+    if(e.code==='KeyI'&&playerState.started&&!e.repeat&&!playerState.mapOpen&&!playerState.homeOpen&&!playerState.journalOpen&&!playerState.settingsOpen){if(playerState.shopOpen)toggleShop(false);else toggleInventory()}
+    if(e.code==='KeyE'&&!e.repeat)interact();
+    if(e.code==='Escape'&&playerState.inventoryOpen)toggleInventory(false);
+    else if(e.code==='Escape'&&playerState.mapOpen)toggleMap(false);
+    else if(e.code==='Escape'&&playerState.homeOpen)toggleHome(false);
+    else if(e.code==='Escape'&&playerState.skillsOpen)toggleSkills(false);
+    else if(e.code==='Escape'&&playerState.superShopOpen)toggleSuperShop(false);
+    else if(e.code==='Escape'&&playerState.shopOpen)toggleShop(false);
+    else if(e.code==='Escape'&&playerState.journalOpen)toggleJournal(false);
+    else if(e.code==='Escape'&&playerState.settingsOpen)toggleSettings(false);
+    if(e.code==='KeyM'&&playerState.started&&!e.repeat&&!playerState.journalOpen&&!playerState.settingsOpen&&!playerState.homeOpen)toggleMap();
+    if(e.code==='KeyH'&&playerState.started&&playerState.insideHouse&&!e.repeat&&!playerState.journalOpen&&!playerState.settingsOpen)toggleHome();
+    if(e.code==='KeyJ'&&playerState.started&&!e.repeat)toggleJournal();
+    if(e.code==='KeyO'&&playerState.started&&!e.repeat)toggleSettings();
+    if(e.code==='Space'&&!e.repeat)handleSpacePress();
+  });
+  document.addEventListener('keyup',e=>keys[e.code]=false);
+  addEventListener('blur',()=>{
+    clearTouchMovement();keys.Space=false;touchRunning=false;touchCrouching=false;
+    $('touchRun').classList.remove('active');$('touchRun').setAttribute('aria-pressed','false');
+    $('touchCrouch').classList.remove('active');$('touchCrouch').setAttribute('aria-pressed','false');
+    if(touchCastCharging){chargeStartedAt=0;touchCastPointer=null;touchCastCharging=false}
+  });
+  function cast(power=0){
+    const fx=-Math.sin(playerState.yaw),fz=-Math.cos(playerState.yaw);
+    const bonuses=getBonuses(),maxDistance=GAME_CONFIG.fishing.castMax+bonuses.castBonus;
+    const strength=clamp(power,0,1);
+    const desiredDistance=GAME_CONFIG.fishing.castMin+(maxDistance-GAME_CONFIG.fishing.castMin)*strength;
+    let target=null,bestDistance=GAME_CONFIG.fishing.castMin,bestError=Infinity;
+    for(let d=GAME_CONFIG.fishing.castMin;d<=maxDistance;d+=.25){
+      const x=player.x+fx*d,z=player.z+fz*d;
+      const body=waterBodies.find(candidate=>inWater(x,z,candidate)),error=Math.abs(d-desiredDistance);
+      if(body&&error<bestError){target=body;bestDistance=d;bestError=error;castPos=new THREE.Vector3(x,-.02,z)}
+    }
+    if(!target){notify('Face the water and cast from the shore');return}
+    castOrigin={x:player.x,z:player.z};
+    castWater=target;
+    const usedBait=baitArmedKey&&inventory[baitArmedKey]>0?baitArmedKey:null;
+    castLuckBonus=usedBait?(GAME_CONFIG.items[usedBait].luckBoost||0):0;
+    if(usedBait){inventory[usedBait]--;baitArmedKey=null;renderHotbar()}
+    bobber.position.copy(castPos);bobber.visible=line.visible=true;
+    bobber.scale.setScalar(.25);castAnimation=0;
+    const baitFactor=usedBait?GAME_CONFIG.items[usedBait].biteTimeMultiplier:1;
+    const weather=getWeatherName();
+    const weatherBiteFactor=weather==='Rain' ? .82 : weather==='Fog' ? .92 : weather==='Snow' ? 1.12 : 1;
+    fishing='waiting';biteTimer=rand(GAME_CONFIG.fishing.waitMin,GAME_CONFIG.fishing.waitMax)*baitFactor*weatherBiteFactor;reelProgress=0;
+    if(usedBait)saveGame();
+    notify(`CAST ${Math.round(strength*100)}% · ${bestDistance.toFixed(1)}M INTO ${target.name.toUpperCase()}${usedBait?` WITH ${GAME_CONFIG.items[usedBait].name.toUpperCase()}`:''}`);
+  }
+  function cancelFishing(message){
+    fishing='ready';bobber.visible=false;line.visible=false;castPos=null;castOrigin=null;castWater=null;fishOnLine=null;castLuckBonus=0;bossSequence=[];bossActionIndex=0;bossErrors=0;
+    if(message)notify(message);
+  }
+  function chooseFish(){
+    const river=castWater&&castWater.shape==='river';
+    const season=getSeasonName(),weather=getWeatherName();
+    const boss=castWater&&castWater.caveId?species.find(f=>f.boss&&f.caveId===castWater.caveId):null;
+    if(boss&&!bossesDefeated.has(boss.bossId)&&Math.random()<Math.min(.62,.32+prestigeLevel*.06))return boss;
+    const pool=species.filter(f=>!f.boss&&(f.water==='any'||(river?f.water==='river':f.water==='pond'))&&(!f.season||f.season===season));
+    const rarityWeights=[['Common',66],['Uncommon',25],['Rare',7],['Legendary',2]];
+    const luck=clamp(getBonuses().luck+castLuckBonus,0,1.8);
+    const weatherBonus=weather==='Rain' ? 1.1 : weather==='Fog' ? 1.06 : 1;
+    const weighted=rarityWeights.map(([rarity,weight],tier)=>({rarity,weight:weight*Math.pow(1+luck,tier)*Math.pow(weatherBonus,tier)}));
+    let draw=Math.random()*weighted.reduce((sum,item)=>sum+item.weight,0),rarity=weighted[0].rarity;
+    for(const entry of weighted){draw-=entry.weight;if(draw<=0){rarity=entry.rarity;break}}
+    let choices=pool.filter(item=>item.rarity===rarity);
+    if(!choices.length)choices=pool;
+    return choices[Math.floor(Math.random()*choices.length)];
+  }
+  function hookFish(){
+    fishOnLine=chooseFish();
+    const difficulty=({Common:1,Uncommon:1.35,Rare:1.8,Legendary:2.5,Mythic:4}[fishOnLine.rarity]||1)*(fishOnLine.season?1.12:1)*(getWeatherName()==='Rain'?1.08:1)*prestigeDifficulty();
+    const bonuses=getBonuses();
+    if(fishOnLine.boss){
+      const base=fishOnLine.pattern,rounds=base.length+prestigeLevel*2;
+      bossSequence=Array.from({length:rounds},(_,index)=>base[index%base.length]);
+      bossActionIndex=0;bossErrors=0;reelTimer=Math.max(14,32/(1+prestigeLevel*.32));
+      fishing='boss';reelProgress=0;
+      notify(`BOSS FISH · ${fishOnLine.name.toUpperCase()} · FOLLOW THE BRACE / REEL CUES`);
+      return;
+    }
+    reelClicksNeeded=Math.ceil(GAME_CONFIG.fishing.clicksToLand*difficulty/(1+bonuses.reelBonus));
+    reelTimer=GAME_CONFIG.fishing.reelSeconds/(1+(difficulty-1)*.55)*(1+bonuses.reelBonus*.15);
+    fishing='hooked';reelProgress=0;fightPulse=0;
+    notify(`${fishOnLine.rarity.toUpperCase()} ${fishOnLine.name.toUpperCase()} HOOKED · ${reelClicksNeeded} FAST CLICKS`);
+  }
+  function reelFish(){
+    if(fishing==='boss'){performBossAction('reel');return}
+    if(fishing!=='hooked')return;
+    reelProgress=Math.min(1,reelProgress+1/reelClicksNeeded);
+    if(reelProgress>=1)catchFish();
+  }
+  function performBossAction(action){
+    if(fishing!=='boss')return;
+    const expected=bossSequence[bossActionIndex];
+    if(action===expected){
+      bossActionIndex++;reelProgress=bossActionIndex/bossSequence.length;
+      if(bossActionIndex>=bossSequence.length){catchFish();return}
+      if(bossActionIndex%3===0)notify(`${fishOnLine.name.toUpperCase()} IS TIRING · KEEP GOING`);
+    }else{
+      bossErrors++;reelTimer-=prestigeDifficulty()*2.2;
+      bossActionIndex=Math.max(0,bossActionIndex-1);reelProgress=bossActionIndex/bossSequence.length;
+      notify(`WRONG MOVE · ${bossSequence[bossActionIndex]==='brace'?'WAIT FOR THE SURGE AND PRESS SPACE':'CLICK TO REEL'}`);
+    }
+    updateHud();
+  }
+  function catchFish(){
+    const fish=fishOnLine||chooseFish();
+    const weight=rand(fish.min,fish.max),value=Math.max(1,Math.round(fish.value*weight*(fish.boss?0.1:fish.rarity==='Legendary'?1.5:fish.rarity==='Rare'?1.25:1)));
+    const bonuses=getBonuses(),caught={...fish,weight:weight.toFixed(2),value:Math.round(value*(1+bonuses.sellBonus))};
+    inventory.fish.unshift(caught);fishCaught++;skillPoints++;knownFish.add(fish.name);recordContractCatch(fish,weight);
+    trophyFish=fish;updateTrophyDisplay();
+    const bossReward=fish.boss?prestigeReward(800):0;
+    if(fish.boss){bossesDefeated.add(fish.bossId);money+=bossReward}
+    if(bestCatch==='—'||weight>Number(bestCatch.split(' ')[0]))bestCatch=`${weight.toFixed(1)} kg`;
+    cancelFishing(null);catchAnimation=.9;
+    notify(`CAUGHT ${caught.name.toUpperCase()} · ${caught.rarity} · $${caught.value+bossReward} VALUE${fish.boss?` · BOSS TROPHY · BONUS $${bossReward}`:''} · +1 SKILL POINT`);
+    saveGame();updateHud();
+  }
+  function gather(){
+    if(!playerState.started||playerState.inventoryOpen||playerState.shopOpen||playerState.superShopOpen||playerState.skillsOpen||playerState.mapOpen||playerState.homeOpen||playerState.journalOpen||playerState.settingsOpen)return;
+    let closest=null,distance=2.5;
+    pickups.forEach(p=>{if(p.got)return;const d=Math.hypot(player.x-p.x,player.z-p.z);if(d<distance){distance=d;closest=p}});
+    if(!closest){notify('No gatherable resources nearby');return}
+    closest.got=true;closest.group.visible=false;
+    const bonuses=getBonuses(),amount=1+bonuses.gatherBonus+(closest.type==='wood'?bonuses.woodBonus:0);
+    if(closest.type==='berries')inventory.berries+=amount;else if(closest.type==='mushroom')inventory.mushrooms+=amount;else inventory.wood+=amount;
+    if(closest.id)generatedGathered.add(closest.id);
+    notify(`GATHERED ${amount} ${closest.type.toUpperCase()}`);saveGame();if(playerState.inventoryOpen)renderInventory();
+    renderHotbar();
+  }
+  function canOccupy(x,z,ignoreAnimal=null){
+    const radius=GAME_CONFIG.movement.radius;
+    if(playerState.insideHouse){
+      if(x<insideX-3.55||x>insideX+3.55||z<insideZ-3.05||z>insideZ+3.05)return false;
+    }else if(playerState.inCave){
+      const cave=GAME_CONFIG.caves.find(item=>item.id===playerState.caveId);
+      if(!cave||x<cave.interiorX-12.5||x>cave.interiorX+12.5||z<cave.interiorZ-8.5||z>cave.interiorZ+8.5)return false;
+      if(waterBodies.some(w=>w.caveId===cave.id&&inWater(x,z,w)))return false;
+    }else{
+      if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+      for(let i=0;i<8;i++){
+        const angle=i*Math.PI/4;
+        if(waterBodies.some(w=>inWater(x+Math.cos(angle)*radius,z+Math.sin(angle)*radius,w)))return false;
+      }
+      if(waterBodies.some(w=>inWater(x,z,w)))return false;
+    }
+    for(const c of colliders)if(Math.hypot(x-c.x,z-c.z)<radius+c.r)return false;
+    for(const a of animals){
+      if(a===ignoreAnimal)continue;
+      if(a.type==='bird')continue;
+      const animalRadius=a.type==='deer'?GAME_CONFIG.collision.deer:GAME_CONFIG.collision.rabbit;
+      if(Math.hypot(x-a.g.position.x,z-a.g.position.z)<radius+animalRadius)return false;
+    }
+    return true;
+  }
+  function updateInteractionHint(){
+    const text=$('objectiveText'),title=$('objectiveTitle');
+    if(playerState.inCave){
+      const cave=GAME_CONFIG.caves.find(item=>item.id===playerState.caveId),atRelic=cave&&!caveRelicsFound.has(cave.id)&&Math.hypot(player.x-(cave.interiorX-9),player.z-(cave.interiorZ-5))<2.4;
+      title.textContent=cave?cave.name.toUpperCase():'UNDERGROUND CAVE';
+      text.textContent=atRelic?'Press E to claim the ancient cave relic.':Math.hypot(player.x-(cave.interiorX),player.z-(cave.interiorZ+7.5))<3?'Press E to return to the wilderness.':'Explore the cavern pool; rare fish and a boss may be waiting.';
+    }else if(playerState.insideHouse){
+      const nearDoor=Math.hypot(player.x-homeDoorInside.x,player.z-homeDoorInside.z)<3;
+      title.textContent='COZY CABIN';
+      text.textContent=nearDoor?'Press E to step back outside · H to improve your cabin':'H to rest, decorate, and improve your cabin.';
+    }else if(isNightTime()&&!playerState.inCave){
+      title.textContent='DANGER AFTER DARK';
+      text.textContent='Predators hunt outside at night. Use a flare, equip a lantern, or sleep safely at home.';
+    }else if(landmarks.some(site=>!discoveredLandmarks.has(site.id)&&Math.hypot(player.x-site.x,player.z-site.z)<9)){
+      const site=landmarks.find(item=>!discoveredLandmarks.has(item.id)&&Math.hypot(player.x-item.x,player.z-item.z)<9);
+      title.textContent='LANDMARK DISCOVERED';
+      text.textContent=`Press E to log ${site.name}.`;
+    }else if(Math.hypot(player.x-superPos.x,player.z-superPos.z)<GAME_CONFIG.shop.interactionRadius){
+      title.textContent='WILDRUN OUTFITTERS';
+      text.textContent='Press E to browse advanced gear and legendary rods.';
+    }else if(Math.hypot(player.x-shopPos.x,player.z-shopPos.z)<GAME_CONFIG.shop.interactionRadius){
+      title.textContent='WAYFARER’S TRADING POST';
+      text.textContent='Press E to buy supplies or sell gathered wood.';
+    }else if(Math.hypot(player.x-doorWorld.x,player.z-doorWorld.z)<4){
+      title.textContent='YOUR CABIN';
+      text.textContent='Press E to enter and save your progress.';
+    }else if(GAME_CONFIG.caves.some(cave=>Math.hypot(player.x-cave.entranceX,player.z-cave.entranceZ)<5)){
+      const cave=GAME_CONFIG.caves.find(item=>Math.hypot(player.x-item.entranceX,player.z-item.entranceZ)<5);
+      title.textContent='CAVE ENTRANCE';text.textContent=`Press E to explore ${cave.name}.`;
+    }else if(waypointId){
+      const site=landmarks.find(item=>item.id===waypointId),distance=site?Math.round(Math.hypot(player.x-site.x,player.z-site.z)):0;
+      title.textContent=`WAYPOINT · ${site?site.name.toUpperCase():''}`;
+      text.textContent=`${distance}m away · Press M to open your map.`;
+    }else{
+      title.textContent='WILDERNESS GUIDE';
+      text.textContent='Explore the woods, find landmarks, fish, or visit your cabin.';
+    }
+  }
+  function discoverLandmark(site){
+    if(!site||discoveredLandmarks.has(site.id))return;
+    discoveredLandmarks.add(site.id);money+=35;
+    notify(`DISCOVERED ${site.name.toUpperCase()} · +$35`);
+    saveGame();updateHud();
+    if(playerState.mapOpen)drawWorldMap();
+  }
+  function interact(){
+    if(!playerState.started||playerState.inventoryOpen||playerState.superShopOpen||playerState.skillsOpen||playerState.mapOpen||playerState.homeOpen||playerState.journalOpen||playerState.settingsOpen)return;
+    if(playerState.shopOpen){toggleShop(false);return}
+    if(playerState.inCave){
+      const cave=GAME_CONFIG.caves.find(item=>item.id===playerState.caveId);
+      if(!cave)return;
+      if(!caveRelicsFound.has(cave.id)&&Math.hypot(player.x-(cave.interiorX-9),player.z-(cave.interiorZ-5))<2.4){
+        caveRelicsFound.add(cave.id);money+=prestigeReward(180);inventory.wood+=6;inventory.luckyTea++;
+        notify(`ANCIENT RELIC FOUND · +$${prestigeReward(180)} · +6 WOOD · +1 LUCKY TEA`);
+        saveGame();updateHud();return;
+      }
+      if(Math.hypot(player.x-cave.interiorX,player.z-(cave.interiorZ+7.5))<3){
+        const outside=playerState.outsideReturn||{x:cave.entranceX,z:cave.entranceZ+4,yaw:0,pitch:0};
+        player.x=outside.x;player.z=outside.z;playerState.yaw=outside.yaw||0;playerState.pitch=outside.pitch||0;
+        playerState.inCave=false;playerState.caveId=null;playerState.outsideReturn=null;
+        notify('BACK IN THE WILDERNESS');updateChunks();saveGame();return;
+      }
+      notify('EXPLORE THE CAVERN OR RETURN TO THE ENTRANCE');return;
+    }
+    if(!playerState.insideHouse){
+      const cave=GAME_CONFIG.caves.find(item=>Math.hypot(player.x-item.entranceX,player.z-item.entranceZ)<5);
+      if(cave){
+        const site=landmarks.find(item=>item.id===cave.id);if(site&&!discoveredLandmarks.has(site.id))discoverLandmark(site);
+        playerState.outsideReturn={x:player.x,z:player.z,yaw:playerState.yaw,pitch:playerState.pitch};
+        player.x=cave.interiorX;player.z=cave.interiorZ+7.5;playerState.yaw=0;playerState.pitch=-.08;
+        playerState.inCave=true;playerState.caveId=cave.id;
+        notify(`ENTERED ${cave.name.toUpperCase()} · LISTEN FOR SOMETHING LARGE`);
+        updateChunks();updateInteractionHint();saveGame();return;
+      }
+    }
+    const nearbyLandmark=landmarks.find(site=>!discoveredLandmarks.has(site.id)&&Math.hypot(player.x-site.x,player.z-site.z)<9);
+    if(nearbyLandmark){discoverLandmark(nearbyLandmark);updateInteractionHint();return}
+    if(!playerState.insideHouse&&Math.hypot(player.x-superPos.x,player.z-superPos.z)<GAME_CONFIG.shop.interactionRadius){
+      toggleSuperShop(true);return;
+    }
+    if(!playerState.insideHouse&&Math.hypot(player.x-shopPos.x,player.z-shopPos.z)<GAME_CONFIG.shop.interactionRadius){
+      toggleShop(true);return;
+    }
+    if(playerState.insideHouse){
+      if(Math.hypot(player.x-homeDoorInside.x,player.z-homeDoorInside.z)>3){
+        notify('Walk to the cabin door to go outside');return;
+      }
+      const outside=playerState.outsideReturn||{x:home.x,z:doorWorld.z-1.6,yaw:0,pitch:0};
+      player.x=outside.x;player.z=outside.z;
+      playerState.yaw=outside.yaw||0;playerState.pitch=outside.pitch||0;
+      playerState.insideHouse=false;playerState.outsideReturn=null;
+      notify('Back in the wilderness');
+    }else if(Math.hypot(player.x-doorWorld.x,player.z-doorWorld.z)<4){
+      playerState.outsideReturn={x:player.x,z:player.z,yaw:playerState.yaw,pitch:playerState.pitch};
+      player.x=insideX;player.z=homeDoorInside.z+1.4;
+      playerState.yaw=Math.PI;
+      playerState.pitch=-.12;
+      playerState.insideHouse=true;
+      notify('Welcome home. Your progress saves automatically.');
+    }else{
+      gather();return;
+    }
+    player.vx=player.vz=0;player.jumpY=0;player.verticalSpeed=0;player.grounded=true;
+    saveGame();updateInteractionHint();
+  }
+  addEventListener('pagehide',saveGame);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveGame()});
+  function resize(){
+    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+    renderer.setSize(Math.max(320,Math.floor(innerWidth*.62)),Math.max(200,Math.floor(innerHeight*.62)),false);
+  }
+  addEventListener('resize',resize);
+  const clock=new THREE.Clock();let time=0,saveTimer=0;
+  const dayColor=new THREE.Color(0x9dbd9a),nightColor=new THREE.Color(0x111d35),skyColor=new THREE.Color();
+  let appliedSeason='';
+  function applySeasonVisuals(){
+    const season=getSeasonName(),palettes={
+      Spring:{grass:0x668c50,grass2:0x789d5b,leaf:0x315f3e,leaf2:0x4d8249,flowers:[0xf4c76b,0xd99bb4,0xf0e7cf,0x91c9bc]},
+      Summer:{grass:0x6f934e,grass2:0x87a95b,leaf:0x28583b,leaf2:0x4c8543,flowers:[0xf3d15f,0xeb8b9b,0xf5ebcc,0x7dc7ba]},
+      Autumn:{grass:0x857f48,grass2:0xa18b4d,leaf:0x89532f,leaf2:0xb26c36,flowers:[0xe6a24b,0xc96b59,0xd9c38b,0x9b7852]},
+      Winter:{grass:0x718476,grass2:0x879588,leaf:0x455b53,leaf2:0x64735c,flowers:[0xe8dfc7,0xd9cbd2,0xe6e4df,0xb6d1d1]}
+    }[season];
+    if(appliedSeason===season)return;
+    appliedSeason=season;
+    mats.grass.color.setHex(palettes.grass);mats.grass2.color.setHex(palettes.grass2);
+    mats.leaf.color.setHex(palettes.leaf);mats.leaf2.color.setHex(palettes.leaf2);
+    flowerMats.forEach((material,index)=>material.color.setHex(palettes.flowers[index]));
+  }
+  function updateWeather(dt){
+    const weather=getWeatherName(),wet=weather==='Rain'||weather==='Snow';
+    scene.fog.near=weather==='Fog'?13:weather==='Rain'?20:24;
+    scene.fog.far=weather==='Fog'?75:weather==='Rain'?115:155;
+    weatherParticles.visible=wet&&playerState.started&&!playerState.insideHouse&&!playerState.inCave;
+    weatherMaterial.color.setHex(weather==='Snow'?0xe2eff3:0x9bdbe7);
+    weatherMaterial.size=weather==='Snow' ? .17 : .11;
+    if(!weatherParticles.visible)return;
+    for(let i=0;i<weatherParticleCount;i++){
+      const offset=i*3;
+      weatherPositions[offset+1]-=dt*(weather==='Snow'?2.4:14);
+      if(weatherPositions[offset+1]<0){
+        weatherPositions[offset]=player.x+rand(-18,18);
+        weatherPositions[offset+1]=rand(8,19);
+        weatherPositions[offset+2]=player.z+rand(-18,18);
+      }
+    }
+    weatherGeometry.attributes.position.needsUpdate=true;
+  }
+  function updateDayNight(dt){
+    if(playerState.started){
+      const previous=gameClock;
+      gameClock=(gameClock+dt/GAME_CONFIG.clock.secondsPerDay)%1;
+      if(gameClock<previous){worldDay++;applySeasonVisuals()}
+    }
+    const hour=gameClock*24;
+    const daylight=clamp((Math.sin((hour-6)/12*Math.PI)+.12)/1.12,.06,1);
+    skyColor.lerpColors(nightColor,dayColor,daylight);
+    scene.background.copy(skyColor);scene.fog.color.copy(skyColor);
+    scene.fog.near=24+daylight*20;scene.fog.far=95+daylight*65;
+    sun.intensity=.18+daylight*1.95;
+    const sunAngle=(hour-6)/12*Math.PI;
+    sun.position.set(player.x+Math.cos(sunAngle)*45,10+daylight*48,player.z+Math.sin(sunAngle)*45);
+    sun.target.position.set(player.x,0,player.z);
+    hemisphere.intensity=.35+daylight*1.45;
+    cabinLampLight.intensity=.05+(1-daylight)*.8;
+  }
+  function isNightTime(hour=gameClock*24){
+    const extended=Math.min(3,prestigeLevel*.45);
+    return hour>=20-extended||hour<6+extended;
+  }
+  function updatePredators(dt,hour){
+    const night=isNightTime(hour);
+    const sheltered=playerState.insideHouse||playerState.inCave;
+    const lanternEquipped=getBonuses().lantern;
+    predators.forEach(predator=>{
+      predator.g.visible=playerState.started&&night&&!sheltered;
+      if(!predator.g.visible)return;
+      predator.attackCooldown=Math.max(0,predator.attackCooldown-dt);
+      predator.turnTimer-=dt;
+      const dx=player.x-predator.x,dz=player.z-predator.z,distance=Math.hypot(dx,dz);
+      const repelled=(predatorRepelTimer>0||lanternEquipped)&&distance<18;
+      if(repelled){
+        const safeDistance=distance||1;
+        predator.targetX=predator.x-dx/safeDistance*14;predator.targetZ=predator.z-dz/safeDistance*14;
+      }else if(distance<32+prestigeLevel*4){
+        predator.targetX=player.x;predator.targetZ=player.z;
+      }else if(predator.turnTimer<=0){
+        predator.turnTimer=rand(2,6);predator.targetX=predator.x+rand(-12,12);predator.targetZ=predator.z+rand(-12,12);
+      }
+      const tx=predator.targetX-predator.x,tz=predator.targetZ-predator.z,targetDistance=Math.hypot(tx,tz);
+      const pace=predator.speed*prestigeDifficulty()*(repelled?1.5:distance<32?1.25:.7);
+      if(targetDistance>.35){
+        const nx=predator.x+tx/targetDistance*pace*dt,nz=predator.z+tz/targetDistance*pace*dt;
+        if(!waterBodies.some(w=>inWater(nx,nz,w))&&!colliders.some(c=>Math.hypot(nx-c.x,nz-c.z)<c.r+.5)){predator.x=nx;predator.z=nz}
+      }
+      predator.g.position.set(predator.x,0,predator.z);
+      if(targetDistance>.35)predator.g.rotation.y=Math.atan2(tx,tz);
+      predator.g.children.slice(4).forEach((leg,index)=>{leg.rotation.x=Math.sin(time*8+index)*.18});
+      if(!repelled&&distance<1.65&&predator.attackCooldown<=0){
+        predator.attackCooldown=Math.max(.85,2.1/prestigeDifficulty());
+        playerHealth=Math.max(0,playerHealth-17*prestigeDifficulty());player.stamina=Math.max(0,player.stamina-12);
+        notify('A NIGHT PREDATOR HIT YOU · RUN OR USE A FLARE');
+        if(playerHealth<=0){
+          const lost=Math.min(money,Math.ceil(money*.08));money-=lost;playerHealth=100;player.stamina=55;
+          playerState.inCave=false;playerState.caveId=null;playerState.insideHouse=true;
+          playerState.outsideReturn={x:home.x,z:doorWorld.z-1,yaw:0,pitch:0};
+          player.x=insideX;player.z=homeDoorInside.z+1.4;player.vx=player.vz=0;
+          notify(`YOU ESCAPED TO YOUR CABIN · RECOVERED · LOST $${lost}`);
+          updateChunks();saveGame();
+        }
+      }
+    });
+  }
+  function animate(){
+    requestAnimationFrame(animate);
+    const dt=Math.min(clock.getDelta(),.04);time+=dt;
+    if(playerState.started&&!playerState.inventoryOpen&&!playerState.shopOpen&&!playerState.superShopOpen&&!playerState.skillsOpen&&!playerState.mapOpen&&!playerState.homeOpen&&!playerState.journalOpen&&!playerState.settingsOpen){
+      const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0),side=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+      const length=Math.hypot(forward,side),sprinting=(keys.ShiftLeft||keys.ShiftRight||touchRunning)&&length>0&&player.stamina>0;
+      const crouching=keys.ControlLeft||keys.ControlRight||touchCrouching;
+      const bonuses=getBonuses();
+      const speed=(crouching?GAME_CONFIG.movement.crouch:sprinting?GAME_CONFIG.movement.run:GAME_CONFIG.movement.walk)*bonuses.speedMultiplier;
+      const fx=-Math.sin(playerState.yaw),fz=-Math.cos(playerState.yaw),rx=Math.cos(playerState.yaw),rz=-Math.sin(playerState.yaw);
+      let ax=fx*forward+rx*side,az=fz*forward+rz*side;
+      if(length){ax/=length;az/=length}
+      player.vx+=(ax*speed-player.vx)*Math.min(1,dt*9);
+      player.vz+=(az*speed-player.vz)*Math.min(1,dt*9);
+      const nextX=player.x+player.vx*dt,nextZ=player.z+player.vz*dt;
+      if(canOccupy(nextX,player.z))player.x=nextX;else player.vx=0;
+      if(canOccupy(player.x,nextZ))player.z=nextZ;else player.vz=0;
+      updateChunks();
+      if(sprinting)player.stamina=Math.max(0,player.stamina-24*bonuses.staminaDrain*dt);
+      else player.stamina=Math.min(100,player.stamina+(15+bonuses.staminaRegen)*dt);
+      if(bonuses.jetpack&&keys.Space&&player.stamina>0){
+        player.verticalSpeed=Math.min(8,player.verticalSpeed+20*dt);
+        player.stamina=Math.max(0,player.stamina-19*bonuses.jetpackFuelMultiplier*dt);
+      }
+      if(!player.grounded){
+        player.verticalSpeed-=GAME_CONFIG.movement.gravity*dt;
+        player.jumpY=Math.max(0,player.jumpY+player.verticalSpeed*dt);
+        if(player.jumpY===0){player.grounded=true;player.verticalSpeed=0}
+      }
+      if(fishing!=='ready'&&castOrigin&&Math.hypot(player.x-castOrigin.x,player.z-castOrigin.z)>GAME_CONFIG.fishing.tether){
+        cancelFishing('YOU WANDERED TOO FAR — YOUR LINE WAS REELED IN');
+      }
+      if(fishing==='waiting'){biteTimer-=dt;if(biteTimer<=0){fishing='bite';biteTimer=GAME_CONFIG.fishing.biteSeconds;notify('A FISH BIT! CLICK OR PRESS SPACE TO HOOK!')}}
+      else if(fishing==='bite'){biteTimer-=dt;bobber.position.y=.08+Math.sin(time*14)*.17;if(biteTimer<=0)cancelFishing('THE FISH GOT AWAY — CAST AGAIN')}
+      else if(fishing==='hooked'){
+        reelTimer-=dt;fightPulse+=dt;bobber.position.y=.06+Math.sin(time*17)*.09;
+        if(fightPulse>=1.35){
+          const resistance=fishOnLine&&fishOnLine.rarity==='Legendary' ? .035 : fishOnLine&&fishOnLine.rarity==='Rare' ? .025 : .015;
+          reelProgress=Math.max(0,reelProgress-resistance);fightPulse=0;
+        }
+        if(reelTimer<=0)cancelFishing('THE FISH ESCAPED — CLICK FASTER NEXT TIME');
+      }else if(fishing==='boss'){
+        reelTimer-=dt;bobber.position.y=.06+Math.sin(time*12)*.15;
+        if(reelTimer<=0)cancelFishing(`${fishOnLine.name.toUpperCase()} BROKE THE LINE · THE CAVE BOSS REMAINS`);
+      }
+      if(fishing!=='ready'&&castPos){
+        const origin=new THREE.Vector3(player.x+.42,(crouching?1.05:1.7)+player.jumpY-.28,player.z-.65);
+        line.geometry.setFromPoints([origin,bobber.position]);
+      }
+      camera.position.set(player.x,(crouching?1.05:1.7)+player.jumpY,player.z);
+      camera.rotation.order='YXZ';camera.rotation.set(playerState.pitch,playerState.yaw,0);
+      if(temporaryBuffSeconds>0){
+        temporaryBuffSeconds=Math.max(0,temporaryBuffSeconds-dt);
+        if(temporaryBuffSeconds===0)temporaryLuck=0;
+      }
+      if(castAnimation<.3)castAnimation=Math.min(.3,castAnimation+dt);
+      rod.rotation.z=castAnimation<.3?Math.sin(castAnimation/.3*Math.PI)*-.18:0;
+      if(catchAnimation>0){rod.rotation.x=-catchAnimation*.25;catchAnimation=Math.max(0,catchAnimation-dt)}
+      else rod.rotation.x=0;
+      updateInteractionHint();
+      saveTimer+=dt;
+      if(saveTimer>=15){saveTimer=0;saveGame()}
+    }
+    const motionScale=gameSettings.reducedMotion ? .35 : 1;
+    animals.forEach(a=>{
+      a.phase+=dt*a.speed*motionScale;a.turnTimer-=dt;
+      if(a.turnTimer<=0){
+        a.turnTimer=rand(3,8);a.targetX=a.x+rand(-12,12);
+        a.targetZ=a.z+rand(-12,12);
+        if(waterBodies.some(w=>inWater(a.targetX,a.targetZ,w))){a.targetX=a.x;a.targetZ=a.z}
+      }
+      const dx=a.targetX-a.x,dz=a.targetZ-a.z,distance=Math.hypot(dx,dz);
+      if(distance>.15){
+        const pace=(a.type==='deer'?1.1:a.type==='rabbit'?1.6:2.2)*motionScale;
+        const nx=a.x+dx/distance*pace*dt,nz=a.z+dz/distance*pace*dt;
+        if(!waterBodies.some(w=>inWater(nx,nz,w))&&!colliders.some(c=>Math.hypot(nx-c.x,nz-c.z)<c.r+.5)){a.x=nx;a.z=nz}
+        else a.turnTimer=0;
+      }
+      a.g.position.x=a.x;a.g.position.z=a.z;
+      if(a.type==='bird')a.g.position.y=.12+Math.sin(a.phase*5)*.05;
+      if(distance>.15)a.g.rotation.y=Math.atan2(dx,dz);
+      for(let j=2;j<a.g.children.length;j++)a.g.children[j].rotation.x=Math.sin(a.phase*5+j)*.1;
+    });
+    fishSwim.forEach(f=>{
+      f.phase+=dt*f.speed*motionScale;f.group.position.x=f.x+Math.cos(f.phase)*2;
+      f.group.position.z=f.z+Math.sin(f.phase*.8)*1.2;f.group.rotation.y=-Math.sin(f.phase)*.8;
+    });
+    trees.forEach(t=>{t.g.rotation.z=gameSettings.reducedMotion?0:Math.sin(time*.6+t.phase)*.008});
+    pickups.forEach(p=>{if(!p.got){p.group.rotation.y+=dt*.45*motionScale;p.group.position.y=.04+(gameSettings.reducedMotion?0:Math.sin(time*2+p.phase)*.04)}});
+    const bonuses=getBonuses(),hour=gameClock*24;
+    playerLantern.visible=bonuses.lantern&&(hour<6||hour>18||playerState.inCave);
+    updateDayNight(dt);
+    applySeasonVisuals();updateWeather(dt);
+    predatorRepelTimer=Math.max(0,predatorRepelTimer-dt);updatePredators(dt,hour);
+    if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').classList.remove('show')}
+    updateHud();
+    renderer.render(scene,camera);
+  }
+  $('bestcatch').textContent=bestCatch;
+  renderHotbar();updateHud();animate();
+}
+</script>
+</body>
+</html>
