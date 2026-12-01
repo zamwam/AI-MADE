@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUNLINE — 3D Parkour</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d18;font-family:Inter,system-ui,Segoe UI,sans-serif;color:#fff}
+canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:22px;left:24px;display:flex;gap:12px;align-items:center}.logo{font-weight:950;letter-spacing:.18em;font-size:18px}.tag{font-size:10px;color:#91a8c8;letter-spacing:.18em}.stats{position:absolute;top:22px;right:24px;display:flex;gap:10px}.stat{background:#0b1424cc;border:1px solid #ffffff1c;border-radius:12px;padding:10px 14px;min-width:92px}.stat small{display:block;color:#8fa4c2;font-size:9px;letter-spacing:.14em}.stat b{font-size:18px;font-variant-numeric:tabular-nums}.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;text-shadow:0 2px 20px #000}.cross{font-size:22px;color:#c8f7ff;opacity:.8}.prompt{font-size:12px;color:#d7e5f5;letter-spacing:.08em;margin-top:12px}.bottom{position:absolute;bottom:22px;left:24px;color:#9eb0c9;font-size:11px;line-height:1.8}.bottom b{color:#fff}.meter{position:absolute;bottom:25px;right:24px;width:170px}.meter label{font-size:9px;letter-spacing:.16em;color:#9eb0c9}.bar{height:5px;background:#ffffff20;border-radius:5px;margin-top:7px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#27d9c5,#b7ffdc);transition:width .1s}.overlay{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#07101feF,#0c1c2deF);z-index:5}.panel{width:min(520px,calc(100% - 36px));padding:34px;border:1px solid #ffffff24;border-radius:22px;background:#0c1728ed;box-shadow:0 25px 100px #0009}.eyebrow{color:#56e6d1;letter-spacing:.24em;font-size:10px;font-weight:800}.panel h1{font-size:clamp(38px,8vw,64px);line-height:.95;margin:14px 0 12px;letter-spacing:-.06em}.panel p{color:#a8bad2;line-height:1.6;font-size:14px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:22px 0}.control{background:#ffffff09;border:1px solid #ffffff16;padding:10px 12px;border-radius:10px;font-size:12px;color:#b8c9df}.key{display:inline-block;color:#fff;font-weight:800;background:#26374d;border-radius:5px;padding:3px 7px;margin-right:6px}.start{width:100%;border:0;border-radius:11px;padding:15px;background:linear-gradient(90deg,#27cdbd,#86f4c4);color:#06131d;font-weight:950;letter-spacing:.12em;cursor:pointer;font-size:13px}.start:hover{filter:brightness(1.08)}.sub{font-size:10px!important;color:#748ba8!important;text-align:center;margin-bottom:0}
+#toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);font-size:12px;font-weight:900;letter-spacing:.16em;color:#9af8e7;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .2s}
+</style>
+</head>
+<body>
+<div id="hud">
+ <div class="top"><div><div class="logo">RUNLINE<span style="color:#39dfc9">/</span></div><div class="tag">URBAN MOVEMENT SIMULATOR</div></div></div>
+ <div class="stats"><div class="stat"><small>DISTANCE</small><b id="dist">0 m</b></div><div class="stat"><small>BEST RUN</small><b id="best">0 m</b></div><div class="stat"><small>TIME</small><b id="time">0:00</b></div></div>
+ <div class="center"><div class="cross" id="cross">+</div><div class="prompt" id="prompt">CLICK TO CAPTURE MOUSE</div></div>
+ <div id="toast"></div>
+ <div class="bottom"><b>WASD</b> move &nbsp; <b>SPACE</b> jump / vault<br><b>SHIFT</b> sprint &nbsp; <b>A / D</b> + <b>SPACE</b> beside wall = wall run<br><b>R</b> restart course &nbsp; <b>ESC</b> release mouse</div>
+ <div class="meter"><label>STAMINA</label><div class="bar"><div class="fill" id="stamina"></div></div></div>
+</div>
+<div class="overlay" id="intro"><div class="panel">
+ <div class="eyebrow">FIRST-PERSON PARKOUR</div><h1>OWN THE<br>ROOFTOPS.</h1>
+ <p>Build momentum, clear obstacles, chain jumps and run along walls. The course is yours to master. Find the glowing checkpoint at the end.</p>
+ <div class="controls">
+  <div class="control"><span class="key">W A S D</span> Move</div><div class="control"><span class="key">SHIFT</span> Sprint</div>
+  <div class="control"><span class="key">SPACE</span> Jump / vault</div><div class="control"><span class="key">A/D + SPACE</span> Wall run</div>
+  <div class="control"><span class="key">MOUSE</span> Look around</div><div class="control"><span class="key">R</span> Restart</div>
+ </div>
+ <button class="start" id="start">START RUN</button><p class="sub">BEST PLAYED FULL SCREEN · DESKTOP KEYBOARD + MOUSE</p>
+</div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91a9c4);scene.fog=new THREE.Fog(0x91a9c4,35,145);
+const camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.1,250);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdcecff,0x33445b,2));
+const sun=new THREE.DirectionalLight(0xfff0d8,3);sun.position.set(-18,32,18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-70;sun.shadow.camera.right=70;sun.shadow.camera.top=70;sun.shadow.camera.bottom=-70;scene.add(sun);
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const concrete=mat(0x68798a),dark=mat(0x27394d),blue=mat(0x147d91,.45,.25),orange=mat(0xff925c,.5),white=mat(0xd7e2e9),glass=mat(0x2d5366,.25,.3),neon=new THREE.MeshStandardMaterial({color:0x52f4d2,emissive:0x19bda5,emissiveIntensity:2});
+function box(x,y,z,w,h,d,material,collide=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(collide)solids.push({x,z,w,d,top:y+h,h});return m}
+const solids=[];
+box(0,-1,0,180,1,190,mat(0x354657));
+for(let i=0;i<38;i++){let x=(Math.random()-.5)*150,z=-i*4+20,h=6+Math.random()*24,w=5+Math.random()*9;let b=new THREE.Mesh(new THREE.BoxGeometry(w,h,7),i%3===0?glass:dark);b.position.set(x,h/2-1,z);b.castShadow=true;scene.add(b);for(let j=0;j<4;j++){const win=new THREE.Mesh(new THREE.BoxGeometry(.65,.9,.05),mat(i%2?0x4e8292:0xdda86d,.35,.2));win.position.set(x-w/2+1+j*1.5,2+(j%3)*2,z-3.53);scene.add(win)}}
+for(let x=-85;x<=85;x+=10){for(let z=-90;z<=25;z+=10){const l=new THREE.Mesh(new THREE.BoxGeometry(.08,.025,.08),mat(0x8da5b8));l.position.set(x,.015,z);scene.add(l)}}
+ // course platforms and parkour obstacles
+box(0,0,-8,10,1,10,blue);box(0,0,-17,5,1,5,concrete);box(0,0,-26,9,1,7,blue);
+box(-2,0,-34,3,2.2,2,orange);box(2,0,-39,3,1.5,2,orange);
+box(0,0,-47,10,1,5,blue);
+box(-3,0,-56,1,4,10,orange);box(3,0,-56,1,4,10,orange);
+box(0,0,-65,8,1,6,blue);
+box(0,0,-75,3,2.4,2,orange);box(0,0,-82,3,2.4,2,orange);
+box(0,0,-91,10,1,7,blue);
+box(-4,0,-101,1,5,12,orange);box(4,0,-101,1,5,12,orange);
+box(0,0,-112,10,1,8,blue);
+box(0,0,-123,4,3,3,orange);box(0,0,-132,9,1,8,blue);
+box(0,0,-143,12,1,10,neon);
+for(let z=-5;z>-145;z-=10){const strip=new THREE.Mesh(new THREE.BoxGeometry(.16,.03,3),neon);strip.position.set(0,.54,z);scene.add(strip)}
+// finish gate
+for(let x of [-5,5])box(x,0,-143,.35,5,.35,neon,false);box(0,5,-143,10,.35,.35,neon,false);
+const player={x:0,y:1.7,z:4,vx:0,vy:0,vz:0,ground:false,wall:0,wallTimer:0,stamina:100};
+let yaw=0,pitch=0,locked=false,started=false,elapsed=0,best=Number(localStorage.getItem('runlineBest')||0),toastTimer=0;
+const keys={};const $=id=>document.getElementById(id);$('best').textContent=best+' m';
+function reset(){player.x=0;player.y=1.7;player.z=4;player.vx=player.vy=player.vz=0;player.stamina=100;elapsed=0;yaw=0;pitch=0}
+function notify(t){$('toast').textContent=t;$('toast').style.opacity=1;toastTimer=1.4}
+$('start').onclick=()=>{started=true;$('intro').style.display='none';renderer.domElement.requestPointerLock()};
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;$('prompt').textContent=locked?'':'CLICK TO RESUME'});
+renderer.domElement.addEventListener('click',()=>{if(started&&!locked)renderer.domElement.requestPointerLock()});
+document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-.9,Math.min(.8,pitch))});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.code==='KeyR'){reset();notify('COURSE RESET')}});
+document.addEventListener('keyup',e=>keys[e.code]=false);
+function collide(x,z){for(const s of solids){if(player.y-1.55<s.top-.04&&player.y-.05>s.top-s.h-0.1){if(x>s.x-s.w/2-.42&&x<s.x+s.w/2+.42&&z>s.z-s.d/2-.42&&z<s.z+s.d/2+.42)return s}}return null}
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.033);if(started&&locked){elapsed+=dt;
+ const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0),side=(keys.KeyD?1:0)-(keys.KeyA?1:0),sprint=keys.ShiftLeft||keys.ShiftRight;
+ const fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
+ let ax=(fx*forward+rx*side),az=(fz*forward+rz*side),len=Math.hypot(ax,az);if(len){ax/=len;az/=len}
+ const max=sprint&&player.stamina>1?12:7.2;player.vx+=(ax*max-player.vx)*Math.min(1,dt*8);player.vz+=(az*max-player.vz)*Math.min(1,dt*8);
+ if(sprint&&len)player.stamina=Math.max(0,player.stamina-24*dt);else player.stamina=Math.min(100,player.stamina+15*dt);
+ // jump and wall-run: hold jump while pressing toward a nearby vertical wall
+ if(keys.Space&&player.ground){player.vy=9.2;player.ground=false;notify('JUMP')}
+ const nearL=collide(player.x-.55,player.z),nearR=collide(player.x+.55,player.z),wall=nearL||nearR;
+ if(keys.Space&&!player.ground&&wall&&player.wallTimer<=0&&player.stamina>12&&Math.abs(player.vz)>1){player.wall=nearL?-1:1;player.wallTimer=.62;player.vy=Math.max(player.vy,5.2);player.stamina-=12;notify('WALL RUN')}
+ if(player.wallTimer>0){player.wallTimer-=dt;player.vy=Math.max(player.vy,-.5);player.vz=Math.min(player.vz,-8);player.stamina=Math.max(0,player.stamina-12*dt);if(player.wallTimer<=0)player.wall=0}
+ player.vy-=22*dt;let nx=player.x+player.vx*dt,nz=player.z+player.vz*dt,ny=player.y+player.vy*dt;
+ let hit=collide(nx,player.z);if(hit){if(player.y-1.55>=hit.top-.12&&player.vy<=0){ny=hit.top+1.55;player.vy=0;player.ground=true}else{nx=player.x;player.vx=0}}
+ hit=collide(nx,nz);if(hit){if(player.y-1.55>=hit.top-.12&&player.vy<=0){ny=hit.top+1.55;player.vy=0;player.ground=true}else{nz=player.z;player.vz=0}}
+ if(ny<=1.7){ny=1.7;player.vy=0;player.ground=true}else if(ny>1.72)player.ground=false;
+ player.x=THREE.MathUtils.clamp(nx,-7,7);player.y=ny;player.z=nz;
+ if(player.y< -8||player.z>15){reset();notify('FALL — TRY AGAIN')}
+ if(player.z<-140){notify('COURSE COMPLETE!');if(Math.floor(-player.z)>best){best=Math.floor(-player.z);localStorage.setItem('runlineBest',best);$('best').textContent=best+' m'}}
+ $('dist').textContent=Math.max(0,Math.floor(4-player.z))+' m';$('time').textContent=Math.floor(elapsed/60)+':'+String(Math.floor(elapsed%60)).padStart(2,'0');$('stamina').style.width=player.stamina+'%';
+ }
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').style.opacity=0}
+ const target=new THREE.Vector3(player.x,player.y,player.z);camera.position.copy(target);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
+ // slight camera bob while moving
+ if(started&&locked){const moving=Math.hypot(player.vx,player.vz)>.5;camera.position.y+=moving&&player.ground?Math.sin(performance.now()*.012)*.045:0}
+ renderer.render(scene,camera)}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>

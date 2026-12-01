@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WILDRUN — Pixel Fishing & Exploration</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b20;color:#f4f0d8;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}canvas{display:block;width:100%;height:100%;image-rendering:pixelated;cursor:crosshair}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:2px 2px #14232a,0 0 8px #14232a}.brand{position:absolute;top:17px;left:20px;font-size:18px;font-weight:1000;letter-spacing:3px;color:#f4e9b8}.brand span{color:#9ce2a0}.stats{position:absolute;right:18px;top:16px;display:flex;gap:8px}.stat{background:#172c2cdd;border:2px solid #78916d;padding:8px 12px;min-width:83px;box-shadow:3px 3px #0b1718}.stat small{display:block;color:#b7c99d;font-size:9px;letter-spacing:1px}.stat b{font-size:16px;color:#fff3c7}.bottom{position:absolute;bottom:15px;left:18px;font-size:10px;line-height:1.8;color:#e1e3bf;background:#142927c9;padding:9px 12px;border:2px solid #637e62}.rightbottom{position:absolute;right:18px;bottom:16px;width:180px;background:#142927d9;border:2px solid #637e62;padding:9px 12px;font-size:10px}.bar{height:7px;background:#263d36;margin-top:6px;border:1px solid #78916d}.fill{height:100%;width:100%;background:#b3dc74}.message{position:absolute;top:25%;left:50%;transform:translateX(-50%);font-size:14px;color:#fff0a9;letter-spacing:1px;text-align:center;white-space:nowrap}.cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;color:#f6f1cf}.overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(#10211dcc,#0a1919ee)}.panel{width:min(550px,calc(100% - 28px));padding:28px;background:#1c3430;border:4px solid #82966b;box-shadow:8px 8px #091514}.eyebrow{font-size:10px;letter-spacing:3px;color:#a9d58d}.panel h1{font-size:clamp(38px,8vw,64px);line-height:.9;margin:12px 0;color:#f5edc6;letter-spacing:-3px}.panel p{font-size:12px;line-height:1.8;color:#c7d1b4}.keys{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:18px 0}.keys div{background:#10231f;padding:9px;font-size:10px;border:1px solid #61795c}.key{color:#fff2ae;font-weight:bold}.start{width:100%;padding:14px;background:#b7d879;border:0;color:#16241b;font:900 13px ui-monospace;letter-spacing:2px;cursor:pointer;box-shadow:4px 4px #637d4b}.start:hover{background:#d4ef9b}.tiny{font-size:9px!important;color:#94a78c!important;text-align:center;margin-bottom:0}#inventory{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);font-size:10px;color:#fff0b3;background:#172b29dd;border:2px solid #718a67;padding:8px 12px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="hud">
+ <div class="brand">WILD<span>RUN</span> <small style="font-size:9px;color:#a8bd91">/ 16-BIT WILDERNESS</small></div>
+ <div class="stats"><div class="stat"><small>SCORE</small><b id="score">0000</b></div><div class="stat"><small>FISH</small><b id="fishcount">0</b></div><div class="stat"><small>BEST</small><b id="best">0</b></div></div>
+ <div class="cross">+</div><div class="message" id="message">EXPLORE THE WILDERNESS</div>
+ <div class="bottom"><span class="key">WASD</span> Move &nbsp; <span class="key">MOUSE</span> Look<br><span class="key">SHIFT</span> Run &nbsp; <span class="key">SPACE</span> Jump<br><span class="key">CLICK</span> Cast / reel &nbsp; <span class="key">E</span> Collect nearby items<br><span class="key">ESC</span> Release mouse</div>
+ <div class="rightbottom">ROD / LINE STATUS<div class="bar"><div class="fill" id="linefill"></div></div><div id="status" style="margin-top:6px;color:#d7e8b8">Ready to cast</div></div>
+ <div id="inventory">BAG: <span id="bag">Empty</span></div>
+</div>
+<div class="overlay" id="intro"><div class="panel">
+ <div class="eyebrow">A LITTLE PIXEL-WORLD ADVENTURE</div><h1>WILD<br>RUN.</h1>
+ <p>Wander through a living woodland, spot deer and rabbits, watch fish move beneath the water, and fish from the shore. Explore at your own pace and build your score.</p>
+ <div class="keys"><div><span class="key">W A S D</span> Explore</div><div><span class="key">MOUSE</span> Look around</div><div><span class="key">SHIFT</span> Sprint</div><div><span class="key">SPACE</span> Hop</div><div><span class="key">CLICK</span> Cast / reel</div><div><span class="key">E</span> Pick up berries</div></div>
+ <button class="start" id="start">ENTER THE WOODS</button><p class="tiny">PIXELATED 3D · PROCEDURAL NATURE · FISHING & WILDLIFE</p>
+</div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bbd9a);scene.fog=new THREE.Fog(0x9bbd9a,35,115);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,180);
+const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);renderer.setSize(Math.max(320,Math.floor(innerWidth*.58)),Math.max(200,Math.floor(innerHeight*.58)),false);
+renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';renderer.domElement.style.imageRendering='pixelated';
+renderer.shadowMap.enabled=false;renderer.toneMapping=THREE.NoToneMapping;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe6f4d0,0x526b48,2));
+const sun=new THREE.DirectionalLight(0xffedbd,2.1);sun.position.set(-25,40,15);scene.add(sun);
+const mat=(c,rough=1,extra={})=>new THREE.MeshStandardMaterial({color:c,roughness:rough,...extra});
+const grass=mat(0x648b51),grass2=mat(0x789d5b),trunk=mat(0x65442e),leaf=mat(0x315f3e),leaf2=mat(0x4d8249),rock=mat(0x727c68),sand=mat(0xc6b47b),waterMat=new THREE.MeshStandardMaterial({color:0x2f8790,roughness:.25,metalness:.1,transparent:true,opacity:.88});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(240,240),grass);floor.rotation.x=-Math.PI/2;floor.position.y=-.15;scene.add(floor);
+const lake=new THREE.Mesh(new THREE.CircleGeometry(19,32),waterMat);lake.rotation.x=-Math.PI/2;lake.position.set(0,-.02,-24);lake.scale.set(1.35,1,1);scene.add(lake);
+const shore=new THREE.Mesh(new THREE.RingGeometry(18.7,20.4,32),sand);shore.rotation.x=-Math.PI/2;shore.position.set(0,-.1,-24);shore.scale.set(1.35,1,1);scene.add(shore);
+// pixel-water ripple shader
+waterMat.onBeforeCompile=shader=>{shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\\nvarying vec3 vWorld;').replace('#include <begin_vertex>','#include <begin_vertex>\\nvWorld=(modelMatrix*vec4(position,1.0)).xyz;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\\nvarying vec3 vWorld;\\nuniform float time;').replace('#include <color_fragment>','#include <color_fragment>\\nfloat wave=sin(vWorld.x*1.8+time*1.5)*sin(vWorld.z*1.4-time)*0.08; diffuseColor.rgb+=vec3(0.05,0.13,0.12)*wave;');waterMat.userData.shaderTime=0;waterMat.onBeforeRender=(r,s,c,g,m)=>{};waterMat.customProgramCacheKey=()=> 'pixel-water-v1';};
+const solids=[];function addBox(x,y,z,w,h,d,material){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y+h/2,z);scene.add(o);return o}
+function tree(x,z,s=1){const group=new THREE.Group();group.position.set(x,0,z);group.scale.setScalar(s);const t=new THREE.Mesh(new THREE.CylinderGeometry(.22,.34,2.3,5),trunk);t.position.y=1.15;group.add(t);for(let i=0;i<3;i++){const crown=new THREE.Mesh(new THREE.ConeGeometry(1.5-i*.22,2.5,6),i===1?leaf2:leaf);crown.position.set(0,2.6+i*.85,0);group.add(crown)}scene.add(group)}
+// broad woodland ring, leaving a walkable lakeside clearing
+for(let i=0;i<150;i++){let a=Math.random()*Math.PI*2,r=24+Math.random()*67,x=Math.cos(a)*r,z=-24+Math.sin(a)*r;if(Math.hypot(x/1.35,z+24)>22)tree(x,z,.65+Math.random()*.85)}
+for(let i=0;i<55;i++){let x=(Math.random()-.5)*90,z=10-Math.random()*90;if(Math.hypot(x/1.35,z+24)>22)tree(x,z,.5+Math.random()*.55)}
+// rocks, ferns and flowers
+for(let i=0;i<115;i++){let x=(Math.random()-.5)*100,z=12-Math.random()*100;if(Math.hypot(x/1.35,z+24)<22)continue;let r=.2+Math.random()*.6;const o=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),rock);o.position.set(x,r*.45,z);o.rotation.set(Math.random(),Math.random(),Math.random());scene.add(o)}
+const flowerMats=[mat(0xf4c76b),mat(0xd99bb4),mat(0xf0e7cf)];
+for(let i=0;i<130;i++){let x=(Math.random()-.5)*65,z=12-Math.random()*80;if(Math.hypot(x/1.35,z+24)<21)continue;let f=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.16),flowerMats[i%3]);f.position.set(x,.25,z);scene.add(f)}
+// wildlife: simple stylized low-poly deer and rabbits
+const animals=[];function animal(type,x,z){const g=new THREE.Group();const deer=type==='deer',body=new THREE.Mesh(new THREE.BoxGeometry(deer?1.25:.55,deer?.65:.4,deer?.48:.45),mat(deer?0x9b6842:0xb6b09a));body.position.y=deer?1.1:.45;g.add(body);const head=new THREE.Mesh(new THREE.BoxGeometry(deer?.35:.3,deer?.38:.27,deer?.35:.28),mat(deer?0xb17a4e:0xcac4ad));head.position.set(0,deer?1.55:.55,-.35);g.add(head);for(let j=0;j<4;j++){const leg=new THREE.Mesh(new THREE.BoxGeometry(.13,deer?.7:.32,.13),trunk);leg.position.set((j%2?1:-1)*(deer?.38:.17),deer?.45:.22,(j<2?-.15:.16));g.add(leg)}if(deer){for(let side of [-1,1]){const ant=new THREE.Mesh(new THREE.BoxGeometry(.07,.55,.07),mat(0xd4bd8b));ant.position.set(side*.2,1.95,-.35);g.add(ant)}}g.position.set(x,0,z);scene.add(g);animals.push({g,type,phase:Math.random()*8,origin:new THREE.Vector3(x,0,z),speed:.3+Math.random()*.35})}
+for(let i=0;i<9;i++){let a=Math.random()*Math.PI*2,r=25+Math.random()*38;animal(i<4?'deer':'rabbit',Math.cos(a)*r,-24+Math.sin(a)*r)}
+// birds as tiny pixel V shapes moving overhead
+const birds=[];for(let i=0;i<7;i++){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.42,.07,.12),mat(0x263d38));g.add(b);g.position.set((Math.random()-.5)*55,8+Math.random()*7,-20-Math.random()*50);scene.add(g);birds.push(g)}
+// fish under lake surface, looping in visible shoals
+const fishMeshes=[];const fishColors=[0xe8a95c,0xc7d7bc,0xe6d77e,0xd58d83];
+for(let i=0;i<18;i++){const g=new THREE.Group(),c=fishColors[i%4];const body=new THREE.Mesh(new THREE.BoxGeometry(.85,.28,.35),mat(c));g.add(body);const tail=new THREE.Mesh(new THREE.ConeGeometry(.22,.4,4),mat(c));tail.rotation.z=Math.PI/2;tail.position.x=-.58;g.add(tail);g.position.set((Math.random()-.5)*30,-.4,-24+(Math.random()-.5)*37);scene.add(g);fishMeshes.push({g,phase:Math.random()*10,speed:.4+Math.random()*.5})}
+ // bobber and fishing line / rod view model
+const bobber=new THREE.Group();const bobTop=new THREE.Mesh(new THREE.SphereGeometry(.16,6,4),mat(0xff765d));const bobBottom=new THREE.Mesh(new THREE.SphereGeometry(.12,6,4),mat(0xf7edc9));bobTop.position.y=.12;bobBottom.position.y=-.06;bobber.add(bobTop,bobBottom);scene.add(bobber);bobber.visible=false;
+const lineGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const line=new THREE.Line(lineGeo,new THREE.LineBasicMaterial({color:0xf5e9c5}));scene.add(line);line.visible=false;
+const rod=new THREE.Group();const rodMat=mat(0x75482d);const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.035,.07,2.4,5),rodMat);shaft.rotation.x=-.5;shaft.rotation.z=-.25;shaft.position.set(.48,-.25,-.75);rod.add(shaft);const grip=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.35,5),mat(0xc19a62));grip.position.set(.55,-.68,-.7);rod.add(grip);camera.add(rod);scene.add(camera);
+const player={x:0,y:1.7,z:9,vx:0,vy:0,vz:0,ground:true};let yaw=0,pitch=0,locked=false,started=false,score=0,catches=0,best=Number(localStorage.getItem('wildrunBest')||0),bag=[],fishing='ready',fishTimer=0,biteTimer=0,castTarget=new THREE.Vector3(),reel=0,toastTime=0,elapsed=0;
+const $=id=>document.getElementById(id);$('best').textContent=best;
+function say(t){$('message').textContent=t;toastTime=2.3}
+$('start').onclick=()=>{started=true;$('intro').style.display='none';renderer.domElement.requestPointerLock()};
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;if(!locked&&started)$('message').textContent='CLICK TO RESUME'});
+renderer.domElement.addEventListener('click',()=>{if(started&&!locked){renderer.domElement.requestPointerLock();return}if(!locked)return;if(fishing==='ready')cast();else if(fishing==='waiting')say('A fish is checking the bait...');else if(fishing==='bite'){fishing='hooked';reel=0;say('HOOKED! CLICK FAST TO REEL IN!')}else if(fishing==='hooked'){reel+=.13;if(reel>=1)catchFish()}});
+document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.002;pitch=Math.max(-.7,Math.min(.7,pitch-e.movementY*.0017))});
+const keys={};document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space')e.preventDefault();if(e.code==='KeyE')collect();if(e.code==='Space'&&fishing==='bite')hookFish()});document.addEventListener('keyup',e=>keys[e.code]=false);
+function cast(){const fx=-Math.sin(yaw),fz=-Math.cos(yaw);let tx=player.x+fx*9,tz=player.z+fz*9;if(Math.hypot(tx/1.35,tz+24)>21){say('CAST TOWARD THE LAKE');return}castTarget.set(tx,-.02,tz);bobber.position.copy(castTarget);bobber.visible=true;line.visible=true;fishing='waiting';fishTimer=4+Math.random()*7;reel=0;$('status').textContent='Waiting for a bite...';say('LINE OUT! WAIT FOR A BITE')}
+function hookFish(){fishing='hooked';reel=.05;$('status').textContent='Fish on the line!';say('NICE HOOK! CLICK TO REEL')}
+function catchFish(){const names=['Sunscale Perch','Silver Minnow','Golden Koi','River Trout'];let name=names[Math.floor(Math.random()*names.length)],pts=[50,35,100,70][Math.floor(Math.random()*4)];bag.push(name);score+=pts;catches++;$('score').textContent=String(score).padStart(4,'0');$('fishcount').textContent=catches;$('bag').textContent=bag.slice(-3).join(', ');if(score>best){best=score;localStorage.setItem('wildrunBest',best);$('best').textContent=best}fishing='ready';bobber.visible=line.visible=false;$('status').textContent='Ready to cast';say('CAUGHT '+name.toUpperCase()+'  +'+pts+' POINTS!')}
+function collect(){let near=null,dist=3;for(const p of pickups){let d=Math.hypot(player.x-p.x,player.z-p.z);if(d<dist){near=p;dist=d}}if(near&&!near.got){near.got=true;near.mesh.visible=false;score+=15;$('score').textContent=String(score).padStart(4,'0');say('WILD BERRIES +15');if(score>best){best=score;localStorage.setItem('wildrunBest',best);$('best').textContent=best}}else say('NOTHING TO PICK UP')}
+const pickups=[];for(let i=0;i<22;i++){let x=(Math.random()-.5)*50,z=10-Math.random()*65;if(Math.hypot(x/1.35,z+24)<22)continue;let g=new THREE.Group();for(let j=0;j<5;j++){let b=new THREE.Mesh(new THREE.BoxGeometry(.14,.14,.14),mat(j%2?0xc54d50:0x8d3343));b.position.set((Math.random()-.5)*.35,.35+Math.random()*.2,(Math.random()-.5)*.35);g.add(b)}g.position.set(x,0,z);scene.add(g);pickups.push({x,z,mesh:g,got:false})}
+const clock=new THREE.Clock();let frames=0,fpsTime=0;
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;
+ if(started&&locked){elapsed+=dt;let f=(keys.KeyW?1:0)-(keys.KeyS?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0),speed=(keys.ShiftLeft||keys.ShiftRight)?10:5.4,fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);let ax=fx*f+rx*s,az=fz*f+rz*s,l=Math.hypot(ax,az);if(l){ax/=l;az/=l}player.vx+=(ax*speed-player.vx)*Math.min(1,dt*7);player.vz+=(az*speed-player.vz)*Math.min(1,dt*7);player.x+=player.vx*dt;player.z+=player.vz*dt;player.x=THREE.MathUtils.clamp(player.x,-95,95);player.z=THREE.MathUtils.clamp(player.z,-110,85);
+ if(keys.Space&&player.ground){player.vy=7;player.ground=false}player.vy-=18*dt;player.y+=player.vy*dt;if(player.y<1.7){player.y=1.7;player.vy=0;player.ground=true}
+ if(fishing==='waiting'){fishTimer-=dt;if(fishTimer<=0){fishing='bite';biteTimer=2.8;$('status').textContent='!! BITE! PRESS SPACE !!';say('A FISH BIT! PRESS SPACE TO HOOK!')}}
+ if(fishing==='bite'){biteTimer-=dt;bobber.position.y=.12+Math.sin(t*13)*.16;if(biteTimer<=0){fishing='ready';bobber.visible=line.visible=false;$('status').textContent='The fish got away';say('THE FISH GOT AWAY — TRY AGAIN')}}
+ if(fishing==='hooked'){bobber.position.y=.1+Math.sin(t*18)*.08;$('linefill').style.width=Math.max(0,100-reel*100)+'%';if(reel>0)reel=Math.max(0,reel-dt*.04);if(reel>=1)catchFish()}
+ if(fishing==='waiting'||fishing==='bite'||fishing==='hooked'){const start=new THREE.Vector3(player.x+.45,player.y-.3,player.z-.7);line.geometry.setFromPoints([start,bobber.position])}
+ camera.position.set(player.x,player.y+(player.ground?Math.sin(t*10)*Math.min(.035,Math.hypot(player.vx,player.vz)*.004):0),player.z);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);rod.visible=true;
+ }
+ for(const a of animals){a.phase+=dt*a.speed;let wander=Math.sin(a.phase*.35)*2;a.g.position.x=a.origin.x+wander;a.g.position.z=a.origin.z+Math.cos(a.phase*.27)*1.5;a.g.rotation.y=Math.sin(a.phase*.35)*.4;for(let i=2;i<a.g.children.length;i++)a.g.children[i].rotation.x=Math.sin(a.phase*5+i)*.12}
+ for(const f of fishMeshes){f.phase+=dt*f.speed;f.g.position.x=Math.cos(f.phase)*8;f.g.position.z=-24+Math.sin(f.phase*.8)*12;f.g.rotation.y=-Math.sin(f.phase)*.7}
+ birds.forEach((b,i)=>{b.position.x+=Math.sin(t*.4+i)*dt*.8;b.position.z+=Math.cos(t*.3+i)*dt*.4;b.position.y+=Math.sin(t*3+i)*dt*.3});
+ for(const p of pickups)if(!p.got)p.mesh.rotation.y+=dt*.7;
+ if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('message').textContent='EXPLORE THE WILDERNESS'}
+ $('linefill').style.width=fishing==='hooked'?Math.max(0,100-reel*100)+'%':'100%';
+ renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(Math.max(320,Math.floor(innerWidth*.58)),Math.max(200,Math.floor(innerHeight*.58)),false)});
+</script>
+</body></html>
