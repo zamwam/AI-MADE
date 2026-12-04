@@ -23,7 +23,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b24;col
 .hudtools{position:absolute;top:112px;right:16px;display:flex;gap:6px;pointer-events:auto}.hudtools .hidden{display:none}.hudtools button,.maplist button,.homeactions button{padding:7px 9px;border:1px solid #82966b;background:#203d32;color:#fff0bd;font:9px ui-monospace,monospace;cursor:pointer}.hudtools button:hover,.maplist button:hover,.homeactions button:hover{background:#3d624b}
 .maplayout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(170px,.8fr);gap:12px;align-items:start}.mapcanvas{width:100%;aspect-ratio:1.35;border:2px solid #82966b;background:#0d211d;image-rendering:pixelated}.maplist{max-height:52vh;overflow:auto}.maplist h3{margin:4px 0 8px;color:#ffe7a1;font-size:12px}.maplist p{padding:8px;margin:6px 0;background:#10251f;font-size:9px}.maplist button{width:100%;margin-top:5px;text-align:left}.homeactions{display:flex;gap:8px;margin:12px 0}.homeactions .hidden{display:none}.homegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.homecard{padding:10px;border:1px solid #637b59;background:#10251f;font-size:10px;line-height:1.5}.homecard b{display:block;color:#ffe7a1}.homecard button{width:100%;margin-top:8px;padding:7px;background:#b9dc7c;color:#17241b;border:0;font:900 9px ui-monospace,monospace;cursor:pointer}.homecard button:disabled{opacity:.45}
 .map-panel{width:min(980px,calc(100% - 24px))}
-.shopcards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:15px 0}.shopcard{padding:10px;border:1px solid #637b59;background:#10251f;font-size:10px;line-height:1.55}.shopcard b{color:#ffe7a1}.shopcard button{width:100%;margin-top:8px;padding:8px;border:0;background:#b9dc7c;color:#17241b;font:900 10px ui-monospace,monospace;cursor:pointer}.shopcard button:disabled{opacity:.45;cursor:default}.shopbuttons{display:flex;gap:6px}.shopbuttons button{padding:7px;background:#a98ad1;color:#1b1724;border:1px solid #dfcbff;font:900 9px ui-monospace,monospace;cursor:pointer}.invitem button{margin-top:6px;padding:5px;border:0;background:#637b54;color:#fff;font:8px ui-monospace,monospace;cursor:pointer}
+.shopcards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:15px 0}.shopcard{padding:10px;border:1px solid #637b59;background:linear-gradient(145deg,#17342b,#10251f 72%);box-shadow:2px 3px #0b1b16;font-size:10px;line-height:1.55}.shopcard b{color:#ffe7a1}.shopcard button{width:100%;margin-top:8px;padding:8px;border:1px solid #d4e4a3;background:#b9dc7c;color:#17241b;font:900 10px ui-monospace,monospace;cursor:pointer}.shopcard button:hover:not(:disabled),.homecard button:hover:not(:disabled),.skillcard button:hover:not(:disabled){filter:brightness(1.12)}.shopcard button:disabled{opacity:.45;cursor:default}.shopbuttons{display:flex;gap:6px}.shopbuttons button{padding:7px;background:#a98ad1;color:#1b1724;border:1px solid #dfcbff;font:900 9px ui-monospace,monospace;cursor:pointer}.invitem button{margin-top:6px;padding:5px;border:0;background:#637b54;color:#fff;font:8px ui-monospace,monospace;cursor:pointer}
 .skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.skillcard{padding:10px;background:#10251f;border:1px solid #637b59;font-size:9px;line-height:1.5}.skillcard b{display:block;color:#ffe7a1;font-size:10px}.skillcard button{width:100%;margin-top:8px;padding:7px;border:0;background:#b9dc7c;color:#17241b;font:900 9px ui-monospace,monospace;cursor:pointer}.skillcard button:disabled{opacity:.45;cursor:default}
 .cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:19px;color:#fff3c9}.toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);max-width:80vw;text-align:center;color:#fff0a6;font-weight:bold;font-size:13px;opacity:0;transition:opacity .15s,top .15s}.toast.show{top:22%;opacity:1}.healthfill{background:#d76559}
 .overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#0b1c19d9;backdrop-filter:blur(2px)}.overlay.hidden{display:none}
@@ -37,7 +37,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b24;col
 .invgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.invitem{min-height:77px;padding:7px;text-align:center;border:1px solid #637b59;background:#10251f;font-size:9px}.invitem .emoji{display:block;font-size:22px}.invitem b{display:block;margin:4px 0;color:#ffe7a1}.fishrow{display:flex;justify-content:space-between;gap:8px;padding:8px;margin:5px 0;background:#10251f;border:1px solid #526c50;font-size:10px}.fishrow b{color:#f1db95}.sellrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:10px;background:#10251f;font-size:10px}.sellrow button{padding:9px 12px;border:0;background:#badb7b;color:#17241a;font:900 10px ui-monospace,monospace;cursor:pointer}.sellrow button:disabled{opacity:.45;cursor:default}
 #fatal{display:none;position:fixed;z-index:30;inset:0;place-items:center;padding:24px;background:#102019;color:#fff0bd;text-align:center;font:14px ui-monospace,monospace}
 @media(max-width:600px){.brand{top:9px;left:9px;font-size:16px}.brand small{display:none}.stats{top:9px;right:8px;gap:4px}.stat{min-width:53px;padding:5px}.stat small{font-size:6px}.stat b{font-size:12px}.objective{top:56px;left:9px;max-width:175px;font-size:8px}.bottom{left:8px;bottom:8px;font-size:8px}.rightbottom{right:8px;bottom:8px;width:140px;padding:7px;font-size:8px}.invgrid{grid-template-columns:repeat(3,1fr)}.hudtools{top:97px;right:8px}.maplayout{grid-template-columns:1fr}.map-panel{max-height:92vh;padding:14px}.maplist{max-height:24vh}.homegrid{grid-template-columns:1fr}}
-.settingslist{display:grid;gap:12px;margin-top:16px}.settingslist label{display:flex;align-items:center;justify-content:space-between;padding:10px;background:#10251f;font-size:11px}.settingslist input{accent-color:#b9dc7c}.weather-rain{color:#8ed8eb}.weather-fog{color:#d7e2c4}.overlay .panel{transform:scale(var(--ui-scale,1))}
+.settingslist{display:grid;gap:12px;margin-top:16px}.settingslist label{display:flex;align-items:center;justify-content:space-between;padding:10px;background:#10251f;font-size:11px}.settingslist input{accent-color:#b9dc7c}.weather-rain{color:#8ed8eb}.weather-fog{color:#d7e2c4}.overlay .panel{transform:scale(var(--ui-scale,1))}.stylechoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.stylechoices button{padding:9px;border:1px solid #82966b;background:#203d32;color:#fff0bd;font:9px ui-monospace,monospace;cursor:pointer}.stylechoices button.active{border-color:#ffe69a;background:#536b49}
 button{touch-action:manipulation}
 .touch-controls{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
 .touch-move,.touch-actions{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));pointer-events:auto}
@@ -115,7 +115,7 @@ body.touch-mode .touch-help{display:grid}
 <body>
 <canvas id="game"></canvas>
 <div id="hud">
-  <div class="brand">WILD<span>RUN</span><small>OPEN WORLD / FISHING & FIELDCRAFT</small></div>
+  <div class="brand">WILD<span>RUN</span><small>OPEN WORLD / FISHING, SETTLEMENTS & FIELDCRAFT</small></div>
   <div class="stats">
     <div class="stat"><small>WALLET</small><b id="money">$0</b></div>
     <div class="stat"><small>FISH CAUGHT</small><b id="fishcount">0</b></div>
@@ -148,7 +148,7 @@ body.touch-mode .touch-help{display:grid}
 </div>
 <div class="overlay" id="intro"><div class="panel">
   <div class="eyebrow">A LITTLE PIXEL-WORLD ADVENTURE</div><h1>WILD<br><span>RUN.</span></h1>
-  <p>Wander an endless, gently changing wilderness, visit your cabin and the trading post, and fish at your own pace. Your discoveries and location save automatically. Seasons and weather change the world; open your journal for daily fishing contracts and species notes.</p>
+  <p>Follow the lost ranger's trail notes from your cabin to two hidden caverns, restore the old wilderness route, and face the ancient fish below. Explore villages, fish, gather, craft, upgrade your gear, and follow daily contracts at your own pace. Discoveries and location save automatically; seasons and weather change the world.</p>
   <div class="keys desktop-help"><div><b>W A S D</b> · Walk</div><div><b>SHIFT</b> · Run</div><div><b>CTRL</b> · Crouch</div><div><b>SPACE</b> · Jump</div><div><b>CLICK</b> · Cast / hook / reel</div><div><b>1–5 / E</b> · Select / use</div></div>
   <div class="keys touch-help"><div><b>LEFT STICK</b> · Move</div><div><b>DRAG WORLD</b> · Look</div><div><b>RUN / CROUCH</b> · Toggle movement</div><div><b>JUMP / BRACE</b> · Jump or boss move</div><div><b>HOLD CAST</b> · Cast farther</div><div><b>USE / PACK</b> · Interact / inventory</div></div>
   <button class="action" id="start">ENTER THE WILDERNESS</button><p class="tiny">PROCEDURAL 3D · PIXELATED RENDERING · FISHING & TRADING</p>
@@ -178,7 +178,7 @@ body.touch-mode .touch-help{display:grid}
 </div></div>
 <div class="overlay hidden" id="mapOverlay"><div class="panel map-panel">
   <div class="invhead"><h2>🧭 WILDERNESS MAP</h2><button class="close" id="closeMap">CLOSE [M]</button></div>
-  <p>New 48m regions appear as you explore. Discover landmarks on foot, then set a waypoint to guide your hike.</p>
+  <p>New 48m regions appear as you explore. Find landmarks and villages, open their one-time treasure chests, and set waypoints for either cave or the relocated market district.</p>
   <div class="maplayout"><canvas class="mapcanvas" id="worldMap" width="720" height="520"></canvas><div class="maplist" id="mapList"></div></div>
 </div></div>
 <div class="overlay hidden" id="homePanel"><div class="panel">
@@ -189,10 +189,12 @@ body.touch-mode .touch-help{display:grid}
   <h3>PRESTIGE</h3><div id="prestigeProgress" class="homecard"></div>
   <h3>UPGRADES</h3><div class="homegrid" id="homeUpgrades"></div>
   <h3>DECOR THEMES</h3><div class="homegrid" id="cabinThemes"></div>
+  <h3>CHARACTER STYLE</h3><p>Choose your trail outfit. Your hands and fishing sleeves update in first person.</p><div class="stylechoices" id="characterStyles"></div>
   <h3>FIELD CRAFTING</h3><div class="homegrid" id="craftRecipes"></div>
 </div></div>
 <div class="overlay hidden" id="journalPanel"><div class="panel">
   <div class="invhead"><h2>📖 TRAIL JOURNAL</h2><button class="close" id="closeJournal">CLOSE [J]</button></div>
+  <section id="mainStory"></section>
   <section id="dailyContract"></section>
   <section id="adventureProgress"></section>
   <h3>FISHING NOTES</h3><div class="homegrid" id="fishJournal"></div>
@@ -212,13 +214,13 @@ body.touch-mode .touch-help{display:grid}
 const fatal = document.getElementById('fatal');
 // Tune world streaming, seasons, movement, fishing, crafting, items, and trading here.
 const GAME_CONFIG = {
-  world: { initialRadius: 158, chunkSize: 48, streamRadius: 2, trees: 8, rocks: 3, flowers: 55, grassTufts: 210, pickups: 5, animals: 4, predatorChance: .42 },
+  world: { initialRadius: 158, chunkSize: 48, streamRadius: 2, trees: 8, rocks: 3, flowers: 55, grassTufts: 360, tallGrassTufts: 90, pickups: 5, animals: 6, predatorChance: .42, villageChance: .09 },
   movement: { walk: 4.6, run: 8.3, crouch: 2.1, jump: 6.4, gravity: 18, radius: .38 },
   collision: { tree: .55, rock: 1.05, deer: .8, rabbit: .45, cabin: .6 },
   fishing: { castMin: 5, castMax: 19, chargeSeconds: 1.6, waitMin: 3.2, waitMax: 7, biteSeconds: 3.1, reelSeconds: 5.5, clicksToLand: 8, tether: 24 },
   clock: { secondsPerDay: 720, startHour: 8 },
   shop: {
-    x: 20, z: -8, interactionRadius: 5, superX: 34, superZ: -8,
+    x: -34, z: -28, interactionRadius: 5, superX: -55, superZ: -28,
     goods: [
       'bait','berries','mushrooms','trailRation','staminaTonic','luckyTea','deluxeBait','glowLure','riverChum','berryPie',
       'speedBoots','staminaBoots','jumpBoots','luckyCharm','reelGloves','fieldBackpack','trailKnife','fishingVest','luckyBandana','nightLantern',
@@ -310,11 +312,21 @@ const GAME_CONFIG = {
     { name:'River Minnow', icon:'🐟', rarity:'Common', color:0xe5ca89, min:.15, max:.55, value:8, water:'river' },
     { name:'Silver Perch', icon:'🐠', rarity:'Common', color:0xb8d0c8, min:.35, max:1.4, value:13, water:'any' },
     { name:'Redfin Trout', icon:'🐟', rarity:'Uncommon', color:0xd77955, min:.7, max:3.2, value:19, water:'river' },
+    { name:'Brown Trout', icon:'🐟', rarity:'Uncommon', color:0x98664d, min:.8, max:4.1, value:24, water:'river' },
+    { name:'Silver Shiner', icon:'🐟', rarity:'Common', color:0x98cbd0, min:.12, max:.7, value:10, water:'river' },
+    { name:'River Pike', icon:'🐊', rarity:'Rare', color:0x7d9a5d, min:2.2, max:11.5, value:42, water:'river' },
     { name:'Golden Carp', icon:'🐠', rarity:'Rare', color:0xe8c654, min:1.1, max:5.5, value:35, water:'pond' },
     { name:'Bluegill', icon:'🐡', rarity:'Uncommon', color:0x6bb5cb, min:.25, max:1.8, value:17, water:'pond' },
+    { name:'Sunfish', icon:'🐠', rarity:'Common', color:0xf0a85e, min:.2, max:1.1, value:12, water:'pond' },
+    { name:'Koi Carp', icon:'🐠', rarity:'Rare', color:0xe9784d, min:1.1, max:6.2, value:46, water:'pond', season:'Spring' },
     { name:'Moonfin', icon:'✨', rarity:'Legendary', color:0x9875d1, min:1.4, max:7.5, value:90, water:'any' },
+    { name:'Dusk Eel', icon:'🐍', rarity:'Rare', color:0x746b9b, min:1.4, max:6.8, value:58, water:'any', time:'night' },
     { name:'Autumn Goldfin', icon:'🍂', rarity:'Rare', color:0xe98e3e, min:1.2, max:4.8, value:48, water:'pond', season:'Autumn' },
     { name:'Frost Whitefish', icon:'❄️', rarity:'Rare', color:0xc9e5ed, min:1.1, max:4.2, value:52, water:'river', season:'Winter' },
+    { name:'Crystal Gudgeon', icon:'💎', rarity:'Uncommon', color:0x68d2cd, min:.4, max:2.3, value:32, water:'cave', caveId:'crystal-hollow' },
+    { name:'Cavern Char', icon:'🪨', rarity:'Rare', color:0x819cab, min:1.2, max:5.7, value:56, water:'cave', caveId:'crystal-hollow' },
+    { name:'Moonwell Sturgeon', icon:'🌙', rarity:'Legendary', color:0xb39be8, min:4.5, max:18, value:125, water:'cave', caveId:'moonwell-cave' },
+    { name:'Glowfin Tetra', icon:'✨', rarity:'Uncommon', color:0x78d6a5, min:.25, max:1.5, value:38, water:'cave', caveId:'moonwell-cave' },
     { name:'Stonejaw Colossus', icon:'🪨', rarity:'Mythic', color:0xd9a05f, min:24, max:68, value:900, water:'cave', boss:true, bossId:'stonejaw', caveId:'crystal-hollow', pattern:['brace','reel','brace','reel','reel','brace','reel','brace'] },
     { name:'Moonwell Leviathan', icon:'🌑', rarity:'Mythic', color:0x79c6d3, min:32, max:92, value:1400, water:'cave', boss:true, bossId:'moonleviathan', caveId:'moonwell-cave', pattern:['reel','brace','reel','brace','reel','brace','brace','reel','brace','reel'] }
   ]
@@ -336,26 +348,49 @@ function startGame(THREE) {
   let savedState=null;
   try {
     const raw=localStorage.getItem(SAVE_KEY);
-    if(raw){const parsed=JSON.parse(raw);if(parsed&&[1,2,3,4,5,6].includes(parsed.version))savedState=parsed}
+    if(raw){const parsed=JSON.parse(raw);if(parsed&&[1,2,3,4,5,6,7,8].includes(parsed.version))savedState=parsed}
   } catch(error) {
     console.error('Could not read the Wildrun save',error);
   }
   const validLandmarkIds=new Set(GAME_CONFIG.landmarks.map(item=>item.id));
+  const validWaypointIds=new Set([...validLandmarkIds,'trading-post','outfitters']);
   const validCaveIds=new Set(GAME_CONFIG.caves.map(cave=>cave.id));
   const validBossIds=new Set(GAME_CONFIG.fish.filter(fish=>fish.boss).map(fish=>fish.bossId));
+  const supplyCacheRewards={
+    'ranger-camp':{coins:55,berries:3,bait:2},
+    'old-sawmill':{coins:70,wood:6,mushrooms:2},
+    'fallen-waystation':{coins:100,wood:4,deluxeBait:2}
+  };
+  const claimedCaches=new Set(Array.isArray(savedState&&savedState.claimedCaches)
+    ?savedState.claimedCaches.filter(id=>Object.prototype.hasOwnProperty.call(supplyCacheRewards,id)):[]);
   const discoveredLandmarks=new Set(Array.isArray(savedState&&savedState.discoveredLandmarks)?savedState.discoveredLandmarks.filter(id=>validLandmarkIds.has(id)):[]);
   const exploredChunks=new Set(Array.isArray(savedState&&savedState.exploredChunks)?savedState.exploredChunks.filter(key=>/^-?\d+,-?\d+$/.test(key)):[]);
+  const villageIdPattern=/^village:-?\d+,-?\d+$/;
+  const discoveredVillageIds=new Set(Array.isArray(savedState&&savedState.discoveredVillages)?savedState.discoveredVillages.filter(id=>typeof id==='string'&&villageIdPattern.test(id)):[]);
+  const claimedVillageTreasures=new Set(Array.isArray(savedState&&savedState.claimedVillageTreasures)?savedState.claimedVillageTreasures.filter(id=>typeof id==='string'&&villageIdPattern.test(id)):[]);
+  const villageRecords=new Map();
   const bossesDefeated=new Set(Array.isArray(savedState&&savedState.bossesDefeated)?savedState.bossesDefeated.filter(id=>validBossIds.has(id)):[]);
   const caveRelicsFound=new Set(Array.isArray(savedState&&savedState.caveRelicsFound)?savedState.caveRelicsFound.filter(id=>validCaveIds.has(id)):[]);
   let prestigeLevel=savedState&&Number.isInteger(savedState.prestigeLevel)?Math.max(0,savedState.prestigeLevel):0;
-  let waypointId=savedState&&validLandmarkIds.has(savedState.waypointId)&&discoveredLandmarks.has(savedState.waypointId)?savedState.waypointId:null;
+  let waypointId=savedState&&validWaypointIds.has(savedState.waypointId)?savedState.waypointId:null;
   const CABIN_THEMES={
     pine:{name:'Pine Lodge',cost:0,wall:0x9b754b,inside:0xb18a5a,floor:0x896340,rug:0x9d5745,blanket:0x527a69},
     lakeside:{name:'Lakeside',cost:280,wall:0x6f8974,inside:0x9bb394,floor:0x647b62,rug:0x4b8390,blanket:0x567d9a},
     ember:{name:'Ember Glow',cost:360,wall:0x8e5944,inside:0xb77a58,floor:0x75463a,rug:0xb45b45,blanket:0x8c4f54},
-    wildflower:{name:'Wildflower',cost:420,wall:0x7d7750,inside:0xb1a877,floor:0x7e6a43,rug:0x8e668c,blanket:0x64855a}
+    wildflower:{name:'Wildflower',cost:420,wall:0x7d7750,inside:0xb1a877,floor:0x7e6a43,rug:0x8e668c,blanket:0x64855a},
+    alpine:{name:'Alpine Retreat',cost:520,wall:0x87908a,inside:0xb7c2b5,floor:0x65746d,rug:0x45675f,blanket:0x61778e},
+    stargazer:{name:'Stargazer',cost:650,wall:0x55516c,inside:0x9790b4,floor:0x49465e,rug:0x79669c,blanket:0x71658c},
+    orchard:{name:'Orchard House',cost:740,wall:0xa56848,inside:0xc89b69,floor:0x80563b,rug:0x9f6849,blanket:0x758253},
+    seaside:{name:'Seaside Cottage',cost:880,wall:0x6b9a9a,inside:0xa8c6b7,floor:0x547b7d,rug:0x4b8c91,blanket:0x668eb2}
   };
-  const cabinUpgradeKeys=['hearth','trophyWall','garden','porch'];
+  const CHARACTER_STYLES={
+    ranger:{name:'Pine Ranger',skin:0xc78d66,sleeve:0x567759},
+    lakeside:{name:'Lake Angler',skin:0xe0b28c,sleeve:0x416f88},
+    ember:{name:'Ember Scout',skin:0x9f6949,sleeve:0x904a3c},
+    wildflower:{name:'Wildflower Trail',skin:0xe5bd94,sleeve:0x71618c}
+  };
+  let characterStyle=savedState&&CHARACTER_STYLES[savedState.characterStyle]?savedState.characterStyle:'ranger';
+  const cabinUpgradeKeys=['hearth','trophyWall','garden','porch','flowerBeds','windChime','mailbox','birdFeeder','porchLanterns'];
   const cabinUpgrades={};
   cabinUpgradeKeys.forEach(key=>cabinUpgrades[key]=Boolean(savedState&&savedState.cabinUpgrades&&savedState.cabinUpgrades[key]));
   const ownedCabinThemes=new Set(Array.isArray(savedState&&savedState.ownedCabinThemes)?savedState.ownedCabinThemes.filter(key=>CABIN_THEMES[key]):['pine']);
@@ -385,11 +420,25 @@ function startGame(THREE) {
   const hemisphere=new THREE.HemisphereLight(0xe6f4d0,0x526b48,2);scene.add(hemisphere);
   const sun=new THREE.DirectionalLight(0xffedbd,2.1);
   sun.position.set(-25,40,15);scene.add(sun);scene.add(sun.target);
+  const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(3,12,8),new THREE.MeshBasicMaterial({color:0xffe6a1,toneMapped:false}));
+  const sunHalo=new THREE.Mesh(new THREE.SphereGeometry(4.4,12,8),new THREE.MeshBasicMaterial({color:0xffc96a,transparent:true,opacity:.2,depthWrite:false,toneMapped:false}));
+  const moonDisc=new THREE.Mesh(new THREE.SphereGeometry(2.15,12,8),new THREE.MeshBasicMaterial({color:0xd9e4ff,toneMapped:false}));
+  const moonGlow=new THREE.Mesh(new THREE.SphereGeometry(3.1,12,8),new THREE.MeshBasicMaterial({color:0x9db8ec,transparent:true,opacity:.18,depthWrite:false,toneMapped:false}));
+  scene.add(sunDisc,sunHalo,moonDisc,moonGlow);
+  const sunReflectionMaterial=new THREE.MeshBasicMaterial({color:0xffdd90,transparent:true,opacity:.54,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+  const moonReflectionMaterial=new THREE.MeshBasicMaterial({color:0xc2d6ef,transparent:true,opacity:.44,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
   const mat=(color,roughness=1,extra={})=>new THREE.MeshStandardMaterial({color,roughness,...extra});
   const mats={
     grass:mat(0x668c50),grass2:mat(0x789d5b),trunk:mat(0x65442e),
     leaf:mat(0x315f3e),leaf2:mat(0x4d8249),rock:mat(0x727c68),
-    sand:mat(0xc6b47b),wood:mat(0x91603b)
+    sand:mat(0xc6b47b),wood:mat(0x91603b),villagePlaster:mat(0xd1b986,1,{side:THREE.DoubleSide}),
+    villageRoof:mat(0x72503a),villageTrim:mat(0x483a2d),villageStone:mat(0x77796b),
+    villageGlass:mat(0x70aeb0,.35,{emissive:0x173d3d}),villageGold:mat(0xf0c66c,.45,{emissive:0x584011,emissiveIntensity:.35}),
+    villageSoil:mat(0x76513a),villageCrop:mat(0x75914c),
+    villageWalls:[0xd1b986,0xc69a70,0xb7bd91,0xd3c7a0].map(color=>mat(color,1,{side:THREE.DoubleSide})),
+    villageRoofs:[0x72503a,0x684944,0x53634b,0x685544].map(color=>mat(color)),
+    villagePlank:mat(0x745039),villageWater:mat(0x318e9a,.3),
+    villageChestWood:mat(0x68452e),villageTreasureGlow:mat(0xffdf75,.35,{emissive:0xb58221,emissiveIntensity:1.1})
   };
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),mats.grass);
   ground.rotation.x=-Math.PI/2;ground.position.y=-.2;scene.add(ground);
@@ -404,7 +453,13 @@ function startGame(THREE) {
     const waterMat=mat(0x318e9a,.28,{metalness:.08,transparent:true,opacity:.94});
     const water=new THREE.Mesh(new THREE.CircleGeometry(1,48),waterMat);
     water.rotation.x=-Math.PI/2;water.position.set(x,-.055,z);water.scale.set(rx,rz,1);scene.add(water);meshes.push(water);
-    const body={x,z,rx,rz,name,shape:'ellipse',meshes,waterMaterial:waterMat,chunk};
+    const glints=[];
+    for(let i=0;i<7;i++){
+      const angle=i*2.399,rad=.18+((i*37)%70)/100;
+      const glint=new THREE.Mesh(new THREE.PlaneGeometry(.8+(i%3)*.35,.055+(i%2)*.025),i%2?sunReflectionMaterial:moonReflectionMaterial);
+      glint.rotation.x=-Math.PI/2;glint.position.set(x+Math.cos(angle)*rx*rad,-.025,z+Math.sin(angle)*rz*rad);scene.add(glint);meshes.push(glint);glints.push(glint);
+    }
+    const body={x,z,rx,rz,name,shape:'ellipse',meshes,glints,waterMaterial:waterMat,chunk};
     waterBodies.push(body);if(chunk)chunk.waterBodies.push(body);
     return body;
   }
@@ -426,7 +481,13 @@ function startGame(THREE) {
     geo.setIndex(indices);geo.computeVertexNormals();
     const riverMat=mat(0x328c98,.3,{transparent:true,opacity:.94,side:THREE.DoubleSide});
     const river=new THREE.Mesh(geo,riverMat);scene.add(river);
-    waterBodies.push({name:'Silverrun River',shape:'river',curve,width,points:curve.getPoints(90)});
+    const riverBody={name:'Silverrun River',shape:'river',curve,width,points:curve.getPoints(90),glints:[]};
+    for(let i=0;i<11;i++){
+      const point=curve.getPoint((i+1)/12),glint=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.07),i%2?sunReflectionMaterial:moonReflectionMaterial);
+      glint.rotation.x=-Math.PI/2;glint.position.set(point.x,-.022,point.z);scene.add(glint);riverBody.glints.push(glint);
+    }
+    const riverCenter=curve.getPoint(.5);riverBody.x=riverCenter.x;riverBody.z=riverCenter.z;
+    waterBodies.push(riverBody);
   }
   makeRiver([[-145,-92],[-112,-67],[-95,-30],[-106,8],[-82,43],[-45,62]],8);
   GAME_CONFIG.caves.forEach(cave=>{
@@ -445,6 +506,38 @@ function startGame(THREE) {
       return false;
     }
     return ((x-body.x)/body.rx)**2+((z-body.z)/body.rz)**2<.88;
+  }
+  function waterIntersectsEllipse(x,z,rx,rz){
+    for(const body of waterBodies){
+      if(body.shape==='ellipse'&&((body.x-x)/rx)**2+((body.z-z)/rz)**2<1)return true;
+      if(inWater(x,z,body))return true;
+      for(let sample=0;sample<16;sample++){
+        const angle=sample*Math.PI/8;
+        if(inWater(x+Math.cos(angle)*rx*.88,z+Math.sin(angle)*rz*.88,body))return true;
+      }
+    }
+    return false;
+  }
+  const shopConfig=GAME_CONFIG.shop,marketX=(shopConfig.x+shopConfig.superX)/2;
+  const marketTrailPoints=[
+    [GAME_CONFIG.home.x,GAME_CONFIG.home.z-5],[18,-10],[-28,-10],[-30,-20],[marketX,shopConfig.z]
+  ];
+  function isGrassLocationClear(x,z,radius=0){
+    if(waterBodies.some(body=>inWater(x,z,body)))return false;
+    for(let i=0;i<8;i++){
+      const angle=i*Math.PI/4;
+      if(waterBodies.some(body=>inWater(x+Math.cos(angle)*radius,z+Math.sin(angle)*radius,body)))return false;
+    }
+    if(Math.hypot(x-GAME_CONFIG.home.x,z-GAME_CONFIG.home.z)<9+radius||
+       Math.hypot(x-shopConfig.x,z-shopConfig.z)<10+radius||
+       Math.hypot(x-shopConfig.superX,z-shopConfig.superZ)<10+radius||
+       Math.hypot(x-marketX,z-shopConfig.z)<20+radius)return false;
+    for(let i=0;i<marketTrailPoints.length-1;i++){
+      const [ax,az]=marketTrailPoints[i],[bx,bz]=marketTrailPoints[i+1],dx=bx-ax,dz=bz-az;
+      const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz),0,1);
+      if(Math.hypot(x-(ax+t*dx),z-(az+t*dz))<3+radius)return false;
+    }
+    return !GAME_CONFIG.landmarks.some(site=>Math.hypot(x-site.x,z-site.z)<(site.type==='dock'?6:5)+radius);
   }
   const colliders=[];
   function addCollider(x,z,r,kind){const collider={x,z,r,kind};colliders.push(collider);return collider}
@@ -484,25 +577,35 @@ function startGame(THREE) {
     flower.setMatrixAt(slot,flowerMatrix.matrix);
   }
   flowerMeshes.forEach((f,i)=>{f.count=flowerCounts[i];f.instanceMatrix.needsUpdate=true;scene.add(f)});
-  function makeGrassGeometry(){
+  function makeGrassGeometry(height=.58,width=.075){
     const geometry=new THREE.BufferGeometry();
-    geometry.setAttribute('position',new THREE.Float32BufferAttribute([
-      -.06,0,0,.06,0,0,.06,.38,0,-.06,.38,0,
-      0,0,-.06,0,0,.06,0,.38,.06,0,.38,-.06
-    ],3));
-    geometry.setIndex([0,1,2,0,2,3,4,5,6,4,6,7]);geometry.computeVertexNormals();return geometry;
+    const positions=[],indices=[];
+    for(let blade=0;blade<3;blade++){
+      const angle=blade*Math.PI/3,wx=Math.cos(angle)*width/2,wz=Math.sin(angle)*width/2;
+      const leanX=Math.sin(angle)*.065,leanZ=-Math.cos(angle)*.065,base=positions.length/3,h=height*(.84+blade*.08);
+      positions.push(
+        -wx,0,-wz, wx,0,wz,
+        -wx*.62,h*.48+height*.025,-wz*.62,
+        wx*.62,h*.48+height*.025,wz*.62,
+        leanX,h,leanZ
+      );
+      indices.push(base,base+1,base+3,base,base+3,base+2,base+2,base+3,base+4);
+    }
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geometry.setIndex(indices);geometry.computeVertexNormals();return geometry;
   }
   const grassBlade=makeGrassGeometry();
   const grassMesh=new THREE.InstancedMesh(grassBlade,mat(0x77964d,1,{side:THREE.DoubleSide}),GAME_CONFIG.world.grassTufts);
   const grassMatrix=new THREE.Object3D();
   for(let i=0;i<GAME_CONFIG.world.grassTufts;i++){
     let x=0,z=0;
-    for(let attempt=0;attempt<8;attempt++){
+    let clear=false;
+    for(let attempt=0;attempt<12;attempt++){
       x=rand(-initialWorldRadius,initialWorldRadius);z=rand(-initialWorldRadius,initialWorldRadius);
-      if(!waterBodies.some(w=>inWater(x,z,w)))break;
+      if(isGrassLocationClear(x,z)){clear=true;break}
     }
     grassMatrix.position.set(x,.02,z);grassMatrix.rotation.set(0,rand(0,Math.PI),0);
-    const scale=rand(.45,1.3);grassMatrix.scale.set(scale,scale,scale);grassMatrix.updateMatrix();
+    const scale=clear ? rand(.75,1.3) : 0;grassMatrix.scale.set(scale,scale,scale);grassMatrix.updateMatrix();
     grassMesh.setMatrixAt(i,grassMatrix.matrix);
     grassMesh.setColorAt(i,new THREE.Color().setHSL(rand(.20,.29),rand(.28,.52),rand(.28,.43)));
   }
@@ -523,45 +626,8 @@ function startGame(THREE) {
     savedState.pickups.forEach(p=>{
       if(p&&GAME_CONFIG.resources[p.type]&&Number.isFinite(p.x)&&Number.isFinite(p.z))makePickup(p.type,p.x,p.z,Boolean(p.got));
     });
-  }else if(site.type==='dock'){
-    addBox(group,wood,0,.18,0,5,.3,2.6);
-    for(const x of [-2,0,2])addBox(group,darkStone,x,.08,1.4,.15,.65,.15);
-    for(const x of [-2,2])for(const z of [-1,1])addBox(group,wood,x,.95,z,.16,1.9,.16);
-    addBox(group,canvas,0,2,-.1,5.2,.2,2.8);
-    landmarkColliders.push(addCollider(site.x-2,site.z-1,.35,'dock post'),addCollider(site.x+2,site.z-1,.35,'dock post'));
-  }else if(site.type==='mill'){
-    addBox(group,wood,0,1.15,0,4.4,2.3,3.8);addBox(group,canvas,0,2.45,0,5.1,.3,4.5);
-    addBox(group,darkStone,-2.25,1.25,0,.3,2.5,4);
-    const wheel=new THREE.Group();
-    const axle=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,2.5,8),darkStone);axle.rotation.z=Math.PI/2;wheel.add(axle);
-    for(let spoke=0;spoke<8;spoke++){
-      const blade=addBox(wheel,wood,0,0,0,.13,2.2,.22);
-      blade.rotation.z=spoke*Math.PI/4;blade.position.set(0,Math.sin(spoke*Math.PI/4)*1.1,Math.cos(spoke*Math.PI/4)*1.1);
-    }
-    wheel.position.set(-2.6,1.05,1.7);group.add(wheel);site.animations=[{object:wheel,axis:'x'}];
-    landmarkColliders.push(addCollider(site.x,site.z,.9,'mill'));
-  }else if(site.type==='ruins'){
-    addBox(group,stone,-1.7,1.1,0,.55,2.2,.55);addBox(group,stone,1.7,1.1,0,.55,2.2,.55);
-    addBox(group,darkStone,0,2.15,0,4,.45,.65);addBox(group,wood,0,.45,1.1,1.1,.9,.7);
-    addBox(group,canvas,0,.95,1.1,.9,.12,.58);
-    landmarkColliders.push(addCollider(site.x-1.7,site.z,.45,'ruin'),addCollider(site.x+1.7,site.z,.45,'ruin'));
-  }else if(site.type==='cave'){
-    const boulders=[[-2.2,1.2],[-1.3,2.2],[0,2.7],[1.3,2.2],[2.2,1.2]];
-    boulders.forEach(([x,y],i)=>{
-      const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.8+(i%2)*.22,0),i%2?stone:darkStone);
-      rock.position.set(x,y,0);group.add(rock);
-    });
-    addBox(group,darkStone,0,.08,-.2,2.4,.12,.25);
-    landmarkColliders.push(addCollider(site.x-2.6,site.z,.5,'cave rock'),addCollider(site.x+2.6,site.z,.5,'cave rock'));
-    site.animations=[{object:group,axis:'y',glow:true}];
-  }else{
-    for(let i=0;i<GAME_CONFIG.world.pickups;i++){
-      const x=rand(-initialWorldRadius,initialWorldRadius),z=rand(-initialWorldRadius,initialWorldRadius);
-      if(waterBodies.some(w=>inWater(x,z,w)))continue;
-      makePickup(['berries','mushroom','wood'][i%3],x,z);
-    }
   }
-  const animals=[],predators=[];
+  const animals=[],predators=[],npcs=[];
   function makePredator(x,z,chunk=null){
     const group=new THREE.Group(),fur=mat(0x3f4543),eye=mat(0xe4b35a,.5,{emissive:0x684012,emissiveIntensity:.5});
     const body=new THREE.Mesh(new THREE.BoxGeometry(1.05,.58,.48),fur);body.position.y=.72;group.add(body);
@@ -578,23 +644,50 @@ function startGame(THREE) {
     predators.push(actor);if(chunk)chunk.predators.push(actor);
   }
   function animal(type,x,z,chunk=null) {
-    const deer=type==='deer',bird=type==='bird',g=new THREE.Group(),fur=mat(deer?0x98643d:bird?0x4d6d55:0xc5bba5),uniqueMaterials=[fur];
-    const body=new THREE.Mesh(new THREE.BoxGeometry(deer?1.25:bird?.38:.55,deer?.62:bird?.28:.35,deer?.48:bird?.34:.4),fur);
-    body.position.y=deer?1.05:bird?.7:.42;g.add(body);
+    const deer=type==='deer',bird=type==='bird',butterfly=type==='butterfly',fox=type==='fox',squirrel=type==='squirrel',g=new THREE.Group();
+    const fur=mat(deer?0x98643d:bird?0x4d6d55:butterfly?0xf0c66c:fox?0xb9653e:squirrel?0x98724e:0xc5bba5),uniqueMaterials=[fur];
+    const body=new THREE.Mesh(new THREE.BoxGeometry(deer?1.25:bird||butterfly?.38:fox?.78:squirrel?.38:.55,deer?.62:bird||butterfly?.12:fox?.48:squirrel?.3:.35,deer?.48:bird||butterfly?.16:fox?.4:squirrel?.28:.4),fur);
+    body.position.y=deer?1.05:bird?.7:butterfly?.04:fox?.72:squirrel?.48:.42;g.add(body);
+    if(butterfly){
+      for(const side of [-1,1]){
+        const wing=new THREE.Mesh(new THREE.BoxGeometry(.38,.035,.28),mat(side===1?0xe99dca:0x84cfd1,.65,{transparent:true,opacity:.88}));
+        wing.position.set(side*.23,.08,0);wing.rotation.y=side*.22;g.add(wing);uniqueMaterials.push(wing.material);
+      }
+    }
     const head=new THREE.Mesh(new THREE.BoxGeometry(.3,.32,.3),fur);
-    head.position.set(0,deer?1.45:bird?.76:.57,bird?-.28:-.34);g.add(head);
+    head.position.set(0,deer?1.45:bird?.76:butterfly?.04:fox?.98:squirrel?.68:.57,bird||butterfly?-.28:-.34);g.add(head);
     if(bird){
       for(const side of [-1,1]){const wing=new THREE.Mesh(new THREE.BoxGeometry(.42,.07,.2),fur);wing.position.set(side*.24,.72,0);g.add(wing)}
-    }else for(let j=0;j<4;j++){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,deer?.65:.28,.12),mats.trunk);leg.position.set((j%2?1:-1)*(deer?.37:.16),deer?.43:.2,j<2?-.14:.14);g.add(leg)}
+    }else if(!butterfly)for(let j=0;j<4;j++){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,deer?.65:fox?.42:squirrel?.24:.28,.12),mats.trunk);leg.position.set((j%2?1:-1)*(deer?.37:fox?.25:squirrel?.17:.16),deer?.43:fox?.3:squirrel?.19:.2,j<2?-.14:.14);g.add(leg)}
     if(deer)for(const side of [-1,1]){const antMaterial=mat(0xe3cc91),ant=new THREE.Mesh(new THREE.BoxGeometry(.06,.48,.06),antMaterial);uniqueMaterials.push(antMaterial);ant.position.set(side*.17,1.8,-.34);g.add(ant)}
-    g.position.set(x,0,z);scene.add(g);
-    const actor={g,type,x,z,targetX:x,targetZ:z,turnTimer:rand(1,5),phase:rand(0,8),speed:rand(.45,1.1),chunk,uniqueMaterials};
+    const flying=bird||butterfly;
+    g.position.set(x,flying?rand(.7,1.8):0,z);scene.add(g);
+    const actor={g,type,x,z,targetX:x,targetZ:z,turnTimer:rand(1,5),phase:rand(0,8),speed:rand(.45,1.1),height:g.position.y,chunk,uniqueMaterials};
     animals.push(actor);if(chunk)chunk.animals.push(actor);
+  }
+  function makeNpc(x,z,role='wanderer',chunk=null,name=''){
+    const group=new THREE.Group(),materials=[],skin=mat(role==='farmer'?0xb87755:0xc58c67),shirt=mat(role==='trader'?0x586f81:role==='farmer'?0x6e8d53:0x765d80),pants=mat(0x38443e),hat=mat(role==='farmer'?0xc59b4f:role==='trader'?0x536d82:0x574b3f);
+    materials.push(skin,shirt,pants,hat);
+    const torso=new THREE.Mesh(new THREE.BoxGeometry(.48,.72,.28),shirt);torso.position.y=1.05;group.add(torso);
+    const head=new THREE.Mesh(new THREE.BoxGeometry(.34,.36,.34),skin);head.position.set(0,1.62,-.015);group.add(head);
+    const hatMesh=new THREE.Mesh(new THREE.BoxGeometry(.56,.12,.48),hat);hatMesh.position.set(0,1.86,0);group.add(hatMesh);
+    const leftArm=new THREE.Mesh(new THREE.BoxGeometry(.14,.58,.16),shirt),rightArm=leftArm.clone();
+    leftArm.position.set(-.34,1.04,0);rightArm.position.set(.34,1.04,0);group.add(leftArm,rightArm);
+    const leftLeg=new THREE.Mesh(new THREE.BoxGeometry(.18,.58,.2),pants),rightLeg=leftLeg.clone();
+    leftLeg.position.set(-.13,.37,0);rightLeg.position.set(.13,.37,0);group.add(leftLeg,rightLeg);
+    if(role==='farmer'){
+      const apronMat=mat(0x9d6943);materials.push(apronMat);
+      const apron=new THREE.Mesh(new THREE.BoxGeometry(.3,.42,.04),apronMat);apron.position.set(0,.98,-.17);group.add(apron);
+    }
+    group.position.set(x,0,z);scene.add(group);
+    const npc={group,role,name:name||({farmer:'Farmer Rowan',trader:'Wayfarer',outfitter:'Trailsmith',wanderer:'Trail Wanderer',villager:'Settlement Keeper'}[role]||'Traveler'),x,z,homeX:x,homeZ:z,targetX:x,targetZ:z,turnTimer:rand(2,5),phase:rand(0,8),speed:rand(.28,.55),range:role==='farmer'?2.8:(role==='trader'||role==='outfitter') ? .4 : 5,parts:[leftArm,rightArm,leftLeg,rightLeg],materials,chunk};
+    npcs.push(npc);if(chunk)chunk.npcs.push(npc);
+    return npc;
   }
   for(let i=0;i<GAME_CONFIG.world.animals;i++){
     let x=rand(-initialWorldRadius,initialWorldRadius),z=rand(-initialWorldRadius,initialWorldRadius),attempts=0;
     while((waterBodies.some(w=>inWater(x,z,w))||Math.hypot(x,z)<22)&&attempts++<12){x=rand(-initialWorldRadius,initialWorldRadius);z=rand(-initialWorldRadius,initialWorldRadius)}
-    animal(['deer','rabbit','bird'][i%3],x,z);
+    animal(['deer','rabbit','bird','fox','squirrel','butterfly'][i%6],x,z);
   }
   const fishSwim=[],fishColors=GAME_CONFIG.fish.map(f=>f.color);
   for(const body of waterBodies){
@@ -614,27 +707,132 @@ function startGame(THREE) {
     let value=seed|0;
     return ()=>{value=(value+0x6D2B79F5)|0;let t=value;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
   }
+  const villageNameStarts=['Pine','Moss','Willow','Fox','Fern','Cedar','Brook','Thistle','Amber','Hollow'];
+  const villageNameEnds=['hollow','ford','rest','meadow','crossing','stead','ridge','haven','grove','watch'];
+  function getVillageRecord(cx,cz){
+    const id=`village:${cx},${cz}`,existing=villageRecords.get(id);
+    if(existing)return existing;
+    const rng=seededRandom((((cx*73856093)^(cz*19349663)^0x5f356495)|0));
+    const x=cx*chunkSize+chunkSize*.5+(rng()-.5)*8,z=cz*chunkSize+chunkSize*.5+(rng()-.5)*8;
+    const name=`${villageNameStarts[Math.floor(rng()*villageNameStarts.length)]}${villageNameEnds[Math.floor(rng()*villageNameEnds.length)]}`;
+    const loot={coins:Math.floor(45+rng()*106)};
+    const possibleLoot=[['bait',1,4],['berries',2,6],['mushrooms',1,4],['wood',2,7],['deluxeBait',1,2],['trailRation',1,2]];
+    for(let reward=0;reward<2;reward++){
+      const [key,min,max]=possibleLoot[Math.floor(rng()*possibleLoot.length)];
+      loot[key]=(loot[key]||0)+Math.floor(min+rng()*(max-min+1));
+    }
+    const village={id,cx,cz,x,z,name,houseCount:3+Math.floor(rng()*3),loot,discovered:discoveredVillageIds.has(id),chunk:null,treasure:null};
+    villageRecords.set(id,village);
+    return village;
+  }
+  discoveredVillageIds.forEach(id=>{
+    const match=/^village:(-?\d+),(-?\d+)$/.exec(id);
+    if(match)getVillageRecord(Number(match[1]),Number(match[2]));
+  });
+  function buildVillage(village,chunk){
+    const group=new THREE.Group(),base=Math.floor(seededRandom((village.cx*73856093)^(village.cz*19349663))()*4);
+    const wall=mats.villageWalls[base],roof=mats.villageRoofs[base],plank=mats.villagePlank;
+    const houseOffsets=[[-7,-5],[0,-8],[7,-5],[-7,5],[7,5]];
+    for(let i=0;i<village.houseCount;i++){
+      const [hx,hz]=houseOffsets[i],house=new THREE.Group();
+      const houseWall=i%2?mats.villagePlaster:wall,houseRoof=i%2?mats.villageRoof:roof;
+      addBox(house,mats.villageStone,0,.2,0,4,.4,3.8);
+      addBox(house,houseWall,0,1.55,0,3.6,2.7,3.4);
+      const gableGeometry=new THREE.BufferGeometry();
+      gableGeometry.setAttribute('position',new THREE.Float32BufferAttribute([
+        -1.8,0,1.71,1.8,0,1.71,0,1.05,1.71,
+        1.8,0,-1.71,-1.8,0,-1.71,0,1.05,-1.71
+      ],3));
+      gableGeometry.setIndex([0,1,2,3,4,5]);gableGeometry.computeVertexNormals();
+      const gable=new THREE.Mesh(gableGeometry,houseWall);gable.position.y=2.9;house.add(gable);
+      const leftRoof=addBox(house,houseRoof,-1.2,3.42,0,2.5,.22,3.9);leftRoof.rotation.z=.45;
+      const rightRoof=addBox(house,houseRoof,1.2,3.42,0,2.5,.22,3.9);rightRoof.rotation.z=-.45;
+      addBox(house,mats.villageTrim,0,.95,1.74,.94,1.5,.12);
+      addBox(house,mats.villageGold,.32,1.05,1.82,.08,.08,.04);
+      for(const wx of [-1.12,1.12]){
+        addBox(house,mats.villageTrim,wx,1.85,1.76,.8,.82,.1);
+        addBox(house,mats.villageGlass,wx,1.85,1.83,.64,.65,.04);
+        addBox(house,mats.villageTrim,wx,1.85,1.86,.07,.8,.04);
+        addBox(house,mats.villageTrim,wx,1.85,1.86,.72,.07,.04);
+      }
+      addBox(house,plank,-2.43,2.88,0,.14,.16,3.95);
+      addBox(house,plank,2.43,2.88,0,.14,.16,3.95);
+      addBox(house,plank,0,3.94,0,.2,.16,3.95);
+      house.position.set(hx,0,hz);house.rotation.y=(i%2)*Math.PI/2;group.add(house);
+      chunk.colliders.push(addCollider(village.x+hx,village.z+hz,2.1,'village home'));
+    }
+    addBox(group,mats.villageStone,0,.08,0,2.3,.16,2.3);
+    const well=new THREE.Mesh(new THREE.CylinderGeometry(.8,.95,.8,8),mats.villageStone);well.position.set(0,.48,0);group.add(well);
+    const water=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.06,8),mats.villageWater);water.position.set(0,.9,0);group.add(water);
+    for(const lanternX of [-4.6,4.6]){
+      addBox(group,plank,lanternX,1.65,0,.13,3.3,.13);
+      const glow=addBox(group,mats.villageGold,lanternX,2.8,0,.4,.45,.4);
+      glow.material.emissiveIntensity=.65;
+    }
+    addBox(group,plank,-3.1,1.55,3.5,2.5,.9,.16);
+    makeSign(group,-3.1,1.55,3.61,2.1,.5,village.name.toUpperCase(),'WELCOME', '#493723','#f0c66c');
+    const treasure=new THREE.Group(),chestWood=mats.villageChestWood,chestMetal=mats.villageGold;
+    addBox(treasure,chestWood,0,.32,0,.95,.58,.72);addBox(treasure,chestWood,0,.66,-.04,1,.2,.8);
+    addBox(treasure,chestMetal,0,.49,-.41,.14,.48,.04);addBox(treasure,chestMetal,0,.58,-.45,.22,.18,.07);
+    const marker=new THREE.Mesh(new THREE.SphereGeometry(.14,6,5),mats.villageTreasureGlow);
+    marker.position.set(0,1.08,0);treasure.add(marker);
+    treasure.position.set(2.6,0,2.7);treasure.visible=!claimedVillageTreasures.has(village.id);group.add(treasure);
+    village.treasure={x:village.x+2.6,z:village.z+2.7,visual:treasure};
+    group.position.set(village.x,0,village.z);scene.add(group);chunk.objects.push(group);
+    chunk.colliders.push(addCollider(village.x,village.z,1.25,'village well'),addCollider(village.treasure.x,village.treasure.z,.6,'village treasure'));
+    village.discovered=discoveredVillageIds.has(village.id);village.chunk=chunk;chunk.village=village;
+    makeNpc(village.x-5.2,village.z-3.7,'farmer',chunk,`${village.name} Farmer`);
+    makeNpc(village.x-3.1,village.z+2.6,'wanderer',chunk,`${village.name} Guide`);
+    makeNpc(village.x+4.4,village.z+4.2,'villager',chunk,`${village.name} Keeper`);
+    addBox(group,mats.villageSoil,-5.7,.08,-3.6,3.8,.16,2.1);
+    for(let row=0;row<3;row++)for(let plant=0;plant<5;plant++){
+      const stalk=addBox(group,mats.villageCrop,-7.1+plant*.7,.38,-4.25+row*.55,.1,.52,.1);
+      stalk.rotation.z=(plant%2?1:-1)*.12;
+    }
+  }
   function buildChunk(cx,cz){
     const key=`${cx},${cz}`,seed=((cx*73856093)^(cz*19349663))|0,rng=seededRandom(seed);
-    const chunk={cx,cz,key,colliders:[],trees:[],pickups:[],animals:[],predators:[],objects:[],waterBodies:[]};
+    const chunk={cx,cz,key,colliders:[],trees:[],pickups:[],animals:[],npcs:[],predators:[],objects:[],waterBodies:[]};
     const nearLandmark=(x,z,radius)=>landmarks.some(site=>Math.hypot(x-site.x,z-site.z)<radius);
     chunks.set(key,chunk);
     const minX=cx*chunkSize,minZ=cz*chunkSize;
     if(rng()<.28){
       const pondX=minX+7+rng()*(chunkSize-14),pondZ=minZ+7+rng()*(chunkSize-14);
-      if(Math.hypot(pondX-home.x,pondZ-home.z)>26&&!waterBodies.some(w=>inWater(pondX,pondZ,w))){
-        makeWater(pondX,pondZ,4+rng()*3,4+rng()*2.5,`Quiet Pond ${Math.abs(cx)+Math.abs(cz)+1}`,true,chunk);
+      const pondRx=4+rng()*3,pondRz=4+rng()*2.5;
+      const marketX=(GAME_CONFIG.shop.x+GAME_CONFIG.shop.superX)/2;
+      const nearStructure=Math.hypot(pondX-home.x,pondZ-home.z)<26||
+        Math.hypot(pondX-GAME_CONFIG.shop.x,pondZ-GAME_CONFIG.shop.z)<15||
+        Math.hypot(pondX-GAME_CONFIG.shop.superX,pondZ-GAME_CONFIG.shop.superZ)<15||
+        Math.hypot(pondX-marketX,pondZ-GAME_CONFIG.shop.z)<25||nearLandmark(pondX,pondZ,18);
+      if(!nearStructure&&!waterIntersectsEllipse(pondX,pondZ,pondRx,pondRz)){
+        makeWater(pondX,pondZ,pondRx,pondRz,`Quiet Pond ${Math.abs(cx)+Math.abs(cz)+1}`,true,chunk);
       }
+    }
+    const villageRng=seededRandom(seed^0x5f356495);
+    let village=null;
+    if(villageRng()<GAME_CONFIG.world.villageChance){
+      village=getVillageRecord(cx,cz);
+      const villageNearWater=waterBodies.some(w=>{
+        for(let angle=0;angle<Math.PI*2;angle+=Math.PI/8){
+          if(inWater(village.x+Math.cos(angle)*20,village.z+Math.sin(angle)*20,w))return true;
+        }
+        return inWater(village.x,village.z,w);
+      });
+      const villageSpaced=Array.from(villageRecords.values()).every(other=>other.id===village.id||Math.hypot(village.x-other.x,village.z-other.z)>=120);
+      const marketX=(GAME_CONFIG.shop.x+GAME_CONFIG.shop.superX)/2,marketZ=GAME_CONFIG.shop.z;
+      const villageClear=Math.hypot(village.x-home.x,village.z-home.z)>64&&Math.hypot(village.x-marketX,village.z-marketZ)>70&&!nearLandmark(village.x,village.z,28)&&!villageNearWater&&villageSpaced;
+      if(villageClear)buildVillage(village,chunk);
+      else if(!discoveredVillageIds.has(village.id))villageRecords.delete(village.id);
     }
     for(let i=0;i<GAME_CONFIG.world.trees;i++){
       const x=minX+3+rng()*(chunkSize-6),z=minZ+3+rng()*(chunkSize-6);
-      if(Math.hypot(x-home.x,z-home.z)<28||nearLandmark(x,z,7)||waterBodies.some(w=>inWater(x,z,w)))continue;
+      if(Math.hypot(x-home.x,z-home.z)<28||nearLandmark(x,z,7)||(village&&village.chunk===chunk&&Math.hypot(x-village.x,z-village.z)<13)||waterBodies.some(w=>inWater(x,z,w)))continue;
       const g=tree(x,z,.7+rng()*.8,chunk),entry={g,phase:rng()*6,chunk};
       trees.push(entry);chunk.trees.push(entry);
     }
     for(let i=0;i<GAME_CONFIG.world.rocks;i++){
       const x=minX+2+rng()*(chunkSize-4),z=minZ+2+rng()*(chunkSize-4);
-      if(Math.hypot(x-home.x,z-home.z)<14||nearLandmark(x,z,4)||waterBodies.some(w=>inWater(x,z,w)))continue;
+      if(Math.hypot(x-home.x,z-home.z)<14||nearLandmark(x,z,4)||(village&&village.chunk===chunk&&Math.hypot(x-village.x,z-village.z)<12)||waterBodies.some(w=>inWater(x,z,w)))continue;
       const size=.2+rng()*.5,o=new THREE.Mesh(new THREE.DodecahedronGeometry(size,0),mats.rock);
       o.position.set(x,size*.45,z);o.rotation.set(rng()*2,rng()*2,rng()*2);scene.add(o);chunk.objects.push(o);
       chunk.colliders.push(addCollider(x,z,size*GAME_CONFIG.collision.rock,'rock'));
@@ -661,29 +859,61 @@ function startGame(THREE) {
     const grass=new THREE.InstancedMesh(grassGeometry,grassMaterial,GAME_CONFIG.world.grassTufts);
     const dummy=new THREE.Object3D();
     for(let i=0;i<GAME_CONFIG.world.grassTufts;i++){
-      let x=minX+rng()*chunkSize,z=minZ+rng()*chunkSize;
-      for(let attempt=0;attempt<6&&waterBodies.some(w=>inWater(x,z,w));attempt++){x=minX+rng()*chunkSize;z=minZ+rng()*chunkSize}
+      let x=minX+rng()*chunkSize,z=minZ+rng()*chunkSize,clear=false;
+      for(let attempt=0;attempt<12;attempt++){
+        x=minX+rng()*chunkSize;z=minZ+rng()*chunkSize;
+        if(isGrassLocationClear(x,z)&&(!village||village.chunk!==chunk||Math.hypot(x-village.x,z-village.z)>12)){clear=true;break}
+      }
       dummy.position.set(x,.02,z);dummy.rotation.set(0,rng()*Math.PI,0);
-      const size=.45+rng()*.85;dummy.scale.set(size,size,size);dummy.updateMatrix();grass.setMatrixAt(i,dummy.matrix);
+      const size=clear ? .75+rng()*.55 : 0;dummy.scale.set(size,size,size);dummy.updateMatrix();grass.setMatrixAt(i,dummy.matrix);
       grass.setColorAt(i,new THREE.Color().setHSL(.2+rng()*.09,.28+rng()*.24,.28+rng()*.15));
     }
     grass.instanceMatrix.needsUpdate=true;grass.userData.ownedMaterial=true;scene.add(grass);chunk.objects.push(grass);
+    const tallGrass=new THREE.InstancedMesh(makeGrassGeometry(.72,.085),mat(0x607a3d,1,{side:THREE.DoubleSide}),GAME_CONFIG.world.tallGrassTufts*2);
+    let fieldCenters=[];
+    for(let field=0;field<2;field++){
+      for(let attempt=0;attempt<12;attempt++){
+        const x=minX+7+rng()*(chunkSize-14),z=minZ+7+rng()*(chunkSize-14);
+        if(isGrassLocationClear(x,z,5)&&(!village||village.chunk!==chunk||Math.hypot(x-village.x,z-village.z)>18)){
+          fieldCenters.push({x,z});break;
+        }
+      }
+    }
+    let tallIndex=0;
+    for(const center of fieldCenters){
+      for(let i=0;i<GAME_CONFIG.world.tallGrassTufts;i++){
+        let x=center.x+(rng()-.5)*9,z=center.z+(rng()-.5)*9;
+        const clear=isGrassLocationClear(x,z)&&(!village||village.chunk!==chunk||Math.hypot(x-village.x,z-village.z)>12);
+        dummy.position.set(x,.02,z);dummy.rotation.set(0,rng()*Math.PI,0);
+        dummy.scale.set(clear ? .8+rng()*.45 : 0,clear ? 1.25+rng()*.45 : 0,clear ? .8+rng()*.45 : 0);dummy.updateMatrix();
+        tallGrass.setMatrixAt(tallIndex,dummy.matrix);
+        tallGrass.setColorAt(tallIndex,new THREE.Color().setHSL(.21+rng()*.05,.32+rng()*.16,.25+rng()*.12));
+        tallIndex++;
+      }
+    }
+    tallGrass.count=tallIndex;tallGrass.instanceMatrix.needsUpdate=true;tallGrass.userData.ownedMaterial=true;scene.add(tallGrass);chunk.objects.push(tallGrass);
     for(let i=0;i<GAME_CONFIG.world.pickups;i++){
       const x=minX+5+rng()*(chunkSize-10),z=minZ+5+rng()*(chunkSize-10);
-      if(Math.hypot(x-home.x,z-home.z)<11||nearLandmark(x,z,3)||waterBodies.some(w=>inWater(x,z,w)))continue;
+      if(Math.hypot(x-home.x,z-home.z)<11||nearLandmark(x,z,3)||(village&&village.chunk===chunk&&Math.hypot(x-village.x,z-village.z)<11)||waterBodies.some(w=>inWater(x,z,w)))continue;
       makePickup(['berries','mushroom','wood'][i%3],x,z,false,`${key}:${i}`,chunk);
     }
     for(let i=0;i<GAME_CONFIG.world.animals;i++){
       let x=minX+6+rng()*(chunkSize-12),z=minZ+6+rng()*(chunkSize-12),attempt=0;
-      while(waterBodies.some(w=>inWater(x,z,w))&&attempt++<8){x=minX+6+rng()*(chunkSize-12);z=minZ+6+rng()*(chunkSize-12)}
-      if(!waterBodies.some(w=>inWater(x,z,w)))animal(['deer','rabbit','bird'][i%3],x,z,chunk);
+      while((waterBodies.some(w=>inWater(x,z,w))||(village&&village.chunk===chunk&&Math.hypot(x-village.x,z-village.z)<14))&&attempt++<8){
+        x=minX+6+rng()*(chunkSize-12);z=minZ+6+rng()*(chunkSize-12);
+      }
+      if(!waterBodies.some(w=>inWater(x,z,w))&&(!village||village.chunk!==chunk||Math.hypot(x-village.x,z-village.z)>=14))animal(['deer','rabbit','bird','fox','squirrel','butterfly'][i%6],x,z,chunk);
+    }
+    if(rng()<.24){
+      let x=minX+7+rng()*(chunkSize-14),z=minZ+7+rng()*(chunkSize-14);
+      if(!waterBodies.some(w=>inWater(x,z,w))&&Math.hypot(x-home.x,z-home.z)>20)makeNpc(x,z,'wanderer',chunk);
     }
     if(rng()<Math.min(.88,GAME_CONFIG.world.predatorChance+prestigeLevel*.08)){
       let x=minX+7+rng()*(chunkSize-14),z=minZ+7+rng()*(chunkSize-14),attempt=0;
-      while((Math.hypot(x-home.x,z-home.z)<34||waterBodies.some(w=>inWater(x,z,w)))&&attempt++<8){
+      while((Math.hypot(x-home.x,z-home.z)<34||waterBodies.some(w=>inWater(x,z,w))||(village&&village.chunk===chunk&&Math.hypot(x-village.x,z-village.z)<18))&&attempt++<8){
         x=minX+7+rng()*(chunkSize-14);z=minZ+7+rng()*(chunkSize-14);
       }
-      if(Math.hypot(x-home.x,z-home.z)>=34&&!waterBodies.some(w=>inWater(x,z,w)))makePredator(x,z,chunk);
+      if(Math.hypot(x-home.x,z-home.z)>=34&&!waterBodies.some(w=>inWater(x,z,w))&&(!village||village.chunk!==chunk||Math.hypot(x-village.x,z-village.z)>=18))makePredator(x,z,chunk);
     }
   }
   function unloadChunk(chunk){
@@ -695,6 +925,12 @@ function startGame(THREE) {
     chunk.objects.forEach(object=>{
       disposeGeometry(object);
       if(object.userData.ownedMaterial)object.material.dispose();
+      object.traverse(child=>{
+        if(child.material&&child.material.userData&&child.material.userData.disposeOnUnload){
+          if(child.material.map)child.material.map.dispose();
+          child.material.dispose();
+        }
+      });
     });
     chunk.pickups.forEach(pickup=>{
       disposeGeometry(pickup.group);
@@ -704,6 +940,11 @@ function startGame(THREE) {
     chunk.animals.forEach(actor=>{
       disposeGeometry(actor.g);actor.uniqueMaterials.forEach(material=>material.dispose());
       const index=animals.indexOf(actor);if(index>=0)animals.splice(index,1);
+    });
+    chunk.npcs.forEach(npc=>{
+      npc.group.traverse(child=>{if(child.geometry)child.geometry.dispose()});
+      scene.remove(npc.group);npc.materials.forEach(material=>material.dispose());
+      const index=npcs.indexOf(npc);if(index>=0)npcs.splice(index,1);
     });
     chunk.predators.forEach(actor=>{
       disposeGeometry(actor.g);actor.fur.dispose();actor.eye.dispose();
@@ -716,13 +957,17 @@ function startGame(THREE) {
     });
     chunk.colliders.forEach(collider=>{const index=colliders.indexOf(collider);if(index>=0)colliders.splice(index,1)});
     chunk.trees.forEach(entry=>{const index=trees.indexOf(entry);if(index>=0)trees.splice(index,1)});
+    if(chunk.village){
+      chunk.village.chunk=null;
+      if(!discoveredVillageIds.has(chunk.village.id))villageRecords.delete(chunk.village.id);
+    }
     chunks.delete(chunk.key);
   }
   let loadedChunkX=null,loadedChunkZ=null;
   function updateChunks(){
     const inInterior=playerState.insideHouse||playerState.inCave;
-    const worldX=inInterior?(playerState.outsideReturn?.x||home.x):player.x;
-    const worldZ=inInterior?(playerState.outsideReturn?.z||home.z):player.z;
+    const worldX=inInterior?(playerState.outsideReturn?playerState.outsideReturn.x:home.x):player.x;
+    const worldZ=inInterior?(playerState.outsideReturn?playerState.outsideReturn.z:home.z):player.z;
     const cx=Math.floor(worldX/chunkSize),cz=Math.floor(worldZ/chunkSize),radius=GAME_CONFIG.world.streamRadius;
     if(cx===loadedChunkX&&cz===loadedChunkZ)return;
     loadedChunkX=cx;loadedChunkZ=cz;
@@ -755,6 +1000,19 @@ function startGame(THREE) {
     const object=new THREE.Mesh(new THREE.BoxGeometry(width,height,depth),material);
     object.position.set(x,y,z);parent.add(object);return object;
   }
+  function makeSign(parent,x,y,z,width,height,title,subtitle,background,accent){
+    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=160;
+    const context=canvas.getContext('2d');
+    context.fillStyle=background;context.fillRect(0,0,512,160);
+    context.strokeStyle=accent;context.lineWidth=8;context.strokeRect(8,8,496,144);
+    context.fillStyle=accent;context.textAlign='center';context.textBaseline='middle';
+    context.font='bold 54px monospace';context.fillText(title,256,69,460);
+    context.font='bold 23px monospace';context.fillText(subtitle,256,122,460);
+    const texture=new THREE.CanvasTexture(canvas);texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;
+    const labelMaterial=new THREE.MeshBasicMaterial({map:texture});labelMaterial.userData.disposeOnUnload=true;
+    const label=new THREE.Mesh(new THREE.PlaneGeometry(width,height),labelMaterial);
+    label.position.set(x,y,z);parent.add(label);return label;
+  }
   const landmarks=GAME_CONFIG.landmarks.map(item=>({...item}));
   const landmarkColliders=[];
   function buildLandmark(site){
@@ -762,43 +1020,162 @@ function startGame(THREE) {
     if(site.type==='arch'){
       addBox(group,stone,-2,1.8,0,.8,3.6,.9);addBox(group,stone,2,1.8,0,.8,3.6,.9);
       addBox(group,darkStone,0,3.65,0,4.7,.7,.95);
+      addBox(group,mat(0xb9a16c),0,3.65,.5,.5,.5,.12);
       landmarkColliders.push(addCollider(site.x-2,site.z, .75,'landmark'),addCollider(site.x+2,site.z,.75,'landmark'));
     }else if(site.type==='camp'){
-      addBox(group,wood,0,.65,0,2.4,1.3,.16);addBox(group,canvas,0,1.38,0,2.8,.18,1.2);
+      addBox(group,wood,0,.65,0,2.4,1.3,.16);
+      const tentLeft=addBox(group,canvas,-.72,1.05,0,1.65,.16,1.4);
+      const tentRight=addBox(group,canvas,.72,1.05,0,1.65,.16,1.4);
+      tentLeft.rotation.z=-.58;tentRight.rotation.z=.58;
       addBox(group,darkStone,-1.7,.22,1.3,1.6,.18,.2);addBox(group,darkStone,1.7,.22,1.3,1.6,.18,.2);
+      for(const x of [-.65,.65])addBox(group,wood,x,.7,.74,.12,1.2,.12);
       const fire=new THREE.Mesh(new THREE.CylinderGeometry(.55,.65,.14,8),stone);fire.position.set(0,.08,1.6);group.add(fire);
+      const embers=new THREE.Mesh(new THREE.ConeGeometry(.22,.62,5),mat(0xff9b43,.4,{emissive:0xd54d18,emissiveIntensity:1.1}));
+      embers.position.set(0,.42,1.6);group.add(embers);
       landmarkColliders.push(addCollider(site.x,site.z,.9,'landmark'));
     }else if(site.type==='lookout'){
       for(const x of [-1.6,1.6])for(const z of [-1.4,1.4]){
-        addBox(group,wood,x,2.1,z,.2,4.2,.2);
+        addBox(group,wood,x,2.25,z,.2,4.5,.2);
         landmarkColliders.push(addCollider(site.x+x,site.z+z,.3,'landmark'));
       }
       addBox(group,wood,0,2.3,0,3.8,.22,3.5);
+      addBox(group,wood,0,2.8,-1.63,3.2,.16,.12);addBox(group,wood,0,2.8,1.63,3.2,.16,.12);
       addBox(group,canvas,0,4.5,0,4.2,.25,3.8);
-      addBox(group,wood,0,3.2,-1.55,3.2,.1,.12);
-    }else{
-      const stones=[[0,-2],[-1.8,-1],[1.8,-1],[-2,1],[2,1],[0,2]];
-      stones.forEach(([x,z],i)=>{
-        const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.55+(i%2)*.12,0),i%2?stone:darkStone);
-        rock.position.set(x,.35,z);group.add(rock);
+      const roofLeft=addBox(group,wood,-1,4.65,0,2.8,.2,4.1);
+      const roofRight=addBox(group,wood,1,4.65,0,2.8,.2,4.1);
+      roofLeft.rotation.z=.38;roofRight.rotation.z=-.38;
+      addBox(group,wood,0,5.17,0,.22,.16,4.25);
+      for(let rung=0;rung<7;rung++)addBox(group,canvas,-1.6,.38+rung*.28,1.48,.5,.07,.08);
+      addBox(group,mat(0xd69d58),0,3.25,-1.72,.55,.72,.08);
+    }else if(site.type==='dock'){
+      const deck=mat(0x9a7046),rope=mat(0xc9ae79);
+      for(let plank=-2;plank<=2;plank++)addBox(group,deck,plank*.88,.18,.1,.82,.22,3.6);
+      for(const x of [-2,2]){
+        addBox(group,wood,x,.02,.1,.2,.3,4);
+        for(const z of [-1.5,1.5]){
+          addBox(group,darkStone,x,.1,z,.2,.8,.2);
+          addBox(group,wood,x,.95,z,.18,1.9,.18);
+        }
+        addBox(group,rope,x,.85,.1,.1,.1,2.8);
+      }
+      addBox(group,wood,0,1.95,-1.55,3.5,.18,.18);
+      addBox(group,canvas,0,1.55,-1.55,3.6,.72,.12);
+      addBox(group,mat(0xf0d18a),0,2.02,-1.66,1.55,.18,.08);
+      landmarkColliders.push(addCollider(site.x-2,site.z-1.5,.35,'dock post'),addCollider(site.x+2,site.z-1.5,.35,'dock post'));
+    }else if(site.type==='mill'){
+      const roofLeft=addBox(group,mat(0x705038),-1,2.75,0,2.7,.22,4.5);
+      const roofRight=addBox(group,mat(0x705038),1,2.75,0,2.7,.22,4.5);
+      roofLeft.rotation.z=.48;roofRight.rotation.z=-.48;
+      addBox(group,wood,0,3.35,0,.2,.16,4.6);
+      addBox(group,wood,0,1.1,0,4.4,2.2,3.8);
+      addBox(group,mat(0x4b4032),0,2.12,0,4.15,.16,3.55);
+      addBox(group,darkStone,-2.25,1.15,0,.35,2.3,4);
+      addBox(group,mat(0x9fd2ce),-.6,1.45,-1.96,.9,.72,.06);
+      addBox(group,wood,.9,.62,-2.02,1.05,1.05,.12);
+      const wheel=new THREE.Group();
+      const axle=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,2.5,8),darkStone);axle.rotation.z=Math.PI/2;wheel.add(axle);
+      for(let spoke=0;spoke<8;spoke++){
+        const blade=addBox(wheel,wood,0,0,0,.16,2.15,.25);
+        blade.rotation.z=spoke*Math.PI/4;blade.position.set(0,Math.sin(spoke*Math.PI/4)*1.05,Math.cos(spoke*Math.PI/4)*1.05);
+      }
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(1.05,.09,4,12),darkStone);rim.rotation.y=Math.PI/2;wheel.add(rim);
+      wheel.position.set(-2.65,1.05,1.7);group.add(wheel);site.animations=[{object:wheel,axis:'x'}];
+      landmarkColliders.push(addCollider(site.x,site.z,.9,'mill'));
+    }else if(site.type==='ruins'){
+      addBox(group,stone,-1.7,1.1,0,.65,2.2,.65);addBox(group,stone,1.7,1.1,0,.65,2.2,.65);
+      addBox(group,darkStone,0,2.15,0,4,.45,.75);
+      addBox(group,stone,-2.15,.55,1.1,1.15,1.1,.85);
+      addBox(group,stone,1.8,.36,-1.2,1.1,.72,.85).rotation.z=.22;
+      addBox(group,mat(0x6b8a78),0,.12,1.35,2.4,.18,.8);
+      landmarkColliders.push(addCollider(site.x-1.7,site.z,.45,'ruin'),addCollider(site.x+1.7,site.z,.45,'ruin'));
+    }else if(site.type==='cave'){
+      const boulders=[[-2.2,1.2],[-1.3,2.2],[0,2.7],[1.3,2.2],[2.2,1.2]];
+      boulders.forEach(([x,y],i)=>{
+        const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.8+(i%2)*.22,0),i%2?stone:darkStone);
+        rock.position.set(x,y,0);group.add(rock);
       });
-      addBox(group,canvas,0,1.65,0,1.6,.32,.1);
-      landmarkColliders.push(addCollider(site.x,site.z,.45,'landmark'));
+      addBox(group,mat(0x172b2c),0,.8,-.35,2.5,1.6,.12);
+      const crystal=mat(0x79d5d4,.35,{emissive:0x287d87,emissiveIntensity:.9});
+      for(let i=0;i<3;i++){
+        const shard=new THREE.Mesh(new THREE.ConeGeometry(.2,.8+i%2*.35,5),crystal);
+        shard.position.set(-.7+i*.7,.42,-.45);group.add(shard);
+      }
+      addBox(group,darkStone,0,.08,-.2,2.4,.12,.25);
+      landmarkColliders.push(addCollider(site.x-2.6,site.z,.5,'cave rock'),addCollider(site.x+2.6,site.z,.5,'cave rock'));
+    }else{
+      const stones=[[0,-2.2],[-1.8,-1.2],[1.8,-1.2],[-2,1],[2,1],[0,2.1]];
+      stones.forEach(([x,z],i)=>{
+        const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.52+(i%2)*.15,0),i%2?stone:darkStone);
+        rock.position.set(x,.38,z);group.add(rock);
+      });
+      const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.3,.48,3.1,5),wood);trunk.position.set(0,1.55,0);group.add(trunk);
+      for(let tier=0;tier<3;tier++){
+        const crown=new THREE.Mesh(new THREE.ConeGeometry(1.45-tier*.16,1.55,6),tier===1?mat(0x5d8951):mat(0x416d45));
+        crown.position.set(0,3.1+tier*.82,0);group.add(crown);
+      }
+      addBox(group,mat(0xe4c77c),0,1.55,.52,1.15,.58,.12);
+      landmarkColliders.push(addCollider(site.x,site.z,.6,'landmark'));
+    }
+    const cacheOffsets={
+      'ranger-camp':{x:2.4,z:.45},
+      'old-sawmill':{x:2.65,z:2.4},
+      'fallen-waystation':{x:0,z:1.75}
+    };
+    const cacheOffset=cacheOffsets[site.id];
+    if(cacheOffset){
+      const cache=new THREE.Group(),cacheWood=mat(0x68452e),cacheGold=mat(0xe8c66d,.45,{emissive:0x584011,emissiveIntensity:.4});
+      addBox(cache,cacheWood,0,.32,0,.92,.58,.7);
+      addBox(cache,cacheWood,0,.66,-.04,.98,.2,.78);
+      addBox(cache,cacheGold,0,.48,-.37,.13,.5,.04);
+      addBox(cache,cacheGold,0,.57,-.41,.2,.18,.07);
+      const marker=new THREE.Mesh(new THREE.SphereGeometry(.12,6,5),mat(0xffdf75,.35,{emissive:0xb58221,emissiveIntensity:1.1}));
+      marker.position.set(0,1.05,0);cache.add(marker);
+      cache.position.set(cacheOffset.x,0,cacheOffset.z);group.add(cache);
+      cache.visible=!claimedCaches.has(site.id);site.cacheVisual=cache;
+      site.cacheAnchor={x:site.x+cacheOffset.x,z:site.z+cacheOffset.z};
     }
     group.position.set(site.x,0,site.z);scene.add(group);site.group=group;
   }
   landmarks.forEach(buildLandmark);
   const caveRooms=[];
   function buildCaveRoom(cave){
-    const group=new THREE.Group(),stone=mat(0x46504c),floorMaterial=mat(0x37423e),crystal=mat(cave.id==='crystal-hollow'?0x71d2db:0x9b83d8,.45,{emissive:cave.id==='crystal-hollow'?0x144e54:0x392453,emissiveIntensity:.75});
+    const group=new THREE.Group(),stone=mat(0x46504c),darkStone=mat(0x303a37),floorMaterial=mat(0x37423e),crystal=mat(cave.id==='crystal-hollow'?0x71d2db:0x9b83d8,.45,{emissive:cave.id==='crystal-hollow'?0x144e54:0x392453,emissiveIntensity:.75});
     const floorMesh=new THREE.Mesh(new THREE.PlaneGeometry(28,20),floorMaterial);floorMesh.rotation.x=-Math.PI/2;floorMesh.position.y=-.12;group.add(floorMesh);
     addBox(group,stone,0,1.7,-9.6,28,3.5,.8);addBox(group,stone,-13.6,1.7,0,.8,3.5,20);addBox(group,stone,13.6,1.7,0,.8,3.5,20);
     addBox(group,stone,0,1.7,9.6,10,3.5,.8);
-    addBox(group,stone,0,3.65,0,28,.5,20);
+    addBox(group,darkStone,0,3.65,0,28,.5,20);
+    const ruggedMats=[stone,darkStone,mat(0x535b55),mat(0x3d4844)];
+    for(let i=0;i<20;i++){
+      const side=i%4,offset=(Math.floor(i/4)-2)*5.5;
+      const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(1.35+(i%3)*.28,0),ruggedMats[i%ruggedMats.length]);
+      if(side===0)rock.position.set(offset,2.1,-9.15);
+      else if(side===1)rock.position.set(-13.1,2.05,offset*.72);
+      else if(side===2)rock.position.set(13.1,2.1,offset*.72);
+      else rock.position.set(offset*.52,2.1,9.15);
+      rock.rotation.set(i*.27,i*.73,i*.41);group.add(rock);
+    }
+    for(let i=0;i<15;i++){
+      const x=-12+(i*7.7)%24,z=-8+((i*11)%16),height=.7+(i%4)*.36;
+      const tooth=new THREE.Mesh(new THREE.ConeGeometry(.28+(i%3)*.08,height,5),i%2?stone:darkStone);
+      tooth.position.set(x,3.38-height/2,z);tooth.rotation.z=(i%2?1:-1)*.12;group.add(tooth);
+      if(i%3===0){
+        const stalagmite=new THREE.Mesh(new THREE.ConeGeometry(.3,height*.82,5),i%2?darkStone:stone);
+        stalagmite.position.set(x+.8,height*.41,z+1.5);group.add(stalagmite);
+      }
+    }
     for(let i=0;i<7;i++){
       const shard=new THREE.Mesh(new THREE.ConeGeometry(.25+i%3*.08,1.1+i%2*.5,5),crystal);
       shard.position.set(-10+i*3,.5+(i%2)*.1,-7+(i%3)*3);group.add(shard);
+      const small=new THREE.Mesh(new THREE.ConeGeometry(.16,rand(.45,.8),5),crystal);
+      small.position.set(shard.position.x+.35,.3,shard.position.z+.2);small.rotation.z=.24;group.add(small);
     }
+    const cavePath=mat(0x777b70);
+    for(let i=0;i<9;i++){
+      const step=new THREE.Mesh(new THREE.DodecahedronGeometry(.42+(i%3)*.1,0),i%2?stone:cavePath);
+      step.position.set((i%3-1)*.7,.02,8-i*1.6);step.scale.set(1.3,.22,.85);group.add(step);
+    }
+    const poolBank=new THREE.Mesh(new THREE.RingGeometry(5.3,6.1,32),cavePath);
+    poolBank.rotation.x=-Math.PI/2;poolBank.position.set(cave.waterX-cave.interiorX,-.08,cave.waterZ-cave.interiorZ);group.add(poolBank);
     group.position.set(cave.interiorX,0,cave.interiorZ);scene.add(group);
     const light=new THREE.PointLight(cave.id==='crystal-hollow'?0x82e0ea:0xa99afa,2,24);
     light.position.set(cave.interiorX,2.5,cave.interiorZ-1);scene.add(light);
@@ -825,9 +1202,10 @@ function startGame(THREE) {
   addBox(scene,cabinMaterials.wall,home.x-2.95,1.5,home.z-3.48,3.1,3,.18);
   addBox(scene,cabinMaterials.wall,home.x+2.95,1.5,home.z-3.48,3.1,3,.18);
   addBox(scene,cabinMaterials.wall,home.x,2.65,home.z-3.48,2.8,.7,.18);
-  const roofNear=addBox(scene,cabinMaterials.roof,home.x,3.75,home.z-1.15,10,.25,4.3);
-  const roofFar=addBox(scene,cabinMaterials.roof,home.x,3.75,home.z+1.15,10,.25,4.3);
-  roofNear.rotation.x=-.48;roofFar.rotation.x=.48;
+  const roofLeft=addBox(scene,cabinMaterials.roof,home.x-2.55,4.02,home.z,5.25,.28,7.8);
+  const roofRight=addBox(scene,cabinMaterials.roof,home.x+2.55,4.02,home.z,5.25,.28,7.8);
+  roofLeft.rotation.z=.42;roofRight.rotation.z=-.42;
+  addBox(scene,cabinMaterials.darkWood,home.x,5.08,home.z,.3,.2,7.95);
   const gableGeometry=new THREE.BufferGeometry();
   gableGeometry.setAttribute('position',new THREE.Float32BufferAttribute([
     home.x-4.5,3,home.z-3.58,home.x,5.05,home.z-3.58,home.x+4.5,3,home.z-3.58,
@@ -863,57 +1241,182 @@ function startGame(THREE) {
     }
     gardenBuilt=true;
   }
+  const builtCabinDecor=new Set();
+  function buildCabinDecor(key){
+    if(builtCabinDecor.has(key))return;
+    if(key==='flowerBeds'){
+      for(const side of [-1,1]){
+        addBox(scene,cabinMaterials.darkWood,home.x+side*6.2,.16,home.z-3.1,2.2,.32,1.15);
+        for(let i=0;i<5;i++){
+          const blossom=addBox(scene,mat([0xf0c66c,0xd990aa,0x8db8ce,0xe9e1b8][i%4]),home.x+side*6.2+(i-2)*.34,.53,home.z-3.1,.2,.55,.2);
+          blossom.rotation.z=(i%2?1:-1)*.18;
+        }
+      }
+    }else if(key==='windChime'){
+      const x=home.x-5.8,z=home.z-4.1;
+      addBox(scene,cabinMaterials.darkWood,x,1.6,z,.13,3.2,.13);
+      addBox(scene,cabinMaterials.trim,x,3.18,z,.9,.13,.13);
+      for(let i=0;i<4;i++)addBox(scene,cabinMaterials.metal,x-.3+i*.2,2.85,z,.06,.62+i%2*.18,.06);
+    }else if(key==='mailbox'){
+      const x=home.x+6.6,z=home.z-4.4;
+      addBox(scene,cabinMaterials.darkWood,x,.75,z,.13,1.5,.13);
+      addBox(scene,mat(0x536d82),x,1.4,z-.06,.75,.48,.58);
+      addBox(scene,cabinMaterials.trim,x+.38,1.55,z-.06,.32,.07,.07);
+    }else if(key==='birdFeeder'){
+      const x=home.x-6.2,z=home.z+2.6;
+      addBox(scene,cabinMaterials.darkWood,x,1.4,z,.12,2.8,.12);
+      addBox(scene,cabinMaterials.trim,x,2.45,z,.9,.55,.75);
+      const roof=addBox(scene,cabinMaterials.roof,x,2.85,z,.98,.14,.82);roof.rotation.z=.14;
+    }else if(key==='porchLanterns'){
+      for(const side of [-1,1]){
+        const x=home.x+side*2.7,z=home.z-4.05;
+        addBox(scene,cabinMaterials.darkWood,x,2.1,z,.1,.7,.1);
+        const glow=addBox(scene,mat(0xffc56d,.3,{emissive:0x9b4a12,emissiveIntensity:.75}),x,1.75,z,.32,.38,.32);
+        const lamp=new THREE.PointLight(0xffbd69,.5,6);lamp.position.set(x,1.7,z);scene.add(lamp);
+      }
+    }
+    builtCabinDecor.add(key);
+  }
   if(cabinUpgrades.porch)buildCabinPorch();
   if(cabinUpgrades.garden)buildCabinGarden();
+  ['flowerBeds','windChime','mailbox','birdFeeder','porchLanterns'].forEach(key=>{if(cabinUpgrades[key])buildCabinDecor(key)});
   addCollider(home.x-2.95,home.z-3.48,GAME_CONFIG.collision.cabin,'cabin');
   addCollider(home.x+2.95,home.z-3.48,GAME_CONFIG.collision.cabin,'cabin');
   addCollider(home.x,home.z+3.48,GAME_CONFIG.collision.cabin,'cabin');
   addCollider(doorWorld.x,doorWorld.z,.6,'door');
-  const cabinSign=addBox(scene,mats.wood,home.x,2.35,home.z-3.72,1.35,.35,.08);
-  cabinSign.material=mat(0x9d7446);
+  addBox(scene,cabinMaterials.trim,home.x,2.42,home.z-3.72,2.6,.68,.14);
+  const cabinSign=makeSign(scene,home.x,2.42,home.z-3.81,2.35,.49,'WILDRUN','FIELD LODGE','#493723','#e8c67b');
+  cabinSign.rotation.y=Math.PI;
+  addBox(scene,cabinMaterials.stone,home.x, .1,home.z-4.05,2.25,.2,.9);
+  for(const windowX of [-2.7,2.7]){
+    for(const shutterSide of [-1,1]){
+      addBox(scene,cabinMaterials.darkWood,home.x+windowX+shutterSide*.68,1.35,home.z-3.74,.18,1.22,.12);
+    }
+    addBox(scene,cabinMaterials.trim,home.x+windowX,1.35,home.z-3.76,1.35,.1,.12);
+  }
   const homeTierGroups=[];
   function makeHomeTier(tier,build){
     const group=new THREE.Group();group.position.set(home.x,0,home.z);build(group);group.visible=homeTier>=tier;scene.add(group);homeTierGroups.push({tier,group});
   }
   makeHomeTier(2,group=>{
     addBox(group,cabinMaterials.darkWood,0,.12,-5.2,8,.2,2.3);
-    for(const x of [-3.6,3.6])for(const z of [-6.1,-4.3])addBox(group,cabinMaterials.trim,x,1.2,z,.14,2.2,.14);
-    addBox(group,cabinMaterials.trim,0,2.3,-6.1,7.4,.15,.15);
+    for(const x of [-3.6,3.6])for(const z of [-6.1,-4.3]){
+      const postHeight=z<-5.2?2.65:3.25;
+      addBox(group,cabinMaterials.trim,x,postHeight/2,z,.14,postHeight,.14);
+    }
+    const porchRoof=addBox(group,cabinMaterials.roof,0,3.05,-5.2,8.2,.2,3.2);porchRoof.rotation.x=-.2;
+    addBox(group,cabinMaterials.trim,0,2.76,-6.73,8.1,.18,.16);
+    addBox(group,cabinMaterials.darkWood,0,.08,-6.55,2.5,.16,.55);
+    for(const x of [-3.6,3.6])addBox(group,cabinMaterials.trim,x,.8,-6.1,1.1,.12,.12);
+    for(const x of [-3.2,3.2]){
+      addBox(group,cabinMaterials.metal,x,2.05,-5.85,.34,.42,.34);
+      addBox(group,cabinMaterials.fire,x,2.05,-6.03,.12,.2,.04);
+    }
   });
   makeHomeTier(3,group=>{
     addBox(group,cabinMaterials.wall,0,4.35,.4,4.2,1.5,2.4);
-    addBox(group,cabinMaterials.roof,-1,5.25,.4,2.4,.18,2.8).rotation.z=-.52;
-    addBox(group,cabinMaterials.roof,1,5.25,.4,2.4,.18,2.8).rotation.z=.52;
+    const loftRoofLeft=addBox(group,cabinMaterials.roof,-1.3,5.68,.4,2.8,.22,2.8);
+    const loftRoofRight=addBox(group,cabinMaterials.roof,1.3,5.68,.4,2.8,.22,2.8);
+    loftRoofLeft.rotation.z=.52;loftRoofRight.rotation.z=-.52;
+    addBox(group,cabinMaterials.darkWood,0,6.36,.4,.18,.16,2.9);
     addBox(group,cabinMaterials.glass,0,4.35,-.84,1.3,.75,.05);
   });
   makeHomeTier(4,group=>{
     addBox(group,cabinMaterials.wall,-6,1.25,1.1,3.4,2.5,5.2);
-    addBox(group,cabinMaterials.roof,-6,2.65,1.1,3.8,.22,5.6);
+    const wingRoofLeft=addBox(group,cabinMaterials.roof,-6.95,2.95,1.1,2.1,.22,5.6);
+    const wingRoofRight=addBox(group,cabinMaterials.roof,-5.05,2.95,1.1,2.1,.22,5.6);
+    wingRoofLeft.rotation.z=.4;wingRoofRight.rotation.z=-.4;
     addBox(group,cabinMaterials.glass,-6,1.5,-1.56,1.2,.85,.05);
     addBox(group,cabinMaterials.darkWood,-6,.12,3.9,3.6,.2,1.4);
   });
   makeHomeTier(5,group=>{
     addBox(group,cabinMaterials.darkWood,6,2.2,1,2.8,4.4,2.8);
     addBox(group,cabinMaterials.trim,6,4.5,1,3.2,.2,3.2);
-    addBox(group,cabinMaterials.roof,6,5.25,1,3.5,.2,3.5);
+    const towerRoofLeft=addBox(group,cabinMaterials.roof,5.2,4.78,1,1.8,.22,3.5);
+    const towerRoofRight=addBox(group,cabinMaterials.roof,6.8,4.78,1,1.8,.22,3.5);
+    towerRoofLeft.rotation.z=.48;towerRoofRight.rotation.z=-.48;
     const flag=addBox(group,mat(0xd8865a),7.65,5.2,1,.08,1.4,.08);
     addBox(group,mat(0xe5ca89),8.05,5.55,1,.8,.42,.06);
   });
   function updateHomeTierVisuals(){homeTierGroups.forEach(item=>item.group.visible=homeTier>=item.tier)}
   const shopPos=GAME_CONFIG.shop;
+  const marketStone=mat(0x7d806e),marketPath=mat(0x9a8b67),marketWood=mat(0x715038);
+  const marketSquare=new THREE.Mesh(new THREE.CircleGeometry(1,32),marketStone);
+  marketSquare.rotation.x=-Math.PI/2;marketSquare.position.set((shopPos.x+shopPos.superX)/2,-.145,shopPos.z);marketSquare.scale.set(18,9,1);scene.add(marketSquare);
+  function makeTrail(points,width){
+    const curve=new THREE.CatmullRomCurve3(points.map(([x,z])=>new THREE.Vector3(x,0,z))),vertices=[],indices=[],steps=42;
+    for(let i=0;i<=steps;i++){
+      const p=curve.getPoint(i/steps),t=curve.getTangent(i/steps),nx=-t.z,nz=t.x;
+      vertices.push(p.x+nx*width/2,-.13,p.z+nz*width/2,p.x-nx*width/2,-.13,p.z-nz*width/2);
+      if(i<steps){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2)}
+    }
+    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.setIndex(indices);geometry.computeVertexNormals();
+    const path=new THREE.Mesh(geometry,marketPath);path.material.side=THREE.DoubleSide;scene.add(path);
+  }
+  makeTrail(marketTrailPoints,4);
+  for(const lightX of [shopPos.x-9,(shopPos.x+shopPos.superX)/2,shopPos.superX+9]){
+    addBox(scene,marketWood,lightX,1.8,shopPos.z-8,.16,3.6,.16);
+    addBox(scene,mat(0xffd77b,.3,{emissive:0x9b6822,emissiveIntensity:.75}),lightX,3.55,shopPos.z-8,.48,.55,.48);
+  }
+  for(const seatX of [shopPos.x+8,shopPos.superX-8]){
+    addBox(scene,marketWood,seatX,.48,shopPos.z+6,2.4,.15,.55);
+    for(const legX of [-.9,.9])addBox(scene,marketWood,seatX+legX,.22,shopPos.z+6,.12,.48,.48);
+  }
   const shopWood=mat(0x745039),shopRoof=mat(0x6a4934),shopCloth=mat(0xb55245);
-  addBox(scene,shopWood,shopPos.x,1.05,shopPos.z,4.4,2.1,.2);
-  addBox(scene,shopRoof,shopPos.x,2.25,shopPos.z,5.2,.25,2.6);
-  addBox(scene,shopWood,shopPos.x,1.05,shopPos.z-1.1,4.1,1.8,.15);
-  addBox(scene,shopCloth,shopPos.x,2.05,shopPos.z-1.27,4.6,.38,.12);
-  addBox(scene,cabinMaterials.trim,shopPos.x,2.5,shopPos.z-1.35,2.4,.48,.12);
-  addCollider(shopPos.x,shopPos.z+1.4,1.2,'trading post');
-  const superPos={x:shopPos.superX,z:shopPos.superZ};
-  addBox(scene,mat(0x324d68),superPos.x,1.05,superPos.z,4.2,2.1,.2);
-  addBox(scene,mat(0x536987),superPos.x,2.25,superPos.z,5,.25,2.6);
-  addBox(scene,mat(0x9c80cc),superPos.x,2.1,superPos.z-1.25,3.8,.35,.12);
-  addBox(scene,mat(0xffd260),superPos.x,1.65,superPos.z-1.38,.55,.55,.08);
-  addCollider(superPos.x,superPos.z+1.35,1.2,'outfitter');
+  const tradingPost=new THREE.Group();tradingPost.position.set(shopPos.x,0,shopPos.z);scene.add(tradingPost);
+  addBox(tradingPost,cabinMaterials.stone,0,.12,0,5.6,.24,4.6);
+  addBox(tradingPost,shopWood,0,1.35,-1.85,5.2,2.7,.22);
+  for(const side of [-1,1]){
+    addBox(tradingPost,shopWood,side*2.52,1.35,0,.2,2.7,3.9);
+    addBox(tradingPost,cabinMaterials.trim,side*2.42,1.45,.65,.16,2.9,.16);
+    addBox(tradingPost,shopCloth,side*2.42,2.15,1.05,.2,.3,2.4);
+  }
+  for(const side of [-1,1]){
+    const slope=addBox(tradingPost,shopRoof,side*1.35,3.3,-.1,2.8,.24,4.8);slope.rotation.z=-side*.47;
+  }
+  addBox(tradingPost,shopWood,0,3.93,-.1,.22,.16,4.9);
+  addBox(tradingPost,shopCloth,0,2.65,1.82,5.35,.32,.5);
+  addBox(tradingPost,shopWood,0,1.05,1.45,4.8,1.05,.26);
+  for(let shelf=0;shelf<2;shelf++){
+    addBox(tradingPost,cabinMaterials.trim,0,.72+shelf*.6,-.95,3.65,.12,.58);
+    for(let item=0;item<5;item++)addBox(tradingPost,mat([0x78914d,0xc87055,0xd4b36b][(item+shelf)%3]),-1.45+item*.72,.96+shelf*.6,-.78,.28,.34,.3);
+  }
+  for(const side of [-1,1]){
+    addBox(tradingPost,shopWood,side*2.22,1.55,1.45,.12,1.1,.12);
+    addBox(tradingPost,cabinMaterials.fire,side*2.22,2.35,1.45,.28,.36,.28);
+  }
+  addBox(tradingPost,shopWood,0,3.05,2.05,4.2,.9,.18);
+  makeSign(tradingPost,0,3.05,2.16,3.9,.68,'WAYFARER','TRADING POST','#493723','#f0c66c');
+  tradingPost.rotation.y=Math.PI;
+  addCollider(shopPos.x,shopPos.z-2.8,1.1,'trading post');
+  const superPos={x:shopPos.superX,z:shopPos.superZ},outfitter=new THREE.Group();
+  outfitter.position.set(superPos.x,0,superPos.z);scene.add(outfitter);
+  const outfitWood=mat(0x344c60),outfitRoof=mat(0x526783),outfitAccent=mat(0x9c80cc);
+  addBox(outfitter,cabinMaterials.stone,0,.12,0,5.4,.24,4.5);
+  addBox(outfitter,outfitWood,0,1.35,-1.8,5.1,2.7,.25);
+  for(const side of [-1,1]){
+    addBox(outfitter,outfitWood,side*2.46,1.35,0,.18,2.7,3.8);
+    addBox(outfitter,cabinMaterials.trim,side*2.42,1.4,.6,.14,2.8,.14);
+    addBox(outfitter,cabinMaterials.glass,side*2.33,1.55,-.4,.04,1.3,1.2);
+    const roofSide=addBox(outfitter,outfitRoof,side*1.3,3.32,-.1,2.8,.24,4.7);roofSide.rotation.z=-side*.47;
+  }
+  addBox(outfitter,outfitWood,0,3.95,-.1,.22,.16,4.8);
+  addBox(outfitter,outfitAccent,0,2.65,1.72,5.3,.32,.48);
+  addBox(outfitter,outfitWood,0,1.04,1.45,4.7,1.02,.24);
+  addBox(outfitter,outfitAccent,0,3.02,2,4.1,.86,.16);
+  makeSign(outfitter,0,3.02,2.1,3.8,.65,'WILDRUN','OUTFITTERS','#342d46','#e2c6ff');
+  for(let display=0;display<4;display++){
+    const color=[0xe8c66d,0x86c5c6,0xc98b65,0x9c80cc][display];
+    addBox(outfitter,mat(color),-1.35+display*.9,.62,1.08,.42,.34,.38);
+  }
+  outfitter.rotation.y=Math.PI;
+  addCollider(superPos.x,superPos.z-2.65,1.1,'outfitter');
+  makeNpc(shopPos.x,shopPos.z-4.1,'trader',null,'Mara · Wayfarer');
+  makeNpc(superPos.x,superPos.z-4.1,'outfitter',null,'Tovin · Outfitters');
+  const waypointSites=[
+    {id:'trading-post',name:"Wayfarer's Trading Post",x:shopPos.x,z:shopPos.z},
+    {id:'outfitters',name:'Wildrun Outfitters',x:superPos.x,z:superPos.z}
+  ];
 
   const insideX=interior.x,insideZ=interior.z;
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,7),cabinMaterials.floor);
@@ -987,11 +1490,35 @@ function startGame(THREE) {
   const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.018,.035,1.35,5),rodMat);
   shaft.rotation.x=-.5;shaft.rotation.z=-.25;shaft.position.set(.42,-.68,-1.15);rod.add(shaft);
   const grip=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.22,5),mat(0xc19a62));
-  grip.position.set(.48,-.98,-1.08);rod.add(grip);camera.add(rod);scene.add(camera);
+  grip.position.set(.48,-.98,-1.08);rod.add(grip);
+  const sleeveMat=mat(0x567759),handMat=mat(0xc78d66),reelMat=mat(0x4b5148);
+  function updateCharacterAppearance(){
+    const style=CHARACTER_STYLES[characterStyle]||CHARACTER_STYLES.ranger;
+    sleeveMat.color.setHex(style.sleeve);handMat.color.setHex(style.skin);
+  }
+  updateCharacterAppearance();
+  addBox(rod,sleeveMat,.45,-.82,-.92,.2,.4,.22);
+  addBox(rod,handMat,.48,-1.01,-1.08,.22,.18,.2);
+  const reelBody=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.08,8),reelMat);
+  reelBody.rotation.x=Math.PI/2;reelBody.position.set(.48,-.78,-1.12);rod.add(reelBody);
+  const reelHandle=new THREE.Group();
+  addBox(reelHandle,reelMat,.16,0,0,.24,.055,.055);addBox(reelHandle,handMat,.28,.08,0,.1,.1,.1);
+  reelHandle.position.set(.48,-.78,-1.2);rod.add(reelHandle);
+  camera.add(rod);scene.add(camera);
   const playerLantern=new THREE.PointLight(0xffc56d,.75,9);playerLantern.position.set(.2,.2,-.25);playerLantern.visible=false;camera.add(playerLantern);
   const bobber=new THREE.Group(),bobTop=new THREE.Mesh(new THREE.SphereGeometry(.15,6,4),mat(0xff765d)),bobBottom=new THREE.Mesh(new THREE.SphereGeometry(.11,6,4),mat(0xf7edc9));
-  bobTop.position.y=.12;bobBottom.position.y=-.06;bobber.add(bobTop,bobBottom);scene.add(bobber);bobber.visible=false;
-  const line=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xf5e9c5}));
+  bobTop.position.y=.12;bobBottom.position.y=-.06;bobber.add(bobTop,bobBottom);
+  const splash=new THREE.Mesh(new THREE.TorusGeometry(.24,.025,4,12),mat(0xb9eff0,.35,{transparent:true,opacity:.75}));
+  splash.rotation.x=-Math.PI/2;splash.position.y=-.14;splash.visible=false;bobber.add(splash);
+  scene.add(bobber);bobber.visible=false;
+  const caughtFishModel=new THREE.Group(),caughtFishMaterial=mat(0xb8d0c8);
+  addBox(caughtFishModel,caughtFishMaterial,0,0,0,1.12,.34,.28);
+  const caughtFishTail=new THREE.Mesh(new THREE.ConeGeometry(.22,.42,4),caughtFishMaterial);
+  caughtFishTail.rotation.z=Math.PI/2;caughtFishTail.position.x=-.67;caughtFishModel.add(caughtFishTail);
+  addBox(caughtFishModel,caughtFishMaterial,.02,.22,0,.26,.18,.08);
+  caughtFishModel.position.set(.12,-.1,-1.85);caughtFishModel.visible=false;camera.add(caughtFishModel);
+  const line=new THREE.Mesh(new THREE.CylinderGeometry(.0045,.0045,1,6),new THREE.MeshBasicMaterial({color:0xfff0c8,depthTest:false,depthWrite:false,transparent:true,opacity:.94,toneMapped:false}));
+  line.renderOrder=1001;line.frustumCulled=false;
   scene.add(line);line.visible=false;
   const playerState={
     yaw:savedPlayer&&Number.isFinite(savedPlayer.yaw)?savedPlayer.yaw:0,
@@ -1008,7 +1535,8 @@ function startGame(THREE) {
   let bestCatch=savedState&&typeof savedState.bestCatch==='string'?savedState.bestCatch:'—';
   let fishing='ready',biteTimer=0,reelTimer=0,reelProgress=0,reelClicksNeeded=GAME_CONFIG.fishing.clicksToLand,fishOnLine=null,castWater=null,castLuckBonus=0,castPos=null,castOrigin=null,toastTime=0,fightPulse=0;
   let bossSequence=[],bossActionIndex=0,bossErrors=0,predatorRepelTimer=0;
-  let chargeStartedAt=0,suppressNextClick=false,castAnimation=0,catchAnimation=0;
+  const castStart=new THREE.Vector3();
+  let chargeStartedAt=0,suppressNextClick=false,castAnimation=1,castFlight=0,reelAnimation=0,hookAnimation=0,catchAnimation=0;
   const savedInventory=savedState&&savedState.inventory?savedState.inventory:{};
   const savedFish=Array.isArray(savedInventory.fish)?savedInventory.fish.filter(f=>f&&typeof f.name==='string'&&Number.isFinite(f.value)&&Number.isFinite(Number(f.weight))):[];
   const inventory={
@@ -1044,13 +1572,23 @@ function startGame(THREE) {
   const species=GAME_CONFIG.fish;
   const DAILY_CONTRACTS=[
     {id:'angler',title:'Steady Angler',goal:2,reward:90,description:'Catch any 2 fish today.'},
-    {id:'rare',title:'A Special Find',goal:1,reward:140,description:'Catch an Uncommon, Rare, or Legendary fish.'},
+    {id:'rare',title:'A Special Find',goal:1,reward:140,description:'Catch an Uncommon, Rare, Legendary, or Mythic fish.'},
     {id:'heavy',title:'Big One',goal:1,reward:160,description:'Catch a fish weighing at least 2 kg.'}
   ];
   let contractDay=savedState&&Number.isInteger(savedState.contractDay)?savedState.contractDay:worldDay;
   let contractProgress=savedState&&Number.isInteger(savedState.contractProgress)?Math.max(0,savedState.contractProgress):0;
   let contractCompleted=Boolean(savedState&&savedState.contractCompleted);
   const knownFish=new Set(Array.isArray(savedState&&savedState.knownFish)?savedState.knownFish.filter(name=>species.some(fish=>fish.name===name)):[]);
+  const storyChapters=[
+    {title:'The Ranger’s Field Note',narrative:'A water-stained note from Ranger Mira Vale describes two underground lakes missing from every survey map. Something below them follows a fishing line.',objective:'Recover the ranger’s field note at the Old Ranger Camp.',clue:'Old Ranger Camp · x 56, z -76. Open its supply cache.',complete:()=>claimedCaches.has('ranger-camp'),reward:{coins:65,items:{bait:3}}},
+    {title:'A Trail Reawakened',narrative:'A village keeper recognizes Mira’s trail mark. The old route once connected every settlement before the forest swallowed it.',objective:'Find a village and open its one-time treasure chest.',clue:'Explore beyond the home valley; village locations are marked on your map.',complete:()=>claimedVillageTreasures.size>0,reward:{coins:85,items:{trailRation:2}}},
+    {title:'The Crystal Relic',narrative:'The relic hums in time with the cavern pool. Mira’s note says it was placed there to calm the current, not to summon what swims beneath.',objective:'Find the ancient relic in Crystal Hollow.',clue:'Crystal Hollow entrance · x -138, z 65. Enter with E.',complete:()=>caveRelicsFound.has('crystal-hollow'),reward:{coins:120,items:{glowLure:2}}},
+    {title:'The Deep-Water Guardian',narrative:'Stonejaw bears the same trail mark as the relic. It is guarding the route—and tests anyone who disturbs the deep.',objective:'Land the Stonejaw Colossus in Crystal Hollow.',clue:'Cast into the underground pool; follow the brace and reel cues.',complete:()=>bossesDefeated.has('stonejaw'),reward:{coins:240,items:{deluxeBait:4}}},
+    {title:'The Moonwell Relic',narrative:'The second relic completes Mira’s map. In its light, the two hidden waters appear to be one continuous underground river.',objective:'Find the ancient relic in Moonwell Cavern.',clue:'Moonwell Cavern entrance · x 137, z -91. Enter with E.',complete:()=>caveRelicsFound.has('moonwell-cave'),reward:{coins:160,items:{luckyTea:2}}},
+    {title:'The Last Current',narrative:'The Moonwell Leviathan circles once, then slips beneath the silver water. The trail markers glow again; Mira’s route is open to every traveler.',objective:'Land the Moonwell Leviathan and restore the old trail.',clue:'Cast into Moonwell’s underground lake; answer every brace and reel cue.',complete:()=>bossesDefeated.has('moonleviathan'),reward:{coins:420,items:{luckyTea:3}}}
+  ];
+  let storyStep=savedState&&Number.isInteger(savedState.storyStep)?clamp(savedState.storyStep,0,storyChapters.length):0;
+  while(storyStep<storyChapters.length&&storyChapters[storyStep].complete())storyStep++;
   const gameSettings={sound:true,sensitivity:1,uiScale:1,reducedMotion:false,...(savedState&&savedState.settings&&typeof savedState.settings==='object'?savedState.settings:{})};
   gameSettings.sound=gameSettings.sound!==false;
   gameSettings.sensitivity=clamp(Number(gameSettings.sensitivity)||1,.5,2);
@@ -1147,7 +1685,7 @@ function startGame(THREE) {
   function recordContractCatch(fish,weight){
     const contract=getDailyContract();
     if(contractCompleted)return;
-    const qualifies=contract.id==='angler'||(contract.id==='rare'&&['Uncommon','Rare','Legendary'].includes(fish.rarity))||(contract.id==='heavy'&&weight>=2);
+    const qualifies=contract.id==='angler'||(contract.id==='rare'&&['Uncommon','Rare','Legendary','Mythic'].includes(fish.rarity))||(contract.id==='heavy'&&weight>=2);
     if(!qualifies)return;
     contractProgress=Math.min(contract.goal,contractProgress+1);
     if(contractProgress>=contract.goal){
@@ -1157,10 +1695,14 @@ function startGame(THREE) {
   }
   function renderJournal(){
     const contract=getDailyContract(),progress=Math.min(contract.goal,contractProgress);
+    const chapter=storyChapters[storyStep];
+    $('mainStory').innerHTML=chapter
+      ?`<div class="homecard"><b>📜 MAIN STORY · CHAPTER ${storyStep+1}/${storyChapters.length} · ${chapter.title}</b><p>${chapter.narrative}</p><p>${chapter.objective}</p><p>${chapter.clue}</p><div class="meter"><i style="width:${storyStep/storyChapters.length*100}%"></i></div></div>`
+      :'<div class="homecard"><b>🏅 THE OLD TRAIL IS RESTORED</b><p>The ranger’s route is open again. Keep exploring, fishing, and helping the settlements.</p></div>';
     $('dailyContract').innerHTML=`<div class="homecard"><b>📌 ${contract.title} · Day ${worldDay+1}</b>${contract.description}<p>Progress: ${progress}/${contract.goal} · Reward: $${contract.reward} + 2 bait</p><div class="meter"><i style="width:${progress/contract.goal*100}%"></i></div><strong>${contractCompleted?'COMPLETE — REWARD PAID':'Contract reward is paid automatically when complete.'}</strong></div>`;
-    $('adventureProgress').innerHTML=`<div class="homecard"><b>🏕️ WILDERNESS CAMPAIGN · TIER ${homeTier}/5 · PRESTIGE ${prestigeLevel}</b>${landmarks.filter(site=>discoveredLandmarks.has(site.id)).length}/${landmarks.length} landmarks · ${caveRelicsFound.size}/${GAME_CONFIG.caves.length} cave relics · ${bossesDefeated.size}/${GAME_CONFIG.caves.length} bosses defeated<p>${GAME_CONFIG.caves.map(cave=>`${cave.name}: ${bossesDefeated.has(cave.bossId)?'BOSS DEFEATED':caveRelicsFound.has(cave.id)?'RELIC FOUND':'UNEXPLORED'}`).join(' · ')}</p></div>`;
-    $('fishJournal').innerHTML=species.map(fish=>knownFish.has(fish.name)
-      ?`<div class="homecard"><b>${fish.icon} ${fish.name}</b>${fish.rarity} · ${fish.min}–${fish.max} kg · ${fish.season||'All seasons'}</div>`
+    $('adventureProgress').innerHTML=`<div class="homecard"><b>🏕️ WILDERNESS CAMPAIGN · TIER ${homeTier}/5 · PRESTIGE ${prestigeLevel}</b>${landmarks.filter(site=>discoveredLandmarks.has(site.id)).length}/${landmarks.length} landmarks · ${discoveredVillageIds.size} villages discovered · ${claimedVillageTreasures.size} village treasures · ${claimedCaches.size}/${Object.keys(supplyCacheRewards).length} trail caches · ${caveRelicsFound.size}/${GAME_CONFIG.caves.length} cave relics · ${bossesDefeated.size}/${GAME_CONFIG.caves.length} bosses defeated<p>${GAME_CONFIG.caves.map(cave=>`${cave.name}: ${bossesDefeated.has(cave.bossId)?'BOSS DEFEATED':caveRelicsFound.has(cave.id)?'RELIC FOUND':'UNEXPLORED'}`).join(' · ')}</p></div>`;
+    $('fishJournal').innerHTML=`<div class="homecard"><b>🐟 SPECIES RECORDED · ${knownFish.size}/${species.length}</b>Known catches fill in their habitat and seasonal notes.</div>`+species.map(fish=>knownFish.has(fish.name)
+      ?`<div class="homecard"><b>${fish.icon} ${fish.name}</b>${fish.rarity} · ${fish.min}–${fish.max} kg · ${fish.caveId?GAME_CONFIG.caves.find(cave=>cave.id===fish.caveId).name:fish.water} · ${fish.season||'All seasons'}${fish.time?' · '+fish.time+' fishing':''}</div>`
       :'<div class="homecard"><b>❔ Unknown fish</b>Discover this species by catching it.</div>').join('');
   }
   function applyGameSettings(){
@@ -1173,11 +1715,12 @@ function startGame(THREE) {
         if(item.kind==='consumable'||item.kind==='bait')inventorySave[key]=inventory[key]||0;
       });
       localStorage.setItem(SAVE_KEY,JSON.stringify({
-        version:6,money,fishCaught,bestCatch,insideHouse:playerState.insideHouse,inCave:playerState.inCave,caveId:playerState.caveId,
+        version:8,money,fishCaught,bestCatch,insideHouse:playerState.insideHouse,inCave:playerState.inCave,caveId:playerState.caveId,storyStep,characterStyle,
         gameClock,baitArmed:Boolean(baitArmedKey),baitArmedKey,activeSlot,
         ownedRods:Array.from(ownedRods),equippedRod,ownedGear:Array.from(ownedGear),equippedGear:Array.from(equippedGear),
         skills:skillLevels,skillPoints,temporaryLuck,temporaryBuffSeconds,
-        exploredChunks:Array.from(exploredChunks),discoveredLandmarks:Array.from(discoveredLandmarks),waypointId,
+        exploredChunks:Array.from(exploredChunks),discoveredLandmarks:Array.from(discoveredLandmarks),claimedCaches:Array.from(claimedCaches),waypointId,
+        discoveredVillages:Array.from(discoveredVillageIds),claimedVillageTreasures:Array.from(claimedVillageTreasures),
         cabinUpgrades,ownedCabinThemes:Array.from(ownedCabinThemes),cabinTheme,homeTier,worldDay,gardenHarvestDay,trophyFish:trophyFish?{name:trophyFish.name,color:trophyFish.color}:null,
         prestigeLevel,playerHealth,bossesDefeated:Array.from(bossesDefeated),caveRelicsFound:Array.from(caveRelicsFound),
         contractDay,contractProgress,contractCompleted,knownFish:Array.from(knownFish),settings:gameSettings,
@@ -1192,6 +1735,19 @@ function startGame(THREE) {
       console.error('Could not save Wildrun progress',error);
       notify('Progress could not be saved in this browser');
     }
+  }
+  function advanceStory(){
+    const previousStep=storyStep;
+    while(storyStep<storyChapters.length&&storyChapters[storyStep].complete()){
+      const chapter=storyChapters[storyStep++];
+      money+=chapter.reward.coins;
+      Object.entries(chapter.reward.items).forEach(([key,amount])=>{inventory[key]=(inventory[key]||0)+amount});
+      notify(`CHAPTER COMPLETE · ${chapter.title.toUpperCase()} · +$${chapter.reward.coins}`);
+    }
+    if(storyStep===previousStep)return;
+    saveGame();updateHud();updateInteractionHint();renderHotbar();
+    if(playerState.journalOpen)renderJournal();
+    if(playerState.mapOpen)drawWorldMap();
   }
   function getBonuses(){
     const rodInfo=GAME_CONFIG.rods.find(item=>item.key===equippedRod)||GAME_CONFIG.rods[0];
@@ -1282,16 +1838,44 @@ function startGame(THREE) {
         context.fillStyle='#328e9c';context.beginPath();context.ellipse(point.x,point.y,body.rx*scale,body.rz*scale,0,0,Math.PI*2);context.fill();
       }
     });
-    landmarks.filter(site=>discoveredLandmarks.has(site.id)).forEach(site=>{
+    landmarks.filter(site=>site.type!=='cave'&&discoveredLandmarks.has(site.id)).forEach(site=>{
       const point=toMap(site.x,site.z),selected=waypointId===site.id;
       context.fillStyle=selected?'#ffd66e':'#f0e5bc';context.beginPath();context.arc(point.x,point.y,selected?7:5,0,Math.PI*2);context.fill();
       context.fillStyle='#fff0bd';context.font='bold 11px monospace';context.fillText(site.name,point.x+8,point.y-7);
     });
+    GAME_CONFIG.caves.forEach(cave=>{
+      const point=toMap(cave.entranceX,cave.entranceZ),known=discoveredLandmarks.has(cave.id),selected=waypointId===cave.id;
+      context.fillStyle=selected?'#ffd66e':known?'#8ce2dc':'#526f68';
+      context.strokeStyle=selected?'#ffd66e':known?'#8ce2dc':'#b0c5ad';context.lineWidth=2;
+      context.beginPath();context.arc(point.x,point.y,selected?8:6,0,Math.PI*2);context.fill();context.stroke();
+      context.fillStyle='#fff0bd';context.font='bold 10px monospace';context.fillText(known?cave.name:'CAVE',point.x+8,point.y-7);
+    });
+    waypointSites.forEach(site=>{
+      const point=toMap(site.x,site.z),selected=waypointId===site.id;
+      context.fillStyle=selected?'#ffd66e':'#d18bdd';context.strokeStyle='#fff0bd';context.lineWidth=2;
+      context.beginPath();context.rect(point.x-5,point.y-5,10,10);context.fill();context.stroke();
+      context.fillStyle='#fff0bd';context.font='bold 10px monospace';context.fillText(site.id==='trading-post'?'TRADING':'OUTFITTERS',point.x+8,point.y+12);
+    });
+    Array.from(villageRecords.values()).filter(village=>discoveredVillageIds.has(village.id)).forEach(village=>{
+      const point=toMap(village.x,village.z);
+      context.fillStyle=claimedVillageTreasures.has(village.id)?'#9ab78c':'#f2bd66';
+      context.beginPath();context.moveTo(point.x,point.y-7);context.lineTo(point.x+7,point.y);context.lineTo(point.x,point.y+7);context.lineTo(point.x-7,point.y);context.closePath();context.fill();
+      context.fillStyle='#fff0bd';context.font='bold 10px monospace';context.fillText(village.name,point.x+9,point.y+3);
+    });
     context.fillStyle='#ffe77e';const playerPoint=toMap(mapCenter.x,mapCenter.z);
     context.beginPath();context.moveTo(playerPoint.x,playerPoint.y-9);context.lineTo(playerPoint.x-6,playerPoint.y+6);context.lineTo(playerPoint.x+6,playerPoint.y+6);context.closePath();context.fill();
     context.restore();
-    $('mapList').innerHTML='<h3>KNOWN LANDMARKS</h3>'+(landmarks.filter(site=>discoveredLandmarks.has(site.id)).map(site=>`<p><b>${site.name}</b><br>${site.description}<button data-waypoint="${site.id}">${waypointId===site.id?'WAYPOINT SET':'SET WAYPOINT'}</button></p>`).join('')||'<p>None discovered yet. Look for unusual structures as you explore.</p>')+
-      `<p>${exploredChunks.size} wilderness regions explored · ${discoveredLandmarks.size}/${landmarks.length} landmarks found</p>`;
+    const knownVillages=Array.from(villageRecords.values()).filter(village=>discoveredVillageIds.has(village.id));
+    const caveList=GAME_CONFIG.caves.map(cave=>{
+      const distance=Math.round(Math.hypot(mapCenter.x-cave.entranceX,mapCenter.z-cave.entranceZ));
+      const state=bossesDefeated.has(cave.bossId)?'Guardian defeated':caveRelicsFound.has(cave.id)?'Relic recovered':discoveredLandmarks.has(cave.id)?'Entrance found':'Unexplored';
+      return `<p><b>⛰️ ${cave.name}</b><br>${state} · x ${cave.entranceX}, z ${cave.entranceZ} · ${distance}m away<button data-waypoint="${cave.id}">${waypointId===cave.id?'WAYPOINT SET':'GUIDE ME TO CAVE'}</button></p>`;
+    }).join('');
+    $('mapList').innerHTML='<h3>KNOWN LANDMARKS</h3>'+(landmarks.filter(site=>site.type!=='cave'&&discoveredLandmarks.has(site.id)).map(site=>`<p><b>${site.name}</b><br>${site.description}<button data-waypoint="${site.id}">${waypointId===site.id?'WAYPOINT SET':'SET WAYPOINT'}</button></p>`).join('')||'<p>None discovered yet. Look for unusual structures as you explore.</p>')+
+      '<h3>SETTLEMENTS</h3>'+(knownVillages.map(village=>`<p><b>🏘️ ${village.name}</b><br>${claimedVillageTreasures.has(village.id)?'Village treasure claimed':'A village treasure is still waiting to be found.'}</p>`).join('')||'<p>Follow quiet trails beyond the home valley to discover villages.</p>')+
+      '<h3>MARKET DISTRICT</h3>'+waypointSites.map(site=>`<p><b>${site.name}</b><br>x ${site.x}, z ${site.z} · ${Math.round(Math.hypot(mapCenter.x-site.x,mapCenter.z-site.z))}m away<button data-waypoint="${site.id}">${waypointId===site.id?'WAYPOINT SET':'GUIDE ME TO SHOP'}</button></p>`).join('')+
+      '<h3>CAVE TRAILS</h3>'+caveList+
+      `<p>${exploredChunks.size} wilderness regions explored · ${discoveredLandmarks.size}/${landmarks.length} landmarks · ${discoveredVillageIds.size} villages · ${claimedVillageTreasures.size} treasures</p>`;
     $('mapList').querySelectorAll('[data-waypoint]').forEach(button=>button.addEventListener('click',()=>{
       waypointId=waypointId===button.dataset.waypoint?null:button.dataset.waypoint;
       saveGame();drawWorldMap();updateInteractionHint();
@@ -1422,7 +2006,12 @@ function startGame(THREE) {
     {key:'hearth',name:'Stone Hearth',icon:'🔥',cost:260,description:'Restores stamina faster while you are inside.'},
     {key:'trophyWall',name:'Angler’s Trophy Wall',icon:'🐟',cost:420,description:'Displays your latest catch as a cabin keepsake.'},
     {key:'garden',name:'Kitchen Garden',icon:'🌱',cost:560,description:'Harvest berries and mushrooms once each in-game day.'},
-    {key:'porch',name:'Wraparound Porch',icon:'🪵',cost:780,description:'Adds a covered porch to your cabin exterior.'}
+    {key:'porch',name:'Wraparound Porch',icon:'🪵',cost:780,description:'Adds a covered porch to your cabin exterior.'},
+    {key:'flowerBeds',name:'Wildflower Beds',icon:'🌼',cost:340,description:'Plant colorful flower beds around the cabin.'},
+    {key:'windChime',name:'Carved Wind Chime',icon:'🎐',cost:460,description:'Hang a hand-carved chime beside your porch.'},
+    {key:'mailbox',name:'Trailside Mailbox',icon:'📮',cost:520,description:'Add a painted mailbox and post by the trail.'},
+    {key:'birdFeeder',name:'Songbird Feeder',icon:'🐦',cost:680,description:'Build a wooden feeder beside your garden.'},
+    {key:'porchLanterns',name:'Porch Lantern Pair',icon:'🏮',cost:820,description:'Add warm lantern light to the cabin entrance.'}
   ];
   const CRAFT_RECIPES=[
     {key:'bait',name:'Bait bundle',icon:'🪱',ingredients:{wood:1,berries:2},output:3,description:'1 wood + 2 berries'},
@@ -1454,7 +2043,10 @@ function startGame(THREE) {
     Object.keys(skillLevels).forEach(key=>skillLevels[key]=0);
     Object.keys(inventory).forEach(key=>{if(key==='fish')inventory.fish=[];else inventory[key]=0});
     homeTier=1;worldDay=0;gameClock=GAME_CONFIG.clock.startHour/24;gardenHarvestDay=-1;
-    bossesDefeated.clear();caveRelicsFound.clear();knownFish.clear();exploredChunks.clear();discoveredLandmarks.clear();waypointId=null;trophyFish=null;
+    bossesDefeated.clear();caveRelicsFound.clear();knownFish.clear();exploredChunks.clear();discoveredLandmarks.clear();claimedCaches.clear();storyStep=0;
+    discoveredVillageIds.clear();claimedVillageTreasures.clear();
+    villageRecords.forEach(village=>{village.discovered=false;if(village.treasure)village.treasure.visual.visible=true});
+    landmarks.forEach(site=>{if(site.cacheVisual)site.cacheVisual.visible=true});waypointId=null;trophyFish=null;
     contractDay=worldDay;contractProgress=0;contractCompleted=false;temporaryLuck=0;temporaryBuffSeconds=0;predatorRepelTimer=0;
     playerState.insideHouse=true;playerState.inCave=false;playerState.caveId=null;playerState.outsideReturn=null;
     player.x=insideX;player.z=homeDoorInside.z+1.4;player.vx=player.vz=0;cancelFishing(null);
@@ -1500,6 +2092,9 @@ function startGame(THREE) {
       const owned=ownedCabinThemes.has(key),active=cabinTheme===key;
       return `<div class="homecard"><b>🎨 ${theme.name}</b>${active?'Current cabin palette':`Warm interior and exterior color set.`}<button data-cabin-theme="${key}" ${!owned&&money<theme.cost?'disabled':''}>${active?'APPLIED':owned?'APPLY':`UNLOCK · $${theme.cost}`}</button></div>`;
     }).join('');
+    $('characterStyles').innerHTML=Object.entries(CHARACTER_STYLES).map(([key,style])=>
+      `<button type="button" data-character-style="${key}" class="${characterStyle===key?'active':''}">${style.name}</button>`
+    ).join('');
     $('craftRecipes').innerHTML=CRAFT_RECIPES.map(recipe=>{
       const available=Object.entries(recipe.ingredients).every(([key,count])=>(inventory[key]||0)>=count);
       return `<div class="homecard"><b>${recipe.icon} ${recipe.name} ×${recipe.output}</b>${recipe.description}<button data-craft="${recipe.key}" ${available?'':'disabled'}>CRAFT</button></div>`;
@@ -1513,6 +2108,7 @@ function startGame(THREE) {
       if(upgrade.key==='porch')buildCabinPorch();
       if(upgrade.key==='garden')buildCabinGarden();
       if(upgrade.key==='trophyWall')updateTrophyDisplay();
+      buildCabinDecor(upgrade.key);
       saveGame();renderHome();updateHud();notify(`${upgrade.name.toUpperCase()} INSTALLED`);
     }));
     $('cabinThemes').querySelectorAll('[data-cabin-theme]').forEach(button=>button.addEventListener('click',()=>{
@@ -1526,6 +2122,11 @@ function startGame(THREE) {
     }));
     $('craftRecipes').querySelectorAll('[data-craft]').forEach(button=>button.addEventListener('click',()=>{
       craftRecipe(CRAFT_RECIPES.find(recipe=>recipe.key===button.dataset.craft));
+    }));
+    $('characterStyles').querySelectorAll('[data-character-style]').forEach(button=>button.addEventListener('click',()=>{
+      characterStyle=button.dataset.characterStyle;
+      updateCharacterAppearance();saveGame();renderHome();
+      notify(`${CHARACTER_STYLES[characterStyle].name.toUpperCase()} OUTFIT EQUIPPED`);
     }));
   }
   function toggleHome(force){
@@ -1733,6 +2334,11 @@ function startGame(THREE) {
     $('touchCrouch').classList.remove('active');$('touchCrouch').setAttribute('aria-pressed','false');
     if(touchCastCharging){chargeStartedAt=0;touchCastPointer=null;touchCastCharging=false}
   });
+  function rodTipPosition(){
+    const crouching=keys.ControlLeft||keys.ControlRight||touchCrouching;
+    const offset=new THREE.Vector3(.42,-.28,-.65).applyAxisAngle(new THREE.Vector3(0,1,0),playerState.yaw);
+    return new THREE.Vector3(player.x+offset.x,(crouching?1.05:1.7)+player.jumpY+offset.y,player.z+offset.z);
+  }
   function cast(power=0){
     const fx=-Math.sin(playerState.yaw),fz=-Math.cos(playerState.yaw);
     const bonuses=getBonuses(),maxDistance=GAME_CONFIG.fishing.castMax+bonuses.castBonus;
@@ -1750,8 +2356,8 @@ function startGame(THREE) {
     const usedBait=baitArmedKey&&inventory[baitArmedKey]>0?baitArmedKey:null;
     castLuckBonus=usedBait?(GAME_CONFIG.items[usedBait].luckBoost||0):0;
     if(usedBait){inventory[usedBait]--;baitArmedKey=null;renderHotbar()}
-    bobber.position.copy(castPos);bobber.visible=line.visible=true;
-    bobber.scale.setScalar(.25);castAnimation=0;
+    castStart.copy(rodTipPosition());bobber.position.copy(castStart);bobber.visible=line.visible=true;
+    bobber.scale.setScalar(.3);splash.visible=false;castFlight=.58;castAnimation=0;
     const baitFactor=usedBait?GAME_CONFIG.items[usedBait].biteTimeMultiplier:1;
     const weather=getWeatherName();
     const weatherBiteFactor=weather==='Rain' ? .82 : weather==='Fog' ? .92 : weather==='Snow' ? 1.12 : 1;
@@ -1760,15 +2366,20 @@ function startGame(THREE) {
     notify(`CAST ${Math.round(strength*100)}% · ${bestDistance.toFixed(1)}M INTO ${target.name.toUpperCase()}${usedBait?` WITH ${GAME_CONFIG.items[usedBait].name.toUpperCase()}`:''}`);
   }
   function cancelFishing(message){
-    fishing='ready';bobber.visible=false;line.visible=false;castPos=null;castOrigin=null;castWater=null;fishOnLine=null;castLuckBonus=0;bossSequence=[];bossActionIndex=0;bossErrors=0;
+    fishing='ready';bobber.visible=false;line.visible=false;splash.visible=false;castFlight=0;castPos=null;castOrigin=null;castWater=null;fishOnLine=null;castLuckBonus=0;bossSequence=[];bossActionIndex=0;bossErrors=0;
     if(message)notify(message);
   }
   function chooseFish(){
     const river=castWater&&castWater.shape==='river';
-    const season=getSeasonName(),weather=getWeatherName();
+    const season=getSeasonName(),weather=getWeatherName(),hour=gameClock*24,night=hour<6||hour>=20;
     const boss=castWater&&castWater.caveId?species.find(f=>f.boss&&f.caveId===castWater.caveId):null;
     if(boss&&!bossesDefeated.has(boss.bossId)&&Math.random()<Math.min(.62,.32+prestigeLevel*.06))return boss;
-    const pool=species.filter(f=>!f.boss&&(f.water==='any'||(river?f.water==='river':f.water==='pond'))&&(!f.season||f.season===season));
+    const pool=species.filter(f=>{
+      const waterMatch=f.water==='any'||(castWater&&castWater.caveId?f.water==='cave':river?f.water==='river':f.water==='pond');
+      const timeMatch=!f.time||(f.time==='night'?night:!night);
+      return !f.boss&&waterMatch&&(!f.caveId||Boolean(castWater&&f.caveId===castWater.caveId))&&
+        (!f.season||f.season===season)&&timeMatch;
+    });
     const rarityWeights=[['Common',66],['Uncommon',25],['Rare',7],['Legendary',2]];
     const luck=clamp(getBonuses().luck+castLuckBonus,0,1.8);
     const weatherBonus=weather==='Rain' ? 1.1 : weather==='Fog' ? 1.06 : 1;
@@ -1777,10 +2388,12 @@ function startGame(THREE) {
     for(const entry of weighted){draw-=entry.weight;if(draw<=0){rarity=entry.rarity;break}}
     let choices=pool.filter(item=>item.rarity===rarity);
     if(!choices.length)choices=pool;
+    if(!choices.length)return species.find(fish=>!fish.boss);
     return choices[Math.floor(Math.random()*choices.length)];
   }
   function hookFish(){
     fishOnLine=chooseFish();
+    hookAnimation=1;splash.visible=true;
     const difficulty=({Common:1,Uncommon:1.35,Rare:1.8,Legendary:2.5,Mythic:4}[fishOnLine.rarity]||1)*(fishOnLine.season?1.12:1)*(getWeatherName()==='Rain'?1.08:1)*prestigeDifficulty();
     const bonuses=getBonuses();
     if(fishOnLine.boss){
@@ -1797,6 +2410,7 @@ function startGame(THREE) {
     notify(`${fishOnLine.rarity.toUpperCase()} ${fishOnLine.name.toUpperCase()} HOOKED · ${reelClicksNeeded} FAST CLICKS`);
   }
   function reelFish(){
+    reelAnimation=1;
     if(fishing==='boss'){performBossAction('reel');return}
     if(fishing!=='hooked')return;
     reelProgress=Math.min(1,reelProgress+1/reelClicksNeeded);
@@ -1804,6 +2418,8 @@ function startGame(THREE) {
   }
   function performBossAction(action){
     if(fishing!=='boss')return;
+    hookAnimation=1;
+    if(action==='reel')reelAnimation=1;
     const expected=bossSequence[bossActionIndex];
     if(action===expected){
       bossActionIndex++;reelProgress=bossActionIndex/bossSequence.length;
@@ -1825,9 +2441,11 @@ function startGame(THREE) {
     const bossReward=fish.boss?prestigeReward(800):0;
     if(fish.boss){bossesDefeated.add(fish.bossId);money+=bossReward}
     if(bestCatch==='—'||weight>Number(bestCatch.split(' ')[0]))bestCatch=`${weight.toFixed(1)} kg`;
-    cancelFishing(null);catchAnimation=.9;
+    cancelFishing(null);catchAnimation=1.15;caughtFishMaterial.color.setHex(fish.color);
+    caughtFishModel.scale.setScalar(clamp(.7+Math.log2(Math.max(.2,weight)+1)*.16,.65,1.3));
+    caughtFishModel.rotation.set(0,0,0);caughtFishModel.visible=true;
     notify(`CAUGHT ${caught.name.toUpperCase()} · ${caught.rarity} · $${caught.value+bossReward} VALUE${fish.boss?` · BOSS TROPHY · BONUS $${bossReward}`:''} · +1 SKILL POINT`);
-    saveGame();updateHud();
+    advanceStory();saveGame();updateHud();
   }
   function gather(){
     if(!playerState.started||playerState.inventoryOpen||playerState.shopOpen||playerState.superShopOpen||playerState.skillsOpen||playerState.mapOpen||playerState.homeOpen||playerState.journalOpen||playerState.settingsOpen)return;
@@ -1860,14 +2478,36 @@ function startGame(THREE) {
     for(const c of colliders)if(Math.hypot(x-c.x,z-c.z)<radius+c.r)return false;
     for(const a of animals){
       if(a===ignoreAnimal)continue;
-      if(a.type==='bird')continue;
+      if(a.type==='bird'||a.type==='butterfly')continue;
       const animalRadius=a.type==='deer'?GAME_CONFIG.collision.deer:GAME_CONFIG.collision.rabbit;
       if(Math.hypot(x-a.g.position.x,z-a.g.position.z)<radius+animalRadius)return false;
     }
     return true;
   }
+  function getNearbyNpc(radius=4.2){
+    let nearest=null,distance=radius;
+    for(const npc of npcs){
+      const d=Math.hypot(player.x-npc.x,player.z-npc.z);
+      if(d<distance){nearest=npc;distance=d}
+    }
+    return nearest;
+  }
+  function getWaypointSite(id){
+    return landmarks.find(site=>site.id===id)||waypointSites.find(site=>site.id===id)||null;
+  }
   function updateInteractionHint(){
     const text=$('objectiveText'),title=$('objectiveTitle');
+    let nearbyVillage=null,villageDistance=Infinity;
+    if(!playerState.insideHouse&&!playerState.inCave){
+      for(const chunk of chunks.values()){
+        const village=chunk.village;
+        if(!village)continue;
+        const distance=Math.hypot(player.x-village.x,player.z-village.z);
+        if(distance<villageDistance){nearbyVillage=village;villageDistance=distance}
+      }
+      if(nearbyVillage&&villageDistance<12)discoverVillage(nearbyVillage);
+    }
+    const nearbyNpc=getNearbyNpc(),treasureNear=nearbyVillage&&nearbyVillage.treasure&&!claimedVillageTreasures.has(nearbyVillage.id)&&Math.hypot(player.x-nearbyVillage.treasure.x,player.z-nearbyVillage.treasure.z)<3.2;
     if(playerState.inCave){
       const cave=GAME_CONFIG.caves.find(item=>item.id===playerState.caveId),atRelic=cave&&!caveRelicsFound.has(cave.id)&&Math.hypot(player.x-(cave.interiorX-9),player.z-(cave.interiorZ-5))<2.4;
       title.textContent=cave?cave.name.toUpperCase():'UNDERGROUND CAVE';
@@ -1876,11 +2516,25 @@ function startGame(THREE) {
       const nearDoor=Math.hypot(player.x-homeDoorInside.x,player.z-homeDoorInside.z)<3;
       title.textContent='COZY CABIN';
       text.textContent=nearDoor?'Press E to step back outside · H to improve your cabin':'H to rest, decorate, and improve your cabin.';
+    }else if(GAME_CONFIG.caves.some(cave=>Math.hypot(player.x-cave.entranceX,player.z-cave.entranceZ)<5)){
+      const cave=GAME_CONFIG.caves.find(item=>Math.hypot(player.x-item.entranceX,player.z-item.entranceZ)<5);
+      title.textContent='CAVE ENTRANCE';text.textContent=`Press E to enter ${cave.name}.`;
+    }else if(landmarks.some(site=>site.cacheAnchor&&!claimedCaches.has(site.id)&&Math.hypot(player.x-site.cacheAnchor.x,player.z-site.cacheAnchor.z)<3.2)){
+      const cache=landmarks.find(site=>site.cacheAnchor&&!claimedCaches.has(site.id)&&Math.hypot(player.x-site.cacheAnchor.x,player.z-site.cacheAnchor.z)<3.2);
+      title.textContent='TRAIL CACHE FOUND';
+      text.textContent=`Press E to open the ${cache.name} supply cache.`;
+    }else if(nearbyNpc&&!treasureNear){
+      title.textContent=nearbyNpc.role==='trader'?'WAYFARER TRADER':nearbyNpc.role==='outfitter'?'WILDRUN OUTFITTER':nearbyNpc.name.toUpperCase();
+      text.textContent=nearbyNpc.role==='trader'?'Press E to trade supplies, bait, and field goods.':nearbyNpc.role==='outfitter'?'Press E to browse rods, gear, and wilderness equipment.':'Press E to talk with this traveler.';
+    }else if(nearbyVillage&&villageDistance<15){
+      const treasureDistance=nearbyVillage.treasure?Math.hypot(player.x-nearbyVillage.treasure.x,player.z-nearbyVillage.treasure.z):Infinity;
+      title.textContent=treasureDistance<3.2&&!claimedVillageTreasures.has(nearbyVillage.id)?`${nearbyVillage.name.toUpperCase()} TREASURE`:`${nearbyVillage.name.toUpperCase()} · SETTLEMENT`;
+      text.textContent=claimedVillageTreasures.has(nearbyVillage.id)?'A quiet village on the trail. Its treasure has already been claimed.':treasureDistance<3.2?'Press E to open the village treasure chest.':`Explore the village square; treasure is ${Math.round(treasureDistance)}m away.`;
     }else if(isNightTime()&&!playerState.inCave){
       title.textContent='DANGER AFTER DARK';
       text.textContent='Predators hunt outside at night. Use a flare, equip a lantern, or sleep safely at home.';
-    }else if(landmarks.some(site=>!discoveredLandmarks.has(site.id)&&Math.hypot(player.x-site.x,player.z-site.z)<9)){
-      const site=landmarks.find(item=>!discoveredLandmarks.has(item.id)&&Math.hypot(player.x-item.x,player.z-item.z)<9);
+    }else if(landmarks.some(site=>site.type!=='cave'&&!discoveredLandmarks.has(site.id)&&Math.hypot(player.x-site.x,player.z-site.z)<9)){
+      const site=landmarks.find(item=>item.type!=='cave'&&!discoveredLandmarks.has(item.id)&&Math.hypot(player.x-item.x,player.z-item.z)<9);
       title.textContent='LANDMARK DISCOVERED';
       text.textContent=`Press E to log ${site.name}.`;
     }else if(Math.hypot(player.x-superPos.x,player.z-superPos.z)<GAME_CONFIG.shop.interactionRadius){
@@ -1892,22 +2546,29 @@ function startGame(THREE) {
     }else if(Math.hypot(player.x-doorWorld.x,player.z-doorWorld.z)<4){
       title.textContent='YOUR CABIN';
       text.textContent='Press E to enter and save your progress.';
-    }else if(GAME_CONFIG.caves.some(cave=>Math.hypot(player.x-cave.entranceX,player.z-cave.entranceZ)<5)){
-      const cave=GAME_CONFIG.caves.find(item=>Math.hypot(player.x-item.entranceX,player.z-item.entranceZ)<5);
-      title.textContent='CAVE ENTRANCE';text.textContent=`Press E to explore ${cave.name}.`;
     }else if(waypointId){
-      const site=landmarks.find(item=>item.id===waypointId),distance=site?Math.round(Math.hypot(player.x-site.x,player.z-site.z)):0;
+      const site=getWaypointSite(waypointId),distance=site?Math.round(Math.hypot(player.x-site.x,player.z-site.z)):0;
       title.textContent=`WAYPOINT · ${site?site.name.toUpperCase():''}`;
-      text.textContent=`${distance}m away · Press M to open your map.`;
+      const dx=site?site.x-player.x:0,dz=site?site.z-player.z:0;
+      const heading=Math.abs(dx)>Math.abs(dz)?dx>0?'east':'west':dz>0?'south':'north';
+      text.textContent=`${distance}m away · head ${heading} · x ${site?site.x:0}, z ${site?site.z:0}.`;
     }else{
-      title.textContent='WILDERNESS GUIDE';
-      text.textContent='Explore the woods, find landmarks, fish, or visit your cabin.';
+      const chapter=storyChapters[storyStep];
+      title.textContent=chapter?`TRAIL STORY · ${chapter.title.toUpperCase()}`:'WILDERNESS GUIDE';
+      text.textContent=chapter?chapter.objective:'The old trail is restored. Keep exploring, fishing, and helping the settlements.';
     }
   }
   function discoverLandmark(site){
     if(!site||discoveredLandmarks.has(site.id))return;
     discoveredLandmarks.add(site.id);money+=35;
     notify(`DISCOVERED ${site.name.toUpperCase()} · +$35`);
+    saveGame();updateHud();
+    if(playerState.mapOpen)drawWorldMap();
+  }
+  function discoverVillage(village){
+    if(!village||discoveredVillageIds.has(village.id))return;
+    discoveredVillageIds.add(village.id);village.discovered=true;money+=75;
+    notify(`DISCOVERED ${village.name.toUpperCase()} · +$75 · TREASURE NEARBY`);
     saveGame();updateHud();
     if(playerState.mapOpen)drawWorldMap();
   }
@@ -1920,7 +2581,7 @@ function startGame(THREE) {
       if(!caveRelicsFound.has(cave.id)&&Math.hypot(player.x-(cave.interiorX-9),player.z-(cave.interiorZ-5))<2.4){
         caveRelicsFound.add(cave.id);money+=prestigeReward(180);inventory.wood+=6;inventory.luckyTea++;
         notify(`ANCIENT RELIC FOUND · +$${prestigeReward(180)} · +6 WOOD · +1 LUCKY TEA`);
-        saveGame();updateHud();return;
+        saveGame();updateHud();advanceStory();return;
       }
       if(Math.hypot(player.x-cave.interiorX,player.z-(cave.interiorZ+7.5))<3){
         const outside=playerState.outsideReturn||{x:cave.entranceX,z:cave.entranceZ+4,yaw:0,pitch:0};
@@ -1940,6 +2601,38 @@ function startGame(THREE) {
         notify(`ENTERED ${cave.name.toUpperCase()} · LISTEN FOR SOMETHING LARGE`);
         updateChunks();updateInteractionHint();saveGame();return;
       }
+    }
+    const nearbyCache=landmarks.find(site=>site.cacheAnchor&&!claimedCaches.has(site.id)&&Math.hypot(player.x-site.cacheAnchor.x,player.z-site.cacheAnchor.z)<3.2);
+    if(nearbyCache){
+      const reward=supplyCacheRewards[nearbyCache.id];
+      claimedCaches.add(nearbyCache.id);
+      if(nearbyCache.cacheVisual)nearbyCache.cacheVisual.visible=false;
+      Object.entries(reward).forEach(([key,amount])=>{
+        if(key==='coins')money+=amount;
+        else inventory[key]=(inventory[key]||0)+amount;
+      });
+      const rewardText=Object.entries(reward).map(([key,amount])=>key==='coins'?`$${amount}`:`${amount} ${key.toUpperCase()}`).join(' · ');
+      notify(`SUPPLY CACHE OPENED · ${rewardText}`);
+      saveGame();updateHud();renderHotbar();updateInteractionHint();advanceStory();return;
+    }
+    const nearbyVillage=Array.from(chunks.values(),chunk=>chunk.village).find(village=>village&&village.treasure&&!claimedVillageTreasures.has(village.id)&&Math.hypot(player.x-village.treasure.x,player.z-village.treasure.z)<3.2);
+    if(nearbyVillage){
+      discoverVillage(nearbyVillage);
+      claimedVillageTreasures.add(nearbyVillage.id);nearbyVillage.treasure.visual.visible=false;
+      Object.entries(nearbyVillage.loot).forEach(([key,amount])=>{
+        if(key==='coins')money+=amount;
+        else inventory[key]=(inventory[key]||0)+amount;
+      });
+      const rewardText=Object.entries(nearbyVillage.loot).map(([key,amount])=>key==='coins'?`$${amount}`:`${amount} ${key.toUpperCase()}`).join(' · ');
+      notify(`${nearbyVillage.name.toUpperCase()} TREASURE · ${rewardText}`);
+      saveGame();updateHud();renderHotbar();updateInteractionHint();advanceStory();return;
+    }
+    const nearbyNpc=getNearbyNpc(3.2);
+    if(nearbyNpc){
+      if(nearbyNpc.role==='trader'){toggleShop(true);return}
+      if(nearbyNpc.role==='outfitter'){toggleSuperShop(true);return}
+      const greeting=nearbyNpc.role==='farmer'?'The garden is doing well this season. Keep an eye out for useful herbs.':nearbyNpc.role==='villager'?'Safe trails, traveler. There is always another story beyond the next ridge.':'I have walked these trails for years; the best finds are far from the main road.';
+      notify(`${nearbyNpc.name.toUpperCase()} · ${greeting}`);return;
     }
     const nearbyLandmark=landmarks.find(site=>!discoveredLandmarks.has(site.id)&&Math.hypot(player.x-site.x,player.z-site.z)<9);
     if(nearbyLandmark){discoverLandmark(nearbyLandmark);updateInteractionHint();return}
@@ -2026,10 +2719,29 @@ function startGame(THREE) {
     scene.fog.near=24+daylight*20;scene.fog.far=95+daylight*65;
     sun.intensity=.18+daylight*1.95;
     const sunAngle=(hour-6)/12*Math.PI;
-    sun.position.set(player.x+Math.cos(sunAngle)*45,10+daylight*48,player.z+Math.sin(sunAngle)*45);
+    sun.position.set(player.x+Math.cos(sunAngle)*45,player.y+Math.sin(sunAngle)*48,player.z+Math.sin(sunAngle)*45);
     sun.target.position.set(player.x,0,player.z);
     hemisphere.intensity=.35+daylight*1.45;
     cabinLampLight.intensity=.05+(1-daylight)*.8;
+    const sheltered=playerState.insideHouse||playerState.inCave;
+    sunDisc.position.set(player.x+Math.cos(sunAngle)*92,player.y+Math.sin(sunAngle)*48,player.z+Math.sin(sunAngle)*92);
+    sunHalo.position.copy(sunDisc.position);
+    moonDisc.position.set(player.x-Math.cos(sunAngle)*88,player.y-Math.sin(sunAngle)*48,player.z-Math.sin(sunAngle)*88);
+    moonGlow.position.copy(moonDisc.position);
+    sunDisc.visible=sunHalo.visible=daylight>.16&&!sheltered;
+    moonDisc.visible=moonGlow.visible=daylight<.72&&!sheltered;
+    const glintColor=daylight>.35?0xffdd90:0xc2d6ef;
+    sunReflectionMaterial.color.setHex(glintColor);moonReflectionMaterial.color.setHex(glintColor);
+    waterBodies.forEach(body=>{
+      const caveWater=Boolean(body.caveId),inThisCave=caveWater&&playerState.inCave&&body.caveId===playerState.caveId;
+      const visible=playerState.started&&!playerState.insideHouse&&(caveWater?inThisCave:!playerState.inCave)&&Math.hypot(body.x-player.x,body.z-player.z)<100;
+      (body.glints||[]).forEach((glint,index)=>{
+        glint.visible=visible;
+        glint.rotation.z=Math.sin(time*1.4+index)*.08;
+        glint.rotation.y=-sunAngle*.45+index*.17;
+        glint.material.opacity=(glint.material===sunReflectionMaterial ? .54 : .44)*(.72+.28*Math.sin(time*2.1+index));
+      });
+    });
   }
   function isNightTime(hour=gameClock*24){
     const extended=Math.min(3,prestigeLevel*.45);
@@ -2110,22 +2822,26 @@ function startGame(THREE) {
       if(fishing!=='ready'&&castOrigin&&Math.hypot(player.x-castOrigin.x,player.z-castOrigin.z)>GAME_CONFIG.fishing.tether){
         cancelFishing('YOU WANDERED TOO FAR — YOUR LINE WAS REELED IN');
       }
+      if(castFlight>0&&castPos){
+        castFlight=Math.max(0,castFlight-dt);
+        const progress=1-castFlight/.58;
+        bobber.position.lerpVectors(castStart,castPos,progress);
+        bobber.position.y+=Math.sin(progress*Math.PI)*Math.min(3,castStart.distanceTo(castPos)*.15);
+        bobber.scale.setScalar(.3+.7*progress);
+        if(castFlight===0){bobber.position.copy(castPos);bobber.scale.setScalar(1)}
+      }
       if(fishing==='waiting'){biteTimer-=dt;if(biteTimer<=0){fishing='bite';biteTimer=GAME_CONFIG.fishing.biteSeconds;notify('A FISH BIT! CLICK OR PRESS SPACE TO HOOK!')}}
-      else if(fishing==='bite'){biteTimer-=dt;bobber.position.y=.08+Math.sin(time*14)*.17;if(biteTimer<=0)cancelFishing('THE FISH GOT AWAY — CAST AGAIN')}
+      else if(fishing==='bite'){biteTimer-=dt;bobber.position.y=.08+Math.sin(time*14)*.17;splash.visible=true;splash.scale.setScalar(1+Math.sin(time*12)*.28);if(biteTimer<=0)cancelFishing('THE FISH GOT AWAY — CAST AGAIN')}
       else if(fishing==='hooked'){
-        reelTimer-=dt;fightPulse+=dt;bobber.position.y=.06+Math.sin(time*17)*.09;
+        reelTimer-=dt;fightPulse+=dt;bobber.position.y=.06+Math.sin(time*17)*.09;splash.visible=true;splash.scale.setScalar(1+Math.sin(time*14)*.2);
         if(fightPulse>=1.35){
           const resistance=fishOnLine&&fishOnLine.rarity==='Legendary' ? .035 : fishOnLine&&fishOnLine.rarity==='Rare' ? .025 : .015;
           reelProgress=Math.max(0,reelProgress-resistance);fightPulse=0;
         }
         if(reelTimer<=0)cancelFishing('THE FISH ESCAPED — CLICK FASTER NEXT TIME');
       }else if(fishing==='boss'){
-        reelTimer-=dt;bobber.position.y=.06+Math.sin(time*12)*.15;
+        reelTimer-=dt;bobber.position.y=.06+Math.sin(time*12)*.15;splash.visible=true;splash.scale.setScalar(1+Math.sin(time*9)*.3);
         if(reelTimer<=0)cancelFishing(`${fishOnLine.name.toUpperCase()} BROKE THE LINE · THE CAVE BOSS REMAINS`);
-      }
-      if(fishing!=='ready'&&castPos){
-        const origin=new THREE.Vector3(player.x+.42,(crouching?1.05:1.7)+player.jumpY-.28,player.z-.65);
-        line.geometry.setFromPoints([origin,bobber.position]);
       }
       camera.position.set(player.x,(crouching?1.05:1.7)+player.jumpY,player.z);
       camera.rotation.order='YXZ';camera.rotation.set(playerState.pitch,playerState.yaw,0);
@@ -2133,10 +2849,20 @@ function startGame(THREE) {
         temporaryBuffSeconds=Math.max(0,temporaryBuffSeconds-dt);
         if(temporaryBuffSeconds===0)temporaryLuck=0;
       }
-      if(castAnimation<.3)castAnimation=Math.min(.3,castAnimation+dt);
-      rod.rotation.z=castAnimation<.3?Math.sin(castAnimation/.3*Math.PI)*-.18:0;
-      if(catchAnimation>0){rod.rotation.x=-catchAnimation*.25;catchAnimation=Math.max(0,catchAnimation-dt)}
-      else rod.rotation.x=0;
+      const animationScale=gameSettings.reducedMotion ? .35 : 1;
+      if(castAnimation<1)castAnimation=Math.min(1,castAnimation+dt*2.8*animationScale);
+      rod.rotation.z=castAnimation<1?Math.sin(castAnimation*Math.PI)*-.48:0;
+      if(reelAnimation>0){reelAnimation=Math.max(0,reelAnimation-dt*5*animationScale);reelHandle.rotation.z=(1-reelAnimation)*Math.PI*2}
+      else reelHandle.rotation.z=0;
+      if(hookAnimation>0)hookAnimation=Math.max(0,hookAnimation-dt*4*animationScale);
+      if(catchAnimation>0){
+        const catchProgress=1-catchAnimation/1.15;
+        caughtFishModel.visible=true;caughtFishModel.position.y=-.1+Math.sin(catchProgress*Math.PI)*.42*animationScale;
+        caughtFishModel.rotation.y=Math.sin(catchProgress*Math.PI*4)*.32*animationScale;
+        caughtFishModel.rotation.z=Math.sin(catchProgress*Math.PI*3)*.16*animationScale;
+        catchAnimation=Math.max(0,catchAnimation-dt);
+        rod.rotation.x=-hookAnimation*.45-catchAnimation*.22;
+      }else{caughtFishModel.visible=false;rod.rotation.x=-hookAnimation*.45}
       updateInteractionHint();
       saveTimer+=dt;
       if(saveTimer>=15){saveTimer=0;saveGame()}
@@ -2153,18 +2879,45 @@ function startGame(THREE) {
       if(distance>.15){
         const pace=(a.type==='deer'?1.1:a.type==='rabbit'?1.6:2.2)*motionScale;
         const nx=a.x+dx/distance*pace*dt,nz=a.z+dz/distance*pace*dt;
-        if(!waterBodies.some(w=>inWater(nx,nz,w))&&!colliders.some(c=>Math.hypot(nx-c.x,nz-c.z)<c.r+.5)){a.x=nx;a.z=nz}
+        const flying=a.type==='bird'||a.type==='butterfly';
+        if((flying||!waterBodies.some(w=>inWater(nx,nz,w)))&&!colliders.some(c=>Math.hypot(nx-c.x,nz-c.z)<c.r+.5)){a.x=nx;a.z=nz}
         else a.turnTimer=0;
       }
       a.g.position.x=a.x;a.g.position.z=a.z;
-      if(a.type==='bird')a.g.position.y=.12+Math.sin(a.phase*5)*.05;
+      if(a.type==='bird'||a.type==='butterfly')a.g.position.y=a.height+Math.sin(a.phase*5)*.22;
       if(distance>.15)a.g.rotation.y=Math.atan2(dx,dz);
-      for(let j=2;j<a.g.children.length;j++)a.g.children[j].rotation.x=Math.sin(a.phase*5+j)*.1;
+      if(a.type==='bird'){
+        a.g.children[2].rotation.z=Math.sin(a.phase*9)*.35;
+        a.g.children[3].rotation.z=-Math.sin(a.phase*9)*.35;
+      }else if(a.type==='butterfly'){
+        a.g.children[1].rotation.z=Math.sin(a.phase*12)*.55;
+        a.g.children[2].rotation.z=-Math.sin(a.phase*12)*.55;
+      }else for(let j=2;j<a.g.children.length;j++)a.g.children[j].rotation.x=Math.sin(a.phase*5+j)*.1;
+    });
+    npcs.forEach(npc=>{
+      npc.phase+=dt*motionScale;npc.turnTimer-=dt;
+      if(npc.turnTimer<=0){
+        npc.turnTimer=rand(3,7);
+        const angle=rand(0,Math.PI*2),distance=rand(1,npc.range);
+        npc.targetX=npc.homeX+Math.cos(angle)*distance;npc.targetZ=npc.homeZ+Math.sin(angle)*distance;
+      }
+      const dx=npc.targetX-npc.x,dz=npc.targetZ-npc.z,distance=Math.hypot(dx,dz);
+      if(distance>.12){
+        const pace=npc.speed*motionScale,nx=npc.x+dx/distance*pace*dt,nz=npc.z+dz/distance*pace*dt;
+        if(!waterBodies.some(w=>inWater(nx,nz,w))&&!colliders.some(c=>Math.hypot(nx-c.x,nz-c.z)<c.r+.3)){npc.x=nx;npc.z=nz}
+        else npc.turnTimer=0;
+        npc.group.rotation.y=Math.atan2(dx,dz);
+      }
+      npc.group.position.set(npc.x,Math.abs(Math.sin(npc.phase*2))*.025,npc.z);
+      npc.parts.forEach((part,index)=>{part.rotation.x=Math.sin(npc.phase*5+index*Math.PI)*.08});
     });
     fishSwim.forEach(f=>{
       f.phase+=dt*f.speed*motionScale;f.group.position.x=f.x+Math.cos(f.phase)*2;
       f.group.position.z=f.z+Math.sin(f.phase*.8)*1.2;f.group.rotation.y=-Math.sin(f.phase)*.8;
     });
+    landmarks.forEach(site=>(site.animations||[]).forEach(animation=>{
+      animation.object.rotation[animation.axis]+=dt*.65*motionScale;
+    }));
     trees.forEach(t=>{t.g.rotation.z=gameSettings.reducedMotion?0:Math.sin(time*.6+t.phase)*.008});
     pickups.forEach(p=>{if(!p.got){p.group.rotation.y+=dt*.45*motionScale;p.group.position.y=.04+(gameSettings.reducedMotion?0:Math.sin(time*2+p.phase)*.04)}});
     const bonuses=getBonuses(),hour=gameClock*24;
@@ -2174,6 +2927,14 @@ function startGame(THREE) {
     predatorRepelTimer=Math.max(0,predatorRepelTimer-dt);updatePredators(dt,hour);
     if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').classList.remove('show')}
     updateHud();
+    const lineIsOut=fishing!=='ready'&&Boolean(castPos);
+    line.visible=lineIsOut;
+    if(lineIsOut){
+      const start=rodTipPosition(),delta=bobber.position.clone().sub(start),length=delta.length();
+      line.position.copy(start).add(bobber.position).multiplyScalar(.5);
+      line.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
+      line.scale.set(1,length,1);
+    }
     renderer.render(scene,camera);
   }
   $('bestcatch').textContent=bestCatch;
