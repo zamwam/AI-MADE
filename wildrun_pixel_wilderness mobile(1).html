@@ -24,7 +24,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#182b24;col
 .maplayout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(170px,.8fr);gap:12px;align-items:start}.mapcanvas{width:100%;aspect-ratio:1.35;border:2px solid #82966b;background:#0d211d;image-rendering:pixelated}.maplist{max-height:52vh;overflow:auto}.maplist h3{margin:4px 0 8px;color:#ffe7a1;font-size:12px}.maplist p{padding:8px;margin:6px 0;background:#10251f;font-size:9px}.maplist button{width:100%;margin-top:5px;text-align:left}.homeactions{display:flex;gap:8px;margin:12px 0}.homeactions .hidden{display:none}.homegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.homecard{padding:10px;border:1px solid #637b59;background:#10251f;font-size:10px;line-height:1.5}.homecard b{display:block;color:#ffe7a1}.homecard button{width:100%;margin-top:8px;padding:7px;background:#b9dc7c;color:#17241b;border:0;font:900 9px ui-monospace,monospace;cursor:pointer}.homecard button:disabled{opacity:.45}
 .map-panel{width:min(980px,calc(100% - 24px))}
 .shopcards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:15px 0}.shopcard{padding:10px;border:1px solid #637b59;background:linear-gradient(145deg,#17342b,#10251f 72%);box-shadow:2px 3px #0b1b16;font-size:10px;line-height:1.55}.shopcard b{color:#ffe7a1}.shopcard button{width:100%;margin-top:8px;padding:8px;border:1px solid #d4e4a3;background:#b9dc7c;color:#17241b;font:900 10px ui-monospace,monospace;cursor:pointer}.shopcard button:hover:not(:disabled),.homecard button:hover:not(:disabled),.skillcard button:hover:not(:disabled){filter:brightness(1.12)}.shopcard button:disabled{opacity:.45;cursor:default}.shopbuttons{display:flex;gap:6px}.shopbuttons button{padding:7px;background:#a98ad1;color:#1b1724;border:1px solid #dfcbff;font:900 9px ui-monospace,monospace;cursor:pointer}.invitem button{margin-top:6px;padding:5px;border:0;background:#637b54;color:#fff;font:8px ui-monospace,monospace;cursor:pointer}
-.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.skillcard{padding:10px;background:#10251f;border:1px solid #637b59;font-size:9px;line-height:1.5}.skillcard b{display:block;color:#ffe7a1;font-size:10px}.skillcard button{width:100%;margin-top:8px;padding:7px;border:0;background:#b9dc7c;color:#17241b;font:900 9px ui-monospace,monospace;cursor:pointer}.skillcard button:disabled{opacity:.45;cursor:default}
+.skillgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.skillbranch{padding:10px;border:1px solid #49634d;background:linear-gradient(160deg,#18352b,#10231d)}.skillbranch h3{margin:0 0 8px;color:#d4e4a3;font-size:11px}.skillbranchnodes{display:grid;gap:6px}.skillcard{padding:10px;background:#10251f;border:1px solid #637b59;font-size:9px;line-height:1.5}.skillcard b{display:block;color:#ffe7a1;font-size:10px}.skillcard small{display:block;margin-top:4px;color:#a6bcaa}.skillcard button{width:100%;margin-top:8px;padding:7px;border:0;background:#b9dc7c;color:#17241b;font:900 9px ui-monospace,monospace;cursor:pointer}.skillcard button:disabled{opacity:.45;cursor:default}.skill-link{text-align:center;color:#c5d89a;font-size:12px;line-height:1}
 .cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:19px;color:#fff3c9}.toast{position:absolute;left:50%;top:24%;transform:translateX(-50%);max-width:80vw;text-align:center;color:#fff0a6;font-weight:bold;font-size:13px;opacity:0;transition:opacity .15s,top .15s}.toast.show{top:22%;opacity:1}.healthfill{background:#d76559}
 .overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#0b1c19d9;backdrop-filter:blur(2px)}.overlay.hidden{display:none}
 .panel{width:min(590px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:24px;border:4px solid #899a70;background:#1b3730;box-shadow:8px 8px #08130f}
@@ -110,6 +110,65 @@ body.touch-mode .touch-help{display:grid}
   .hotbar{bottom:calc(140px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
   .hot-slot{width:34px;height:36px}
 }
+/* Quiet field-journal HUD: preserve the pixel-world palette with less visual weight. */
+#hud{color:#f5f2d9;text-shadow:none}
+.brand{top:18px;left:22px;font-size:22px;letter-spacing:2px;color:#f5f2d9}
+.brand span{color:#c6dfa0}
+.brand small{display:none}
+.stats{top:15px;right:22px;gap:9px}
+.stat{min-width:0;padding:9px 13px;border:1px solid #d5e0bb66;border-radius:9px;background:#142b25e3;box-shadow:0 7px 24px #09171255;backdrop-filter:blur(10px)}
+.stat small{font-size:8px;letter-spacing:1.25px;color:#c1d2b7}
+.stat b{font-size:14px;font-weight:700;color:#f6f1d9;white-space:nowrap}
+.stat-world b{font-size:13px}
+.stat-separator{padding:0 3px;color:#9eb695}
+.objective{top:78px;left:20px;max-width:320px;padding:12px 15px;border:1px solid #d5e0bb45;border-left:3px solid #c6dfa0;border-radius:10px;background:#142b25db;font-size:11px;line-height:1.55;box-shadow:0 6px 24px #09171240;backdrop-filter:blur(10px)}
+.objective b{margin-bottom:4px;color:#d9e8c1;font-size:9px;letter-spacing:1.1px}
+.hudtools{top:78px;right:22px;gap:8px}
+.hudtools button{min-height:36px;padding:8px 13px;border:1px solid #d5e0bb66;border-radius:8px;background:#142b25e8;color:#f5f2d9;font-size:10px;letter-spacing:.7px;box-shadow:0 5px 16px #09171240;backdrop-filter:blur(10px)}
+.hudtools button:hover{border-color:#d6e5ad;background:#355343}
+.bottom{left:20px;bottom:18px;padding:9px 13px;border:1px solid #d5e0bb4d;border-radius:9px;background:#142b25d9;color:#e5ead9;font-size:9px;line-height:1.4;box-shadow:0 5px 16px #09171235;backdrop-filter:blur(8px)}
+.bottom b{color:#f3e8b8}
+.rightbottom{right:20px;bottom:18px;width:218px;padding:12px 14px;border:1px solid #d5e0bb66;border-radius:10px;background:#142b25e8;font-size:9px;box-shadow:0 7px 24px #09171255;backdrop-filter:blur(10px)}
+.rightbottom .bar{height:5px;margin:4px 0 6px;border:0;border-radius:8px;background:#81927b55;overflow:hidden}
+.rightbottom .fill{border-radius:8px}
+.healthfill{background:#d89781}
+.hotbar{bottom:18px;gap:6px}
+.hot-slot{width:48px;height:48px;border:1px solid #d5e0bb77;border-radius:9px;background:#142b25e8;box-shadow:0 6px 18px #09171250;backdrop-filter:blur(10px)}
+.hot-slot.active{border-color:#f1dfaa;box-shadow:0 0 0 1px #f1dfaa99,0 6px 18px #09171250}
+.hot-slot small{font-size:9px}
+.charge{bottom:70px;border:1px solid #d5e0bb77;border-radius:8px;background:#142b25e8;box-shadow:0 5px 16px #09171244}
+.cross{font-size:15px;color:#f7f1d6;text-shadow:0 0 4px #10231e}
+.toast{top:19%;max-width:min(76vw,560px);padding:9px 15px;border:1px solid #d5e0bb55;border-radius:9px;background:#142b25dc;color:#f5edce;font-size:11px;letter-spacing:.3px;box-shadow:0 6px 24px #09171245;backdrop-filter:blur(8px)}
+.toast.show{top:19%}
+@media(max-width:760px),(pointer:coarse){
+  .brand{top:8px;left:10px;font-size:16px}
+  .stats{top:45px;left:8px;right:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .stat{padding:6px 5px;border-radius:7px}
+  .stat small{font-size:7px;letter-spacing:.5px}
+  .stat b,.stat-world b{font-size:clamp(9px,2.5vw,12px)}
+  .objective{top:91px;left:8px;max-width:min(46vw,220px);padding:8px 9px;font-size:8px}
+  .objective b{font-size:8px}
+  .hudtools{top:92px;right:8px;left:auto;gap:5px;max-width:51vw}
+  .hudtools button{min-height:36px;padding:6px 8px;font-size:8px}
+  .rightbottom{top:144px;right:8px;bottom:auto;width:150px;padding:8px 9px}
+  .hotbar{bottom:calc(166px + env(safe-area-inset-bottom));gap:3px}
+  .hot-slot{width:38px;height:40px}
+  .bottom{display:none}
+  .charge{bottom:calc(66px + env(safe-area-inset-bottom))}
+  .toast{top:25%;max-width:86vw;font-size:10px}
+  .toast.show{top:25%}
+}
+@media(max-width:420px){
+  .objective{max-width:42vw}
+  .hudtools{max-width:55vw}
+  .hudtools button{min-height:34px;padding:5px}
+  .rightbottom{width:128px}
+  .hot-slot{width:35px;height:39px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .rightbottom{top:auto;right:8px;bottom:54px;width:138px}
+  .hotbar{bottom:calc(140px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -117,16 +176,14 @@ body.touch-mode .touch-help{display:grid}
 <div id="hud">
   <div class="brand">WILD<span>RUN</span><small>OPEN WORLD / FISHING, SETTLEMENTS & FIELDCRAFT</small></div>
   <div class="stats">
-    <div class="stat"><small>WALLET</small><b id="money">$0</b></div>
-    <div class="stat"><small>FISH CAUGHT</small><b id="fishcount">0</b></div>
-    <div class="stat"><small>BEST CATCH</small><b id="bestcatch">—</b></div>
-    <div class="stat"><small>LOCAL TIME</small><b id="timeOfDay">08:00</b></div>
-    <div class="stat"><small>SEASON / WEATHER</small><b id="weatherInfo">Spring · Clear</b></div>
+    <div class="stat stat-wallet"><small>WALLET</small><b id="money">$0</b></div>
+    <div class="stat stat-collection"><small>FISH LOG</small><b><span id="fishcount">0</span> CAUGHT · <span id="bestcatch">—</span></b></div>
+    <div class="stat stat-world"><small>TRAIL CONDITIONS</small><b><span id="timeOfDay">08:00</span><span class="stat-separator">·</span><span id="weatherInfo">Spring · Clear</span></b></div>
   </div>
   <div class="objective"><b id="objectiveTitle">WILDERNESS GUIDE</b><span id="objectiveText">Find a pond, lake, or river. Cast into the water.</span></div>
-  <div class="hudtools"><button id="mapButton" title="Open the exploration map (M)">MAP [M]</button><button id="journalButton" title="Daily work and fish guide (J)">JOURNAL [J]</button><button id="settingsButton" title="Settings (O)">SETTINGS [O]</button><button id="homeButton" title="Cabin upgrades (H)" class="hidden">CABIN [H]</button></div>
+  <div class="hudtools"><button id="mapButton" title="Open the exploration map (M)">MAP</button><button id="journalButton" title="Daily work and fish guide (J)">JOURNAL</button><button id="settingsButton" title="Settings (O)">OPTIONS</button><button id="homeButton" title="Cabin upgrades (H)" class="hidden">CABIN</button></div>
   <div class="cross">+</div><div class="toast" id="toast"></div>
-  <div class="bottom"><b>WASD</b> move &nbsp; <b>SHIFT</b> run &nbsp; <b>CTRL</b> crouch<br><b>SPACE</b> jump / brace &nbsp; <b>MOUSE</b> look<br><b>1–5</b> select item &nbsp; <b>HOLD CLICK</b> charge cast<br><b>E</b> interact &nbsp; <b>I</b> pack &nbsp; <b>M</b> map &nbsp; <b>J</b> journal &nbsp; <b>O</b> settings</div>
+  <div class="bottom"><b>WASD</b> move · <b>SHIFT</b> run · <b>E</b> interact · <b>I</b> pack · <b>M</b> map</div>
   <div class="rightbottom">HEALTH<div class="bar"><div class="fill healthfill" id="health"></div></div><span id="healthText">100 / 100</span><br>STAMINA<div class="bar"><div class="fill" id="stamina"></div></div><span id="rodstatus">🎣 Rod ready</span><div class="bar"><div class="fill" id="linefill"></div></div><span id="reelstatus">Ready to cast</span></div>
   <div class="charge" id="castCharge">CAST POWER<div class="bar"><div class="fill" id="castPowerFill"></div></div></div>
   <div class="hotbar" id="hotbar"></div>
@@ -149,7 +206,7 @@ body.touch-mode .touch-help{display:grid}
 <div class="overlay" id="intro"><div class="panel">
   <div class="eyebrow">A LITTLE PIXEL-WORLD ADVENTURE</div><h1>WILD<br><span>RUN.</span></h1>
   <p>Follow the lost ranger's trail notes from your cabin to two hidden caverns, restore the old wilderness route, and face the ancient fish below. Explore villages, fish, gather, craft, upgrade your gear, and follow daily contracts at your own pace. Discoveries and location save automatically; seasons and weather change the world.</p>
-  <div class="keys desktop-help"><div><b>W A S D</b> · Walk</div><div><b>SHIFT</b> · Run</div><div><b>CTRL</b> · Crouch</div><div><b>SPACE</b> · Jump</div><div><b>CLICK</b> · Cast / hook / reel</div><div><b>1–5 / E</b> · Select / use</div></div>
+  <div class="keys desktop-help"><div><b>W A S D</b> · Walk</div><div><b>SHIFT</b> · Run</div><div><b>CTRL</b> · Crouch</div><div><b>SPACE</b> · Jump</div><div><b>CLICK</b> · Cast / hook / reel</div><div><b>1–5 / WHEEL / E</b> · Select / use</div></div>
   <div class="keys touch-help"><div><b>LEFT STICK</b> · Move</div><div><b>DRAG WORLD</b> · Look</div><div><b>RUN / CROUCH</b> · Toggle movement</div><div><b>JUMP / BRACE</b> · Jump or boss move</div><div><b>HOLD CAST</b> · Cast farther</div><div><b>USE / PACK</b> · Interact / inventory</div></div>
   <button class="action" id="start">ENTER THE WILDERNESS</button><p class="tiny">PROCEDURAL 3D · PIXELATED RENDERING · FISHING & TRADING</p>
 </div></div>
@@ -167,7 +224,7 @@ body.touch-mode .touch-help{display:grid}
 </div></div>
 <div class="overlay hidden" id="skills"><div class="panel">
   <div class="invhead"><h2>🌿 FIELD SKILL TREE</h2><button class="close" id="closeSkills">CLOSE</button></div>
-  <p>Skill points: <b id="skillPoints">0</b> · Earn one with every fish landed.</p>
+  <p>Skill points: <b id="skillPoints">0</b> · Next point in <b id="skillCatchProgress">10 catches</b>. Land 10 fish per point; unlock each branch in order.</p>
   <div class="skillgrid" id="skillGrid"></div>
 </div></div>
 <div class="overlay hidden" id="inventory"><div class="panel">
@@ -198,12 +255,13 @@ body.touch-mode .touch-help{display:grid}
   <section id="dailyContract"></section>
   <section id="adventureProgress"></section>
   <h3>FISHING NOTES</h3><div class="homegrid" id="fishJournal"></div>
+  <h3>WILDLIFE FIELD GUIDE</h3><div class="homegrid" id="wildlifeJournal"></div>
 </div></div>
 <div class="overlay hidden" id="settingsPanel"><div class="panel">
   <div class="invhead"><h2>⚙️ GAME SETTINGS</h2><button class="close" id="closeSettings">CLOSE [O]</button></div>
   <p>Adjust audio, mouse look, and visual motion. Settings are saved in this browser.</p>
   <div class="settingslist">
-    <label>Sound effects <input id="soundToggle" type="checkbox"></label>
+    <label>Sound effects &amp; forest ambience <input id="soundToggle" type="checkbox"></label>
     <label>Mouse sensitivity <input id="sensitivitySlider" type="range" min="0.5" max="2" step="0.1"></label>
     <label>Interface scale <input id="uiScaleSlider" type="range" min="0.8" max="1.25" step="0.05"></label>
     <label>Reduced motion <input id="reducedMotionToggle" type="checkbox"></label>
@@ -217,7 +275,7 @@ const GAME_CONFIG = {
   world: { initialRadius: 158, chunkSize: 48, streamRadius: 2, trees: 8, rocks: 3, flowers: 55, grassTufts: 360, tallGrassTufts: 90, pickups: 5, animals: 6, predatorChance: .42, villageChance: .09 },
   movement: { walk: 4.6, run: 8.3, crouch: 2.1, jump: 6.4, gravity: 18, radius: .38 },
   collision: { tree: .55, rock: 1.05, deer: .8, rabbit: .45, cabin: .6 },
-  fishing: { castMin: 5, castMax: 19, chargeSeconds: 1.6, waitMin: 3.2, waitMax: 7, biteSeconds: 3.1, reelSeconds: 5.5, clicksToLand: 8, tether: 24 },
+  fishing: { castMin: 5, castMax: 19, chargeSeconds: 1.6, waitMin: 3.2, waitMax: 7, biteSeconds: 2.9, reelSeconds: 5, clicksToLand: 10, tether: 24 },
   clock: { secondsPerDay: 720, startHour: 8 },
   shop: {
     x: -34, z: -28, interactionRadius: 5, superX: -55, superZ: -28,
@@ -241,8 +299,8 @@ const GAME_CONFIG = {
     { id:'moonwell-cave', name:'Moonwell Cavern', type:'cave', x:137, z:-91, description:'A deep cave where moonlight reaches a clear underground lake.' }
   ],
   caves: [
-    {id:'crystal-hollow',name:'Crystal Hollow',entranceX:-138,entranceZ:65,interiorX:520,interiorZ:420,waterX:525,waterZ:417,bossId:'stonejaw'},
-    {id:'moonwell-cave',name:'Moonwell Cavern',entranceX:137,entranceZ:-91,interiorX:580,interiorZ:420,waterX:574,waterZ:416,bossId:'moonleviathan'}
+    {id:'crystal-hollow',name:'Crystal Hollow',entranceX:-138,entranceZ:65,interiorX:520,interiorZ:420,waterX:525,waterZ:417,poolRx:8,poolRz:5.5,echoX:-8,echoZ:2,bossId:'stonejaw'},
+    {id:'moonwell-cave',name:'Moonwell Cavern',entranceX:137,entranceZ:-91,interiorX:580,interiorZ:420,waterX:587,waterZ:417,poolRx:6.2,poolRz:4.6,echoX:-8,echoZ:2,bossId:'moonleviathan'}
   ],
   resources: {
     berries: { color: 0xc84e5b },
@@ -281,7 +339,7 @@ const GAME_CONFIG = {
     rodOil: { icon:'🛢️', name:'Rod care kit', price:75, kind:'gear', reelBonus:.08, castBonus:1, description:'A polished rod casts and reels smoothly.' },
     coinPouch: { icon:'👛', name:'Merchant pouch', price:240, kind:'gear', sellBonus:.15, description:'Earn a little more when selling fish.' },
     flowerPress: { icon:'🌼', name:'Field botanist kit', price:155, kind:'gear', gatherBonus:1, luckBonus:.03, description:'Better at spotting useful field resources.' },
-    jetpack: { icon:'🚀', name:'Wilderness jetpack', price:1800, kind:'gear', jetpack:true, description:'Hold SPACE in the air to fly; drains stamina.' },
+    jetpack: { icon:'🚀', name:'Wilderness jetpack', price:100000, kind:'gear', jetpack:true, description:'A legendary late-game flight rig. Hold SPACE in the air to fly; drains stamina.' },
     trailblade: { icon:'⚔️', name:'Trailblade', price:900, kind:'gear', woodBonus:3, gatherBonus:1, description:'A field tool that clears brush for extra supplies.' },
     turboBoots: { icon:'⚡', name:'Turbo boots', price:1200, kind:'gear', speedBonus:.32, staminaDrain:.9, description:'A major running-speed upgrade.' },
     solarPack: { icon:'☀️', name:'Solar stamina pack', price:1450, kind:'gear', staminaRegen:18, staminaDrain:.82, description:'Quickly recovers stamina while you travel.' },
@@ -301,12 +359,18 @@ const GAME_CONFIG = {
     { key:'starfall', icon:'🌠', name:'Starfall rod', price:4500, color:0xf5c761, luck:.42, castBonus:8, reelBonus:.4, staminaDrain:.72, description:'Super-shop legendary rod; the best of every stat.' }
   ],
   skills: [
-    { key:'keenEye', name:'Keen Eye', icon:'👁️', description:'Raises the chance of uncommon and rare fish.', stat:'luckBonus', amount:.055, max:3 },
-    { key:'strongArms', name:'Strong Arms', icon:'💪', description:'Each reel click pulls in more line.', stat:'reelBonus', amount:.1, max:3, requires:'keenEye' },
-    { key:'trailRunner', name:'Trail Runner', icon:'👟', description:'Move faster and spend less stamina running.', stat:'speedBonus', amount:.06, max:3 },
-    { key:'deepBreath', name:'Deep Breath', icon:'🌬️', description:'Recover stamina faster while walking.', stat:'staminaRegen', amount:4, max:3, requires:'trailRunner' },
-    { key:'longCast', name:'Long Cast', icon:'🎯', description:'Add range to charged casts.', stat:'castBonus', amount:2, max:3, requires:'fieldcraft' },
-    { key:'fieldcraft', name:'Fieldcraft', icon:'🌿', description:'Gather more resources from every find.', stat:'gatherBonus', amount:1, max:3 }
+    { key:'keenEye', name:'Keen Eye', icon:'👁️', branch:'Angling', description:'Raises the chance of uncommon and rare fish.', stat:'luckBonus', amount:.055, max:3 },
+    { key:'strongArms', name:'Strong Arms', icon:'💪', branch:'Angling', description:'Each reel click pulls in more line.', stat:'reelBonus', amount:.1, max:3, requires:'keenEye' },
+    { key:'deepWater', name:'Deep Water', icon:'🌊', branch:'Angling', description:'Improves the odds of finding valuable fish.', stat:'luckBonus', amount:.07, max:3, requires:'strongArms' },
+    { key:'masterAngler', name:'Master Angler', icon:'🏆', branch:'Angling', description:'Earn more when selling your catch.', stat:'sellBonus', amount:.08, max:3, requires:'deepWater' },
+    { key:'trailRunner', name:'Trail Runner', icon:'👟', branch:'Pathfinding', description:'Move faster on every trail.', stat:'speedBonus', amount:.06, max:3 },
+    { key:'deepBreath', name:'Deep Breath', icon:'🌬️', branch:'Pathfinding', description:'Recover stamina faster while walking.', stat:'staminaRegen', amount:4, max:3, requires:'trailRunner' },
+    { key:'sureFooting', name:'Sure Footing', icon:'🥾', branch:'Pathfinding', description:'Spend less stamina while running.', stat:'staminaDrain', amount:.06, max:3, requires:'deepBreath' },
+    { key:'pathfinder', name:'Pathfinder', icon:'🧭', branch:'Pathfinding', description:'Gain another boost to movement speed.', stat:'speedBonus', amount:.035, max:3, requires:'sureFooting' },
+    { key:'fieldcraft', name:'Fieldcraft', icon:'🌿', branch:'Fieldcraft', description:'Gather more resources from every find.', stat:'gatherBonus', amount:1, max:3 },
+    { key:'longCast', name:'Long Cast', icon:'🎯', branch:'Fieldcraft', description:'Add range to charged casts.', stat:'castBonus', amount:2, max:3, requires:'fieldcraft' },
+    { key:'woodsman', name:'Woodsman', icon:'🪓', branch:'Fieldcraft', description:'Bring home extra wood from each bundle.', stat:'woodBonus', amount:1, max:3, requires:'longCast' },
+    { key:'naturalist', name:'Naturalist', icon:'🦋', branch:'Fieldcraft', description:'Field study sharpens your eye for rare catches.', stat:'luckBonus', amount:.05, max:3, requires:'woodsman' }
   ],
   fish: [
     { name:'River Minnow', icon:'🐟', rarity:'Common', color:0xe5ca89, min:.15, max:.55, value:8, water:'river' },
@@ -331,6 +395,48 @@ const GAME_CONFIG = {
     { name:'Moonwell Leviathan', icon:'🌑', rarity:'Mythic', color:0x79c6d3, min:32, max:92, value:1400, water:'cave', boss:true, bossId:'moonleviathan', caveId:'moonwell-cave', pattern:['reel','brace','reel','brace','reel','brace','brace','reel','brace','reel'] }
   ]
 };
+const generatedLandmarkTypes=[
+  {type:'arch',name:'Stone Arch',description:'A weatherworn arch frames a quiet stretch of wilderness.'},
+  {type:'ruins',name:'Old Ruins',description:'Moss-covered stonework hints at a settlement long forgotten.'},
+  {type:'grove',name:'Moss Grove',description:'A sheltered grove gathers the soft light beneath its trees.'},
+  {type:'lookout',name:'Sky Lookout',description:'A raised platform opens a view across the forest.'},
+  {type:'camp',name:'Wayside Camp',description:'A small trail camp offers a welcome place to pause.'},
+  {type:'cairn',name:'Cairn Circle',description:'A ring of carefully balanced stones marks the old trail.'},
+  {type:'shrine',name:'Lantern Shrine',description:'A quiet stone shrine glows with a gentle forest light.'},
+  {type:'observatory',name:'Star Observatory',description:'An old timber instrument points toward the open sky.'},
+  {type:'bridge',name:'Timber Bridge',description:'A hand-built footbridge crosses a shallow woodland hollow.'}
+];
+const generatedLandmarkRegions=['Fernwhisper','Moonlit','Sunmeadow','Brambledeep','Frostfall','Copperleaf','Rainstone','Starlark','Silverpine'];
+generatedLandmarkRegions.forEach((region,ring)=>{
+  generatedLandmarkTypes.forEach((landmark,sector)=>{
+    const angle=sector*Math.PI*2/generatedLandmarkTypes.length+ring*.13;
+    const radius=185+ring*52;
+    const suffix=landmark.name.toLowerCase().replace(/ /g,'-');
+    GAME_CONFIG.landmarks.push({
+      id:`${region.toLowerCase()}-${suffix}`,
+      name:`${region} ${landmark.name}`,
+      type:landmark.type,
+      x:Math.round(Math.cos(angle)*radius),
+      z:Math.round(Math.sin(angle)*radius),
+      description:landmark.description
+    });
+  });
+});
+const WILDLIFE_SPECIES=[
+  {key:'deer',icon:'🦌',name:'White-tailed Deer',note:'A cautious browser of the forest edge.'},
+  {key:'rabbit',icon:'🐇',name:'Cottontail Rabbit',note:'A quick-footed visitor to grassy clearings.'},
+  {key:'bird',icon:'🐦',name:'Songbird',note:'A bright-winged traveler over the trails.'},
+  {key:'fox',icon:'🦊',name:'Red Fox',note:'A quiet hunter with a russet coat.'},
+  {key:'squirrel',icon:'🐿️',name:'Red Squirrel',note:'A nimble climber among the trees.'},
+  {key:'butterfly',icon:'🦋',name:'Meadow Butterfly',note:'A sun-loving pollinator of wildflowers.'},
+  {key:'elk',icon:'🦌',name:'Forest Elk',note:'A broad-antlered grazer of remote woods.'},
+  {key:'owl',icon:'🦉',name:'Great Horned Owl',note:'A patient night hunter with silent wings.'},
+  {key:'raccoon',icon:'🦝',name:'River Raccoon',note:'A masked forager that wanders after dusk.'},
+  {key:'otter',icon:'🦦',name:'Silverrun Otter',note:'A sleek fisher that follows the riverbanks.'},
+  {key:'frog',icon:'🐸',name:'Mossback Frog',note:'A small green amphibian found in damp meadows.'},
+  {key:'firefly',icon:'✨',name:'Lantern Firefly',note:'A tiny beacon drifting through the evening.'},
+  {key:'turtle',icon:'🐢',name:'Moss-Shell Turtle',note:'A slow-moving forest turtle with a green shell.'}
+];
 try {
   const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
   startGame(THREE);
@@ -371,6 +477,7 @@ function startGame(THREE) {
   const villageRecords=new Map();
   const bossesDefeated=new Set(Array.isArray(savedState&&savedState.bossesDefeated)?savedState.bossesDefeated.filter(id=>validBossIds.has(id)):[]);
   const caveRelicsFound=new Set(Array.isArray(savedState&&savedState.caveRelicsFound)?savedState.caveRelicsFound.filter(id=>validCaveIds.has(id)):[]);
+  const caveEchoesFound=new Set(Array.isArray(savedState&&savedState.caveEchoesFound)?savedState.caveEchoesFound.filter(id=>validCaveIds.has(id)):[]);
   let prestigeLevel=savedState&&Number.isInteger(savedState.prestigeLevel)?Math.max(0,savedState.prestigeLevel):0;
   let waypointId=savedState&&validWaypointIds.has(savedState.waypointId)?savedState.waypointId:null;
   const CABIN_THEMES={
@@ -481,17 +588,17 @@ function startGame(THREE) {
     geo.setIndex(indices);geo.computeVertexNormals();
     const riverMat=mat(0x328c98,.3,{transparent:true,opacity:.94,side:THREE.DoubleSide});
     const river=new THREE.Mesh(geo,riverMat);scene.add(river);
-    const riverBody={name:'Silverrun River',shape:'river',curve,width,points:curve.getPoints(90),glints:[]};
+    const riverBody={name:'Silverrun River',shape:'river',curve,width,points:curve.getPoints(90),glints:[],meshes:[river]};
     for(let i=0;i<11;i++){
       const point=curve.getPoint((i+1)/12),glint=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.07),i%2?sunReflectionMaterial:moonReflectionMaterial);
-      glint.rotation.x=-Math.PI/2;glint.position.set(point.x,-.022,point.z);scene.add(glint);riverBody.glints.push(glint);
+      glint.rotation.x=-Math.PI/2;glint.position.set(point.x,-.022,point.z);scene.add(glint);riverBody.glints.push(glint);riverBody.meshes.push(glint);
     }
     const riverCenter=curve.getPoint(.5);riverBody.x=riverCenter.x;riverBody.z=riverCenter.z;
     waterBodies.push(riverBody);
   }
   makeRiver([[-145,-92],[-112,-67],[-95,-30],[-106,8],[-82,43],[-45,62]],8);
   GAME_CONFIG.caves.forEach(cave=>{
-    const body=makeWater(cave.waterX,cave.waterZ,8,5.5,`${cave.name} Underground Lake`,false);
+    const body=makeWater(cave.waterX,cave.waterZ,cave.poolRx,cave.poolRz,`${cave.name} Underground Lake`,false);
     body.caveId=cave.id;body.bossId=cave.bossId;
   });
 
@@ -522,6 +629,29 @@ function startGame(THREE) {
   const marketTrailPoints=[
     [GAME_CONFIG.home.x,GAME_CONFIG.home.z-5],[18,-10],[-28,-10],[-30,-20],[marketX,shopConfig.z]
   ];
+  const placedLandmarks=GAME_CONFIG.landmarks.slice(0,9);
+  GAME_CONFIG.landmarks.slice(9).forEach(site=>{
+    const baseRadius=Math.hypot(site.x,site.z),baseAngle=Math.atan2(site.z,site.x);
+    let placed=false;
+    for(let attempt=0;attempt<360;attempt++){
+      const angle=baseAngle+(attempt%24)*Math.PI/12;
+      const radius=baseRadius+Math.floor(attempt/24)*9;
+      const x=Math.round(Math.cos(angle)*radius),z=Math.round(Math.sin(angle)*radius);
+      const nearTrail=marketTrailPoints.slice(0,-1).some((point,index)=>{
+        const [ax,az]=point,[bx,bz]=marketTrailPoints[index+1],dx=bx-ax,dz=bz-az;
+        const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz),0,1);
+        return Math.hypot(x-(ax+t*dx),z-(az+t*dz))<14;
+      });
+      if(waterIntersectsEllipse(x,z,7,7)||nearTrail||
+         Math.hypot(x-GAME_CONFIG.home.x,z-GAME_CONFIG.home.z)<28||
+         Math.hypot(x-shopConfig.x,z-shopConfig.z)<28||
+         Math.hypot(x-shopConfig.superX,z-shopConfig.superZ)<28||
+         Math.hypot(x-marketX,z-shopConfig.z)<32||
+         placedLandmarks.some(other=>Math.hypot(x-other.x,z-other.z)<24))continue;
+      site.x=x;site.z=z;placedLandmarks.push(site);placed=true;break;
+    }
+    if(!placed)throw new Error(`Could not place landmark ${site.id} safely`);
+  });
   function isGrassLocationClear(x,z,radius=0){
     if(waterBodies.some(body=>inWater(x,z,body)))return false;
     for(let i=0;i<8;i++){
@@ -644,25 +774,97 @@ function startGame(THREE) {
     predators.push(actor);if(chunk)chunk.predators.push(actor);
   }
   function animal(type,x,z,chunk=null) {
-    const deer=type==='deer',bird=type==='bird',butterfly=type==='butterfly',fox=type==='fox',squirrel=type==='squirrel',g=new THREE.Group();
-    const fur=mat(deer?0x98643d:bird?0x4d6d55:butterfly?0xf0c66c:fox?0xb9653e:squirrel?0x98724e:0xc5bba5),uniqueMaterials=[fur];
-    const body=new THREE.Mesh(new THREE.BoxGeometry(deer?1.25:bird||butterfly?.38:fox?.78:squirrel?.38:.55,deer?.62:bird||butterfly?.12:fox?.48:squirrel?.3:.35,deer?.48:bird||butterfly?.16:fox?.4:squirrel?.28:.4),fur);
-    body.position.y=deer?1.05:bird?.7:butterfly?.04:fox?.72:squirrel?.48:.42;g.add(body);
+    const elk=type==='elk',deer=type==='deer'||elk,owl=type==='owl',bird=type==='bird'||owl;
+    const butterfly=type==='butterfly',firefly=type==='firefly',fox=type==='fox',raccoon=type==='raccoon';
+    const squirrel=type==='squirrel',frog=type==='frog',turtle=type==='turtle',otter=type==='otter';
+    const flying=bird||butterfly||firefly,nocturnal=owl||raccoon||firefly,g=new THREE.Group();
+    const furColor=deer?(elk?0x806344:0x98643d):bird?(owl?0x75624b:0x4d6d55):
+      butterfly?0xf0c66c:firefly?0xb3a850:fox?0xb9653e:raccoon?0x74746b:
+      squirrel?0x98724e:frog?0x719b52:turtle?0x587a4a:otter?0x795b43:0xc5bba5;
+    const fur=mat(furColor,firefly?.35:1,firefly?{emissive:0x63752b,emissiveIntensity:.42}:{}),uniqueMaterials=[fur];
+    const bodyWidth=deer?(elk?1.55:1.25):bird||butterfly||firefly?.38:fox||raccoon||otter?.78:squirrel||frog?.42:turtle?.56:.55;
+    const bodyHeight=deer?.62:bird||butterfly||firefly?.16:fox||raccoon?.48:otter?.38:squirrel||frog?.34:turtle?.4:.35;
+    const bodyDepth=deer?.48:bird||butterfly||firefly?.22:fox||raccoon||otter?.6:squirrel?.28:frog||turtle?.44:.4;
+    const body=new THREE.Mesh(new THREE.BoxGeometry(bodyWidth,bodyHeight,bodyDepth),fur);
+    body.position.y=deer?1.05:bird?.7:butterfly||firefly?.04:fox||raccoon?.72:otter?.55:squirrel?.48:frog?.32:turtle?.4:.42;g.add(body);
     if(butterfly){
       for(const side of [-1,1]){
         const wing=new THREE.Mesh(new THREE.BoxGeometry(.38,.035,.28),mat(side===1?0xe99dca:0x84cfd1,.65,{transparent:true,opacity:.88}));
         wing.position.set(side*.23,.08,0);wing.rotation.y=side*.22;g.add(wing);uniqueMaterials.push(wing.material);
       }
+    }else if(firefly){
+      for(const side of [-1,1]){
+        const wing=new THREE.Mesh(new THREE.BoxGeometry(.26,.025,.18),mat(0xb9c88b,.65,{transparent:true,opacity:.55}));
+        wing.position.set(side*.2,.12,0);wing.rotation.y=side*.28;g.add(wing);uniqueMaterials.push(wing.material);
+      }
+      const glow=new THREE.Mesh(new THREE.SphereGeometry(.11,6,5),new THREE.MeshBasicMaterial({color:0xd9ee81}));
+      glow.position.set(0,.01,-.02);g.add(glow);uniqueMaterials.push(glow.material);
     }
     const head=new THREE.Mesh(new THREE.BoxGeometry(.3,.32,.3),fur);
-    head.position.set(0,deer?1.45:bird?.76:butterfly?.04:fox?.98:squirrel?.68:.57,bird||butterfly?-.28:-.34);g.add(head);
+    head.position.set(0,deer?1.45:bird?.76:butterfly||firefly?.04:fox||raccoon?.98:otter?.71:squirrel?.68:frog?.47:turtle?.56:.57,bird||butterfly||firefly?-.28:-.34);g.add(head);
     if(bird){
       for(const side of [-1,1]){const wing=new THREE.Mesh(new THREE.BoxGeometry(.42,.07,.2),fur);wing.position.set(side*.24,.72,0);g.add(wing)}
-    }else if(!butterfly)for(let j=0;j<4;j++){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,deer?.65:fox?.42:squirrel?.24:.28,.12),mats.trunk);leg.position.set((j%2?1:-1)*(deer?.37:fox?.25:squirrel?.17:.16),deer?.43:fox?.3:squirrel?.19:.2,j<2?-.14:.14);g.add(leg)}
-    if(deer)for(const side of [-1,1]){const antMaterial=mat(0xe3cc91),ant=new THREE.Mesh(new THREE.BoxGeometry(.06,.48,.06),antMaterial);uniqueMaterials.push(antMaterial);ant.position.set(side*.17,1.8,-.34);g.add(ant)}
-    const flying=bird||butterfly;
-    g.position.set(x,flying?rand(.7,1.8):0,z);scene.add(g);
-    const actor={g,type,x,z,targetX:x,targetZ:z,turnTimer:rand(1,5),phase:rand(0,8),speed:rand(.45,1.1),height:g.position.y,chunk,uniqueMaterials};
+      if(owl){
+        const eyeMat=mat(0xe4bd59,.4,{emissive:0x6e4815,emissiveIntensity:.25}),pupil=mat(0x191913);
+        uniqueMaterials.push(eyeMat,pupil);
+        for(const side of [-1,1]){
+          const eye=new THREE.Mesh(new THREE.SphereGeometry(.105,7,5),eyeMat),center=new THREE.Mesh(new THREE.SphereGeometry(.045,6,4),pupil);
+          eye.position.set(side*.105,.78,-.44);center.position.set(side*.105,.78,-.52);g.add(eye,center);
+          const tuft=new THREE.Mesh(new THREE.ConeGeometry(.1,.26,4),fur);tuft.position.set(side*.16,1.02,-.26);g.add(tuft);
+        }
+      }else{
+        const beak=new THREE.Mesh(new THREE.ConeGeometry(.08,.2,4),mat(0xd0a75c));
+        beak.rotation.x=-Math.PI/2;beak.position.set(0,.72,-.49);g.add(beak);uniqueMaterials.push(beak.material);
+      }
+    }else if(!butterfly&&!firefly){
+      for(let j=0;j<4;j++){
+        const legHeight=deer?(elk?.8:.65):frog?.34:fox||raccoon?.42:squirrel?.24:turtle?.22:otter?.28:.28;
+        const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,legHeight,.12),fur);
+        leg.position.set((j%2?1:-1)*(deer?(elk?.46:.37):fox||raccoon||otter?.25:squirrel||frog?.17:.16),deer?.43:frog?.2:fox||raccoon?.3:squirrel?.19:.2,j<2?-.14:.14);g.add(leg);
+      }
+    }
+    if(deer){
+      const antMaterial=mat(0xe3cc91);uniqueMaterials.push(antMaterial);
+      for(const side of [-1,1]){
+        const ant=new THREE.Mesh(new THREE.CylinderGeometry(.035,.07,elk?.8:.48,4),antMaterial);
+        ant.position.set(side*.17,elk?1.93:1.8,-.34);g.add(ant);
+        if(elk)for(let tine=0;tine<2;tine++){
+          const branch=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,.36,4),antMaterial);
+          branch.position.set(side*(.21+tine*.1),2.02+tine*.16,-.34);branch.rotation.z=side*.45;g.add(branch);
+        }
+      }
+    }
+    if(frog){
+      const eyeMaterial=mat(0xe8d67c);
+      for(const side of [-1,1]){
+        const eye=new THREE.Mesh(new THREE.SphereGeometry(.105,6,5),eyeMaterial);
+        eye.position.set(side*.13,.54,-.48);g.add(eye);
+      }
+      uniqueMaterials.push(eyeMaterial);
+    }
+    if(turtle){
+      const shellMaterial=mat(0x43583a);
+      const shell=new THREE.Mesh(new THREE.SphereGeometry(.37,7,5),shellMaterial);
+      shell.scale.set(1,.72,1.15);shell.position.set(0,.64,.04);g.add(shell);uniqueMaterials.push(shellMaterial);
+    }
+    if(raccoon){
+      const tail=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,.7,6),fur);
+      tail.rotation.x=Math.PI/2;tail.position.set(0,.62,.48);g.add(tail);
+      const stripeMaterial=mat(0x393a38);uniqueMaterials.push(stripeMaterial);
+      for(let i=0;i<3;i++){
+        const stripe=new THREE.Mesh(new THREE.CylinderGeometry(.145-i*.012,.16-i*.012,.1,6),stripeMaterial);
+        stripe.rotation.x=Math.PI/2;stripe.position.set(0,.62,.25+i*.17);g.add(stripe);
+      }
+      const mask=mat(0x343632);uniqueMaterials.push(mask);
+      const eyeMask=new THREE.Mesh(new THREE.BoxGeometry(.35,.11,.05),mask);eyeMask.position.set(0,.99,-.51);g.add(eyeMask);
+    }
+    if(fox||squirrel||otter){
+      const tail=new THREE.Mesh(new THREE.ConeGeometry(fox?.2:squirrel?.14:.13,.68,5),fur);
+      tail.rotation.x=Math.PI/2;tail.position.set(0,fox?.7:.5,.45);g.add(tail);
+    }
+    const height=flying?(owl?rand(2.2,3.8):butterfly?rand(.7,1.6):rand(.7,1.8)):0;
+    g.position.set(x,height,z);g.visible=false;scene.add(g);
+    const actor={g,type,x,z,targetX:x,targetZ:z,turnTimer:rand(1,5),phase:rand(0,8),speed:rand(.45,1.1),height,flying,nocturnal,collisionRadius:deer?.8:.45,chunk,uniqueMaterials};
     animals.push(actor);if(chunk)chunk.animals.push(actor);
   }
   function makeNpc(x,z,role='wanderer',chunk=null,name=''){
@@ -687,7 +889,7 @@ function startGame(THREE) {
   for(let i=0;i<GAME_CONFIG.world.animals;i++){
     let x=rand(-initialWorldRadius,initialWorldRadius),z=rand(-initialWorldRadius,initialWorldRadius),attempts=0;
     while((waterBodies.some(w=>inWater(x,z,w))||Math.hypot(x,z)<22)&&attempts++<12){x=rand(-initialWorldRadius,initialWorldRadius);z=rand(-initialWorldRadius,initialWorldRadius)}
-    animal(['deer','rabbit','bird','fox','squirrel','butterfly'][i%6],x,z);
+    animal(WILDLIFE_SPECIES[Math.floor(rand(0,WILDLIFE_SPECIES.length))].key,x,z);
   }
   const fishSwim=[],fishColors=GAME_CONFIG.fish.map(f=>f.color);
   for(const body of waterBodies){
@@ -902,7 +1104,7 @@ function startGame(THREE) {
       while((waterBodies.some(w=>inWater(x,z,w))||(village&&village.chunk===chunk&&Math.hypot(x-village.x,z-village.z)<14))&&attempt++<8){
         x=minX+6+rng()*(chunkSize-12);z=minZ+6+rng()*(chunkSize-12);
       }
-      if(!waterBodies.some(w=>inWater(x,z,w))&&(!village||village.chunk!==chunk||Math.hypot(x-village.x,z-village.z)>=14))animal(['deer','rabbit','bird','fox','squirrel','butterfly'][i%6],x,z,chunk);
+      if(!waterBodies.some(w=>inWater(x,z,w))&&(!village||village.chunk!==chunk||Math.hypot(x-village.x,z-village.z)>=14))animal(WILDLIFE_SPECIES[Math.floor(rng()*WILDLIFE_SPECIES.length)].key,x,z,chunk);
     }
     if(rng()<.24){
       let x=minX+7+rng()*(chunkSize-14),z=minZ+7+rng()*(chunkSize-14);
@@ -978,6 +1180,7 @@ function startGame(THREE) {
       if(Math.abs(chunk.cx-cx)>radius+1||Math.abs(chunk.cz-cz)>radius+1)unloadChunk(chunk);
     }
     ground.position.x=cx*chunkSize;ground.position.z=cz*chunkSize;
+    updateInteriorVisibility();
   }
   const savedInside=Boolean(savedState&&savedState.insideHouse);
   const savedCaveId=savedState&&validCaveIds.has(savedState.caveId)?savedState.caveId:null;
@@ -1102,6 +1305,56 @@ function startGame(THREE) {
       }
       addBox(group,darkStone,0,.08,-.2,2.4,.12,.25);
       landmarkColliders.push(addCollider(site.x-2.6,site.z,.5,'cave rock'),addCollider(site.x+2.6,site.z,.5,'cave rock'));
+    }else if(site.type==='cairn'){
+      const stones=[[0,-1.7],[-1.35,-1],[1.35,-1],[-1.65,.55],[1.65,.55],[-.9,1.55],[.9,1.55],[0,0]];
+      stones.forEach(([x,z],i)=>{
+        const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.48+(i%3)*.08,0),i%2?stone:darkStone);
+        rock.position.set(x,.26+(i===7?.42:0),z);rock.rotation.set(i*.17,i*.63,i*.11);group.add(rock);
+      });
+      addBox(group,mat(0xc8ae73),0,1.32,-.05,.16,.68,.16).rotation.z=.15;
+      landmarkColliders.push(addCollider(site.x,site.z,.75,'cairn'));
+    }else if(site.type==='shrine'){
+      const crystal=mat(0x9fe5c1,.3,{emissive:0x327f66,emissiveIntensity:.75});
+      addBox(group,darkStone,0,.25,0,2.8,.5,2);
+      for(const x of [-1,1]){
+        addBox(group,stone,x,1.2,-.55,.38,1.9,.45);
+        addBox(group,mat(0xc2aa72),x,2.2,-.55,.55,.18,.62);
+        landmarkColliders.push(addCollider(site.x+x,site.z-.55,.36,'shrine pillar'));
+      }
+      addBox(group,stone,0,2.35,-.55,2.6,.38,.55);
+      const relic=new THREE.Mesh(new THREE.OctahedronGeometry(.48,0),crystal);
+      relic.position.set(0,1.38,-.55);group.add(relic);site.animations=[{object:relic,axis:'y'}];
+      addBox(group,mat(0xd0bc83),0,.57,.45,.6,.16,.48);
+    }else if(site.type==='observatory'){
+      const bronze=mat(0x847047);
+      for(const x of [-1.25,1.25]){
+        addBox(group,wood,x,1.5,0,.2,3,.2);
+        addBox(group,wood,x,2.75,0,.35,.2,.35);
+        landmarkColliders.push(addCollider(site.x+x,site.z,.26,'observatory post'));
+      }
+      addBox(group,wood,0,2.95,0,3.3,.2,2.8);
+      addBox(group,canvas,0,3.2,0,3.5,.18,2.9);
+      const scope=new THREE.Group();
+      const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,1.5,7),bronze);
+      barrel.rotation.x=Math.PI/2;barrel.rotation.z=-.42;barrel.position.set(0,.35,-.35);scope.add(barrel);
+      const lens=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.08,7),mat(0xaad7da,.3,{emissive:0x28505b,emissiveIntensity:.4}));
+      lens.rotation.x=Math.PI/2;lens.position.set(0,.66,-.91);scope.add(lens);
+      scope.position.set(0,3.31,0);group.add(scope);site.animations=[{object:scope,axis:'y'}];
+      addBox(group,bronze,0,3.52,-1.05,1.5,.13,.13);
+    }else if(site.type==='bridge'){
+      const plank=mat(0x98704a),rail=mat(0x644b34);
+      for(let i=0;i<7;i++)addBox(group,plank,0,.42,-1.8+i*.6,3.2,.18,.52);
+      for(const x of [-1.45,1.45]){
+        for(const z of [-1.5,1.5]){
+          addBox(group,rail,x,.9,z,.14,1.1,.14);
+          const stoneFoot=new THREE.Mesh(new THREE.DodecahedronGeometry(.4,0),darkStone);
+          stoneFoot.position.set(x,.28,z);group.add(stoneFoot);
+          landmarkColliders.push(addCollider(site.x+x,site.z+z,.22,'bridge post'));
+        }
+        addBox(group,rail,x,1.3,0,.18,.18,3.2);
+      }
+      addBox(group,stone,0,.12,-2.05,3.8,.24,.42);
+      addBox(group,stone,0,.12,2.05,3.8,.24,.42);
     }else{
       const stones=[[0,-2.2],[-1.8,-1.2],[1.8,-1.2],[-2,1],[2,1],[0,2.1]];
       stones.forEach(([x,z],i)=>{
@@ -1134,52 +1387,83 @@ function startGame(THREE) {
       cache.visible=!claimedCaches.has(site.id);site.cacheVisual=cache;
       site.cacheAnchor={x:site.x+cacheOffset.x,z:site.z+cacheOffset.z};
     }
-    group.position.set(site.x,0,site.z);scene.add(group);site.group=group;
+    group.position.set(site.x,0,site.z);group.visible=false;scene.add(group);site.group=group;
   }
   landmarks.forEach(buildLandmark);
   const caveRooms=[];
   function buildCaveRoom(cave){
     const group=new THREE.Group(),stone=mat(0x46504c),darkStone=mat(0x303a37),floorMaterial=mat(0x37423e),crystal=mat(cave.id==='crystal-hollow'?0x71d2db:0x9b83d8,.45,{emissive:cave.id==='crystal-hollow'?0x144e54:0x392453,emissiveIntensity:.75});
+    group.visible=false;
     const floorMesh=new THREE.Mesh(new THREE.PlaneGeometry(28,20),floorMaterial);floorMesh.rotation.x=-Math.PI/2;floorMesh.position.y=-.12;group.add(floorMesh);
     addBox(group,stone,0,1.7,-9.6,28,3.5,.8);addBox(group,stone,-13.6,1.7,0,.8,3.5,20);addBox(group,stone,13.6,1.7,0,.8,3.5,20);
-    addBox(group,stone,0,1.7,9.6,10,3.5,.8);
+    addBox(group,stone,-8.4,1.7,9.6,11.2,3.5,.8);addBox(group,stone,8.4,1.7,9.6,11.2,3.5,.8);
+    addBox(group,darkStone,0,3.35,9.6,5.6,.5,.9);
     addBox(group,darkStone,0,3.65,0,28,.5,20);
     const ruggedMats=[stone,darkStone,mat(0x535b55),mat(0x3d4844)];
+    const rubble=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),mat(0xffffff),40),dummy=new THREE.Object3D();
+    let rubbleCount=0;
+    function addRubble(x,y,z,sx,sy,sz,rotation,color){
+      dummy.position.set(x,y,z);dummy.rotation.set(rotation[0],rotation[1],rotation[2]);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();
+      rubble.setMatrixAt(rubbleCount,dummy.matrix);rubble.setColorAt(rubbleCount,color);rubbleCount++;
+    }
     for(let i=0;i<20;i++){
       const side=i%4,offset=(Math.floor(i/4)-2)*5.5;
-      const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(1.35+(i%3)*.28,0),ruggedMats[i%ruggedMats.length]);
-      if(side===0)rock.position.set(offset,2.1,-9.15);
-      else if(side===1)rock.position.set(-13.1,2.05,offset*.72);
-      else if(side===2)rock.position.set(13.1,2.1,offset*.72);
-      else rock.position.set(offset*.52,2.1,9.15);
-      rock.rotation.set(i*.27,i*.73,i*.41);group.add(rock);
+      if(side===3&&Math.abs(offset*.52)<4.5)continue;
+      const x=side===0?offset:side===1?-13.1:side===2?13.1:offset*.52;
+      const z=side===0?-9.15:side===3?9.15:offset*.72;
+      const size=1.35+(i%3)*.28;
+      addRubble(x,side===1?2.05:2.1,z,size,size*.8,size*.72,[i*.27,i*.73,i*.41],ruggedMats[i%ruggedMats.length].color);
     }
-    for(let i=0;i<15;i++){
-      const x=-12+(i*7.7)%24,z=-8+((i*11)%16),height=.7+(i%4)*.36;
-      const tooth=new THREE.Mesh(new THREE.ConeGeometry(.28+(i%3)*.08,height,5),i%2?stone:darkStone);
-      tooth.position.set(x,3.38-height/2,z);tooth.rotation.z=(i%2?1:-1)*.12;group.add(tooth);
-      if(i%3===0){
-        const stalagmite=new THREE.Mesh(new THREE.ConeGeometry(.3,height*.82,5),i%2?darkStone:stone);
-        stalagmite.position.set(x+.8,height*.41,z+1.5);group.add(stalagmite);
-      }
-    }
-    for(let i=0;i<7;i++){
-      const shard=new THREE.Mesh(new THREE.ConeGeometry(.25+i%3*.08,1.1+i%2*.5,5),crystal);
-      shard.position.set(-10+i*3,.5+(i%2)*.1,-7+(i%3)*3);group.add(shard);
-      const small=new THREE.Mesh(new THREE.ConeGeometry(.16,rand(.45,.8),5),crystal);
-      small.position.set(shard.position.x+.35,.3,shard.position.z+.2);small.rotation.z=.24;group.add(small);
-    }
-    const cavePath=mat(0x777b70);
+    const floorRocks=[[-11,0],[-11,4],[-12,-8],[-6,5],[6,5],[11,4],[11,0],[10,-8]],cavePathColor=new THREE.Color(0x777b70);
+    floorRocks.forEach(([x,z],i)=>addRubble(x,.16,z,.42+(i%3)*.12,.2,.34,[.1,i*.7,.2],ruggedMats[i%ruggedMats.length].color));
     for(let i=0;i<9;i++){
-      const step=new THREE.Mesh(new THREE.DodecahedronGeometry(.42+(i%3)*.1,0),i%2?stone:cavePath);
-      step.position.set((i%3-1)*.7,.02,8-i*1.6);step.scale.set(1.3,.22,.85);group.add(step);
+      const x=(i%3-1)*.7,z=8-i*1.6;
+      addRubble(x,.04,z,.55,.2,.42,[0,i*.3,0],i%2?stone.color:cavePathColor);
     }
-    const poolBank=new THREE.Mesh(new THREE.RingGeometry(5.3,6.1,32),cavePath);
-    poolBank.rotation.x=-Math.PI/2;poolBank.position.set(cave.waterX-cave.interiorX,-.08,cave.waterZ-cave.interiorZ);group.add(poolBank);
+    rubble.count=rubbleCount;rubble.instanceMatrix.needsUpdate=true;group.add(rubble);
+    const coneGeometry=new THREE.ConeGeometry(1,1,5),ceilingTeeth=[stone,darkStone].map(material=>new THREE.InstancedMesh(coneGeometry,material,20));
+    const floorTeeth=[stone,darkStone].map(material=>new THREE.InstancedMesh(coneGeometry,material,8)),toothCounts=[0,0],floorToothCounts=[0,0];
+    for(let i=0;i<16;i++){
+      const side=i%4,offset=(Math.floor(i/4)-1.5)*5.4;
+      const x=side<2?offset:side===2?-12.1:12.1,z=side===0?-8.5:side===1?8.5:offset;
+      if(side===1&&Math.abs(x)<4)continue;
+      const materialIndex=i%2,height=.8+(i%4)*.28,radius=.3+(i%3)*.055;
+      dummy.position.set(x,3.42-height/2,z);dummy.rotation.set(Math.PI,0,(i%2?1:-1)*.12);dummy.scale.set(radius,height,radius);dummy.updateMatrix();
+      ceilingTeeth[materialIndex].setMatrixAt(toothCounts[materialIndex]++,dummy.matrix);
+    }
+    const stalagmiteSites=[[-11.6,-1.5],[-11.6,4],[11.6,-1.5],[11.6,4],[-8,7.5],[8,7.5],[-8,-7.5],[8,-7.5]];
+    for(let i=0;i<stalagmiteSites.length;i++){
+      const [x,z]=stalagmiteSites[i];
+      const materialIndex=i%2,height=.55+(i%3)*.18,radius=.26+(i%2)*.05;
+      dummy.position.set(x,height*.42,z);dummy.rotation.set(0,0,(i%2?1:-1)*.08);dummy.scale.set(radius,height,radius);dummy.updateMatrix();
+      floorTeeth[materialIndex].setMatrixAt(floorToothCounts[materialIndex]++,dummy.matrix);
+    }
+    ceilingTeeth.forEach((mesh,index)=>{mesh.count=toothCounts[index];mesh.instanceMatrix.needsUpdate=true;group.add(mesh)});
+    floorTeeth.forEach((mesh,index)=>{mesh.count=floorToothCounts[index];mesh.instanceMatrix.needsUpdate=true;group.add(mesh)});
+    const crystals=new THREE.InstancedMesh(coneGeometry,crystal,14);
+    const crystalSites=[[-12,-8],[-12,-2],[-12,6],[-7,6],[1,-8],[11,-7],[11,5]];
+    for(let i=0;i<crystalSites.length;i++){
+      const [x,z]=crystalSites[i],height=1.1+(i%2)*.5,radius=.25+i%3*.08;
+      dummy.position.set(x,.34+height/2,z);dummy.rotation.set(0,i*.37,(i%2?1:-1)*.12);dummy.scale.set(radius,height,radius);dummy.updateMatrix();
+      crystals.setMatrixAt(i*2,dummy.matrix);
+      dummy.position.set(x+.35,.24+rand(.45,.8)/2,z+.2);dummy.rotation.set(0,i*.61,.24);dummy.scale.set(.16,.45+.35*rand(0,1),.16);dummy.updateMatrix();
+      crystals.setMatrixAt(i*2+1,dummy.matrix);
+    }
+    crystals.instanceMatrix.needsUpdate=true;group.add(crystals);
+    const echo=new THREE.Group(),echoBase=new THREE.Mesh(new THREE.DodecahedronGeometry(.55,0),darkStone);
+    echoBase.scale.y=.35;echoBase.position.y=.2;echo.add(echoBase);
+    for(let shard=0;shard<3;shard++){
+      const piece=new THREE.Mesh(new THREE.ConeGeometry(.18,1.05+(shard%2)*.25,5),crystal);
+      piece.position.set((shard-1)*.25,.84,0);piece.rotation.z=(shard-1)*.18;echo.add(piece);
+    }
+    echo.position.set(cave.echoX,.02,cave.echoZ);echo.visible=!caveEchoesFound.has(cave.id);group.add(echo);cave.echoVisual=echo;
+    const cavePath=mat(0x777b70),poolBank=new THREE.Mesh(new THREE.RingGeometry(5.3,6.1,32),cavePath);
+    poolBank.rotation.x=-Math.PI/2;poolBank.scale.set(cave.poolRx/5.7,cave.poolRz/5.7,1);
+    poolBank.position.set(cave.waterX-cave.interiorX,-.08,cave.waterZ-cave.interiorZ);group.add(poolBank);
     group.position.set(cave.interiorX,0,cave.interiorZ);scene.add(group);
     const light=new THREE.PointLight(cave.id==='crystal-hollow'?0x82e0ea:0xa99afa,2,24);
-    light.position.set(cave.interiorX,2.5,cave.interiorZ-1);scene.add(light);
-    caveRooms.push({id:cave.id,name:cave.name,x:cave.interiorX,z:cave.interiorZ,group,light});
+    light.position.set(cave.interiorX,2.5,cave.interiorZ-1);light.visible=false;scene.add(light);
+    caveRooms.push({id:cave.id,name:cave.name,x:cave.interiorX,z:cave.interiorZ,group,light,cave});
   }
   GAME_CONFIG.caves.forEach(buildCaveRoom);
   const cabinPalette=CABIN_THEMES[cabinTheme];
@@ -1419,64 +1703,68 @@ function startGame(THREE) {
   ];
 
   const insideX=interior.x,insideZ=interior.z;
+  const homeInteriorGroup=new THREE.Group();homeInteriorGroup.visible=false;scene.add(homeInteriorGroup);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,7),cabinMaterials.floor);
-  floor.rotation.x=-Math.PI/2;floor.position.set(insideX,-.12,insideZ);scene.add(floor);
+  floor.rotation.x=-Math.PI/2;floor.position.set(insideX,-.12,insideZ);homeInteriorGroup.add(floor);
   const ceiling=new THREE.Mesh(new THREE.PlaneGeometry(8,7),cabinMaterials.darkWood);
-  ceiling.rotation.x=Math.PI/2;ceiling.position.set(insideX,2.92,insideZ);scene.add(ceiling);
-  for(let beam=-1;beam<=1;beam++)addBox(scene,cabinMaterials.trim,insideX,2.78,insideZ+beam*2.15,8.1,.12,.16);
-  addBox(scene,cabinMaterials.insideWall,insideX-4.1,1.45,insideZ, .2,2.9,7.2);
-  addBox(scene,cabinMaterials.insideWall,insideX+4.1,1.45,insideZ, .2,2.9,7.2);
-  addBox(scene,cabinMaterials.insideWall,insideX,1.45,insideZ+3.55,8.4,2.9,.2);
-  addBox(scene,cabinMaterials.insideWall,insideX-2.8,1.45,insideZ-3.55,2.8,2.9,.2);
-  addBox(scene,cabinMaterials.insideWall,insideX+2.8,1.45,insideZ-3.55,2.8,2.9,.2);
-  addBox(scene,cabinMaterials.insideWall,insideX,2.7,insideZ-3.55,2.8,.4,.2);
+  ceiling.rotation.x=Math.PI/2;ceiling.position.set(insideX,2.92,insideZ);homeInteriorGroup.add(ceiling);
+  for(let beam=-1;beam<=1;beam++)addBox(homeInteriorGroup,cabinMaterials.trim,insideX,2.78,insideZ+beam*2.15,8.1,.12,.16);
+  addBox(homeInteriorGroup,cabinMaterials.insideWall,insideX-4.1,1.45,insideZ, .2,2.9,7.2);
+  addBox(homeInteriorGroup,cabinMaterials.insideWall,insideX+4.1,1.45,insideZ, .2,2.9,7.2);
+  addBox(homeInteriorGroup,cabinMaterials.insideWall,insideX,1.45,insideZ+3.55,8.4,2.9,.2);
+  addBox(homeInteriorGroup,cabinMaterials.insideWall,insideX-2.8,1.45,insideZ-3.55,2.8,2.9,.2);
+  addBox(homeInteriorGroup,cabinMaterials.insideWall,insideX+2.8,1.45,insideZ-3.55,2.8,2.9,.2);
+  addBox(homeInteriorGroup,cabinMaterials.insideWall,insideX,2.7,insideZ-3.55,2.8,.4,.2);
   for(const side of [-1,1]){
-    addBox(scene,cabinMaterials.trim,insideX+side*3.98,1.8,insideZ-1.15,.06,1.2,1.65);
-    addBox(scene,cabinMaterials.glass,insideX+side*3.94,1.8,insideZ-1.15,.04,.92,1.35);
+    addBox(homeInteriorGroup,cabinMaterials.trim,insideX+side*3.98,1.8,insideZ-1.15,.06,1.2,1.65);
+    addBox(homeInteriorGroup,cabinMaterials.glass,insideX+side*3.94,1.8,insideZ-1.15,.04,.92,1.35);
   }
   addCollider(insideX-4.1,insideZ,.55,'home wall');addCollider(insideX+4.1,insideZ,.55,'home wall');
   addCollider(insideX,insideZ+3.55,.55,'home wall');
   addCollider(insideX-2.8,insideZ-3.55,.55,'home wall');addCollider(insideX+2.8,insideZ-3.55,.55,'home wall');
-  addBox(scene,cabinMaterials.rug,insideX, -.035,insideZ+.5,3.3,.025,2.3);
+  addBox(homeInteriorGroup,cabinMaterials.rug,insideX, -.035,insideZ+.5,3.3,.025,2.3);
   // Bed, blanket, bedside chest and lantern.
-  addBox(scene,cabinMaterials.darkWood,insideX+2.6,.28,insideZ+1.65,2.1,.45,2.7);
-  addBox(scene,cabinMaterials.bedding,insideX+2.6,.56,insideZ+1.65,2, .22,2.55);
-  addBox(scene,cabinMaterials.blanket,insideX+2.6,.7,insideZ+2.35,2,.12,1.15);
-  addBox(scene,cabinMaterials.bedding,insideX+2.6,.71,insideZ+.82,1.6,.12,.55);
+  addBox(homeInteriorGroup,cabinMaterials.darkWood,insideX+2.6,.28,insideZ+1.65,2.1,.45,2.7);
+  addBox(homeInteriorGroup,cabinMaterials.bedding,insideX+2.6,.56,insideZ+1.65,2, .22,2.55);
+  addBox(homeInteriorGroup,cabinMaterials.blanket,insideX+2.6,.7,insideZ+2.35,2,.12,1.15);
+  addBox(homeInteriorGroup,cabinMaterials.bedding,insideX+2.6,.71,insideZ+.82,1.6,.12,.55);
   addCollider(insideX+2.6,insideZ+1.65,1.35,'bed');
-  addBox(scene,cabinMaterials.darkWood,insideX+1.1,.35,insideZ+.6,.75,.7,.75);
-  addBox(scene,cabinMaterials.trim,insideX+1.1,.75,insideZ+.6,.85,.1,.85);
-  const lantern=addBox(scene,cabinMaterials.fire,insideX+1.1,1.02,insideZ+.6,.18,.22,.18);
+  addBox(homeInteriorGroup,cabinMaterials.darkWood,insideX+1.4,.31,insideZ+.55,.58,.58,.58);
+  addBox(homeInteriorGroup,cabinMaterials.trim,insideX+1.4,.63,insideZ+.55,.66,.08,.66);
+  const lantern=addBox(homeInteriorGroup,cabinMaterials.fire,insideX+1.4,.84,insideZ+.55,.14,.16,.14);
   lantern.material=mat(0xffc56d,.3,{emissive:0x8e4910,emissiveIntensity:.8});
-  addCollider(insideX+1.1,insideZ+.6,.55,'bedside table');
-  // Table, chairs, shelf, books and warm little hearth.
-  addBox(scene,cabinMaterials.darkWood,insideX-2.1,.82,insideZ+1.75,2,.16,1.35);
-  for(const [dx,dz] of [[-.85,-.5],[.85,-.5],[-.85,.5],[.85,.5]])addBox(scene,cabinMaterials.darkWood,insideX-2.1+dx,.38,insideZ+1.75+dz,.12,.76,.12);
-  addCollider(insideX-2.1,insideZ+1.75,1.1,'table');
-  addBox(scene,cabinMaterials.darkWood,insideX-2.3,.38,insideZ+.2,.75,.72,.72);
-  addCollider(insideX-2.3,insideZ+.2,.65,'chair');
-  addBox(scene,cabinMaterials.stone,insideX-3.05,.8,insideZ-2.25,1.35,1.55,.55);
-  addBox(scene,cabinMaterials.metal,insideX-3.05,1.9,insideZ-2.25,1.15,.18,.45);
-  addBox(scene,cabinMaterials.fire,insideX-3.05,.45,insideZ-1.94,.45,.5,.08);
+  addCollider(insideX+1.4,insideZ+.55,.4,'bedside table');
+  // Reading shelf, books, hearth and an open walkway through the center of the cabin.
+  addBox(homeInteriorGroup,cabinMaterials.stone,insideX-3.05,.8,insideZ-2.25,1.35,1.55,.55);
+  addBox(homeInteriorGroup,cabinMaterials.metal,insideX-3.05,1.9,insideZ-2.25,1.15,.18,.45);
+  addBox(homeInteriorGroup,cabinMaterials.fire,insideX-3.05,.45,insideZ-1.94,.45,.5,.08);
   addCollider(insideX-3.05,insideZ-2.25,.95,'hearth');
-  const fireLight=new THREE.PointLight(0xff9a42,1.6,9);fireLight.position.set(insideX-3.05,1,insideZ-1.5);scene.add(fireLight);
-  addBox(scene,cabinMaterials.darkWood,insideX+3.45,1.35,insideZ-2.1,.55,2.4,1.15);
-  for(let shelf=0;shelf<3;shelf++)addBox(scene,cabinMaterials.trim,insideX+3.1, .7+shelf*.7,insideZ-2.1,.75,.09,1.2);
-  for(let book=0;book<6;book++)addBox(scene,mat([0x9d5147,0x597c68,0xceb06d][book%3]),insideX+3.18+(book%2)*.24,.98+Math.floor(book/2)*.7,insideZ-2.42,.16,.42,.12);
+  const fireLight=new THREE.PointLight(0xff9a42,1.6,9);fireLight.position.set(insideX-3.05,1,insideZ-1.5);homeInteriorGroup.add(fireLight);
+  addBox(homeInteriorGroup,cabinMaterials.darkWood,insideX+3.45,1.35,insideZ-2.1,.55,2.4,1.15);
+  for(let shelf=0;shelf<3;shelf++)addBox(homeInteriorGroup,cabinMaterials.trim,insideX+3.1, .7+shelf*.7,insideZ-2.1,.75,.09,1.2);
+  for(let book=0;book<6;book++)addBox(homeInteriorGroup,mat([0x9d5147,0x597c68,0xceb06d][book%3]),insideX+3.18+(book%2)*.24,.98+Math.floor(book/2)*.7,insideZ-2.42,.16,.42,.12);
   addCollider(insideX+3.45,insideZ-2.1,.85,'bookcase');
   const homeDoorInside={x:insideX,z:insideZ-2.6};
-  addBox(scene,cabinMaterials.darkWood,insideX,1.15,insideZ-3.42,1.25,2.25,.12);
-  addBox(scene,cabinMaterials.darkWood,insideX,2.05,insideZ+3.42,1.8,1.25,.1);
-  addBox(scene,mat(0x5c826b),insideX,2.05,insideZ+3.35,1.5,.95,.05);
-  addBox(scene,mat(0x557c9a),insideX,1.8,insideZ+3.31,1.5,.22,.04);
-  const homeLight=new THREE.PointLight(0xffd69a,1.1,13);homeLight.position.set(insideX,2.65,insideZ);scene.add(homeLight);
+  addBox(homeInteriorGroup,cabinMaterials.darkWood,insideX,1.15,insideZ-3.42,1.25,2.25,.12);
+  addBox(homeInteriorGroup,cabinMaterials.darkWood,insideX,2.05,insideZ+3.42,1.8,1.25,.1);
+  addBox(homeInteriorGroup,mat(0x5c826b),insideX,2.05,insideZ+3.35,1.5,.95,.05);
+  addBox(homeInteriorGroup,mat(0x557c9a),insideX,1.8,insideZ+3.31,1.5,.22,.04);
+  const homeLight=new THREE.PointLight(0xffdfae,1.9,16);homeLight.position.set(insideX,2.55,insideZ);homeInteriorGroup.add(homeLight);
   const trophyDisplay=new THREE.Group();
   addBox(trophyDisplay,cabinMaterials.darkWood,0,0,0,2.6,.95,.18);
   const trophyBody=new THREE.Mesh(new THREE.BoxGeometry(1.05,.28,.16),mat(0xb8d0c8));
   const trophyTail=new THREE.Mesh(new THREE.ConeGeometry(.2,.34,4),mat(0xb8d0c8));
   trophyTail.rotation.z=Math.PI/2;trophyTail.position.set(-.65,.02,-.02);
   trophyBody.position.set(0,.02,-.12);trophyDisplay.add(trophyBody,trophyTail);
-  trophyDisplay.position.set(insideX,2.12,insideZ+3.4);scene.add(trophyDisplay);
+  trophyDisplay.position.set(insideX,2.12,insideZ+3.4);homeInteriorGroup.add(trophyDisplay);
+  const homeFieldDesk={x:insideX,z:insideZ+2.45};
+  addBox(homeInteriorGroup,cabinMaterials.darkWood,homeFieldDesk.x,.72,homeFieldDesk.z,1.8,.16,1.12);
+  for(const dx of [-.72,.72])for(const dz of [-.4,.4])addBox(homeInteriorGroup,cabinMaterials.darkWood,homeFieldDesk.x+dx,.36,homeFieldDesk.z+dz,.12,.72,.12);
+  addBox(homeInteriorGroup,mat(0xd7c89e),homeFieldDesk.x-.35,.815,homeFieldDesk.z-.12,.62,.025,.42);
+  addBox(homeInteriorGroup,mat(0x566d78),homeFieldDesk.x+.38,.84,homeFieldDesk.z+.05,.22,.08,.22);
+  const routeBoard=makeSign(homeInteriorGroup,insideX-3.98,2.03,insideZ+1.45,2.35,1.15,'RANGER ROUTES','LAKE · CAVES · TRAILS','#423a30','#e6ce9a');
+  routeBoard.rotation.y=Math.PI/2;
+  addCollider(homeFieldDesk.x,homeFieldDesk.z,.85,'field desk');
   function updateTrophyDisplay(){
     const active=cabinUpgrades.trophyWall&&Boolean(trophyFish);
     trophyDisplay.visible=active;
@@ -1504,13 +1792,53 @@ function startGame(THREE) {
   const reelHandle=new THREE.Group();
   addBox(reelHandle,reelMat,.16,0,0,.24,.055,.055);addBox(reelHandle,handMat,.28,.08,0,.1,.1,.1);
   reelHandle.position.set(.48,-.78,-1.2);rod.add(reelHandle);
-  camera.add(rod);scene.add(camera);
+  const heldSupply=new THREE.Group(),heldModels={};
+  addBox(heldSupply,sleeveMat,.45,-.82,-.92,.2,.4,.22);
+  addBox(heldSupply,handMat,.48,-1.01,-1.08,.22,.18,.2);
+  const woodModel=new THREE.Group(),woodMaterial=mat(0x986c42),woodEnd=mat(0xd0a76e);
+  for(let i=0;i<2;i++){
+    const log=new THREE.Mesh(new THREE.CylinderGeometry(.085,.095,.62,6),woodMaterial);
+    log.rotation.z=Math.PI/2;log.rotation.y=i*.16;log.position.set(0,i*.105,-.01);woodModel.add(log);
+    for(const side of [-1,1]){
+      const end=new THREE.Mesh(new THREE.CircleGeometry(.084,6),woodEnd);
+      end.position.set(side*.31,i*.105,-.01);end.rotation.y=side*Math.PI/2;woodModel.add(end);
+    }
+  }
+  woodModel.position.set(.49,-.91,-1.34);heldSupply.add(woodModel);heldModels.wood=woodModel;
+  const berriesModel=new THREE.Group(),berryMat=mat(0x678bd3,.35,{emissive:0x172b5d,emissiveIntensity:.18}),leafMat=mat(0x557848);
+  [[-.1,0,0],[.04,.04,.05],[.13,-.02,-.02]].forEach(([x,y,z])=>{
+    const berry=new THREE.Mesh(new THREE.SphereGeometry(.09,7,5),berryMat);berry.position.set(x,y,z);berriesModel.add(berry);
+  });
+  const berryLeaf=new THREE.Mesh(new THREE.ConeGeometry(.12,.16,4),leafMat);berryLeaf.position.set(0,.1,0);berriesModel.add(berryLeaf);
+  berriesModel.position.set(.49,-.89,-1.32);heldSupply.add(berriesModel);heldModels.berries=berriesModel;
+  const mushroomModel=new THREE.Group(),stemMat=mat(0xe4d6b3),capMat=mat(0xb76754);
+  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.045,.065,.22,6),stemMat);stem.position.y=-.04;mushroomModel.add(stem);
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(.15,7,5),capMat);cap.scale.y=.5;cap.position.y=.08;mushroomModel.add(cap);
+  mushroomModel.position.set(.49,-.89,-1.32);heldSupply.add(mushroomModel);heldModels.mushrooms=mushroomModel;
+  const baitModel=new THREE.Group(),wormCurve=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-.2,-.05,0),new THREE.Vector3(-.1,.07,0),new THREE.Vector3(0,-.05,0),
+    new THREE.Vector3(.1,.07,0),new THREE.Vector3(.2,-.02,0)
+  ]);
+  const worm=new THREE.Mesh(new THREE.TubeGeometry(wormCurve,12,.035,5,false),mat(0xc87768));
+  baitModel.add(worm);baitModel.position.set(.49,-.89,-1.32);heldSupply.add(baitModel);heldModels.bait=baitModel;
+  heldSupply.visible=false;camera.add(rod,heldSupply);scene.add(camera);
   const playerLantern=new THREE.PointLight(0xffc56d,.75,9);playerLantern.position.set(.2,.2,-.25);playerLantern.visible=false;camera.add(playerLantern);
   const bobber=new THREE.Group(),bobTop=new THREE.Mesh(new THREE.SphereGeometry(.15,6,4),mat(0xff765d)),bobBottom=new THREE.Mesh(new THREE.SphereGeometry(.11,6,4),mat(0xf7edc9));
   bobTop.position.y=.12;bobBottom.position.y=-.06;bobber.add(bobTop,bobBottom);
   const splash=new THREE.Mesh(new THREE.TorusGeometry(.24,.025,4,12),mat(0xb9eff0,.35,{transparent:true,opacity:.75}));
   splash.rotation.x=-Math.PI/2;splash.position.y=-.14;splash.visible=false;bobber.add(splash);
   scene.add(bobber);bobber.visible=false;
+  const rippleGeometry=new THREE.TorusGeometry(.24,.018,4,16),landingRipples=Array.from({length:3},()=>{
+    const ring=new THREE.Mesh(rippleGeometry,new THREE.MeshBasicMaterial({color:0xb9eff0,transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide}));
+    ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);return ring;
+  }),rippleAges=new Float32Array(landingRipples.length).fill(Infinity);
+  function startLandingRipples(position){
+    playSfx('splash');
+    landingRipples.forEach((ring,index)=>{
+      ring.position.set(position.x,-.02,position.z);ring.scale.setScalar(.35);
+      ring.material.opacity=.75;ring.visible=true;rippleAges[index]=-index*.13;
+    });
+  }
   const caughtFishModel=new THREE.Group(),caughtFishMaterial=mat(0xb8d0c8);
   addBox(caughtFishModel,caughtFishMaterial,0,0,0,1.12,.34,.28);
   const caughtFishTail=new THREE.Mesh(new THREE.ConeGeometry(.22,.42,4),caughtFishMaterial);
@@ -1527,6 +1855,19 @@ function startGame(THREE) {
     insideHouse:savedInside&&!savedCaveId,inCave:Boolean(savedCaveId),caveId:savedCaveId,
     outsideReturn:savedState&&savedState.outsideReturn&&Number.isFinite(savedState.outsideReturn.x)&&Number.isFinite(savedState.outsideReturn.z)?savedState.outsideReturn:null
   };
+  function updateInteriorVisibility(){
+    const worldVisible=!playerState.insideHouse&&!playerState.inCave;
+    homeInteriorGroup.visible=playerState.insideHouse;
+    caveRooms.forEach(room=>{
+      const visible=playerState.inCave&&room.id===playerState.caveId;
+      room.group.visible=visible;room.light.visible=visible;
+    });
+    waterBodies.forEach(body=>{
+      const visible=body.caveId?playerState.inCave&&body.caveId===playerState.caveId:worldVisible;
+      body.meshes.forEach(mesh=>{mesh.visible=visible});
+    });
+  }
+  updateInteriorVisibility();
   updateChunks();
   let dragPointer=null;
   let money=Number.isFinite(savedMoney)?Math.max(0,savedMoney):0;
@@ -1569,6 +1910,8 @@ function startGame(THREE) {
   let baitArmedKey=savedState&&typeof savedState.baitArmedKey==='string'&&inventory[savedState.baitArmedKey]>0?savedState.baitArmedKey:(savedState&&savedState.baitArmed&&inventory.bait>0?'bait':null);
   let activeSlot=savedState&&Number.isInteger(savedState.activeSlot)?clamp(savedState.activeSlot,0,4):0;
   if(!fishCaught)fishCaught=inventory.fish.length;
+  let skillPointCatchProgress=savedState&&Number.isInteger(savedState.skillPointCatchProgress)
+    ?clamp(savedState.skillPointCatchProgress,0,9):fishCaught%10;
   const species=GAME_CONFIG.fish;
   const DAILY_CONTRACTS=[
     {id:'angler',title:'Steady Angler',goal:2,reward:90,description:'Catch any 2 fish today.'},
@@ -1579,6 +1922,8 @@ function startGame(THREE) {
   let contractProgress=savedState&&Number.isInteger(savedState.contractProgress)?Math.max(0,savedState.contractProgress):0;
   let contractCompleted=Boolean(savedState&&savedState.contractCompleted);
   const knownFish=new Set(Array.isArray(savedState&&savedState.knownFish)?savedState.knownFish.filter(name=>species.some(fish=>fish.name===name)):[]);
+  const wildlifeSeen=new Set(Array.isArray(savedState&&savedState.wildlifeSeen)
+    ?savedState.wildlifeSeen.filter(key=>WILDLIFE_SPECIES.some(item=>item.key===key)):[]);
   const storyChapters=[
     {title:'The Ranger’s Field Note',narrative:'A water-stained note from Ranger Mira Vale describes two underground lakes missing from every survey map. Something below them follows a fishing line.',objective:'Recover the ranger’s field note at the Old Ranger Camp.',clue:'Old Ranger Camp · x 56, z -76. Open its supply cache.',complete:()=>claimedCaches.has('ranger-camp'),reward:{coins:65,items:{bait:3}}},
     {title:'A Trail Reawakened',narrative:'A village keeper recognizes Mira’s trail mark. The old route once connected every settlement before the forest swallowed it.',objective:'Find a village and open its one-time treasure chest.',clue:'Explore beyond the home valley; village locations are marked on your map.',complete:()=>claimedVillageTreasures.size>0,reward:{coins:85,items:{trailRation:2}}},
@@ -1594,7 +1939,99 @@ function startGame(THREE) {
   gameSettings.sensitivity=clamp(Number(gameSettings.sensitivity)||1,.5,2);
   gameSettings.uiScale=clamp(Number(gameSettings.uiScale)||1,.8,1.25);
   gameSettings.reducedMotion=Boolean(gameSettings.reducedMotion);
-  let audioContext=null;
+  let audioContext=null,audioMasterGain=null,ambientNoiseBuffer=null,lastReelSoundAt=0,audioWarningShown=false;
+  const soundCues={
+    ui:{notes:[{hz:660,delay:0},{hz:880,delay:.035}],duration:.09,volume:.012},
+    notice:{notes:[{hz:523,delay:0},{hz:659,delay:.065}],duration:.16,volume:.016},
+    confirm:{notes:[{hz:523,delay:0},{hz:784,delay:.07}],duration:.2,volume:.026},
+    error:{notes:[{hz:247,delay:0},{hz:196,delay:.07}],duration:.18,volume:.022},
+    cast:{notes:[{hz:392,delay:0},{hz:523,delay:.07},{hz:659,delay:.14}],duration:.23,volume:.024},
+    hook:{notes:[{hz:880,delay:0},{hz:659,delay:.06}],duration:.16,volume:.025},
+    reel:{notes:[{hz:480,delay:0}],duration:.055,volume:.012},
+    catch:{notes:[{hz:523,delay:0},{hz:659,delay:.065},{hz:784,delay:.13},{hz:1047,delay:.195}],duration:.31,volume:.028},
+    reward:{notes:[{hz:587,delay:0},{hz:784,delay:.07},{hz:988,delay:.14}],duration:.24,volume:.023},
+    gather:{notes:[{hz:392,delay:0},{hz:523,delay:.07}],duration:.17,volume:.018},
+    door:{notes:[{hz:330,delay:0},{hz:440,delay:.1}],duration:.22,volume:.018},
+    step:{notes:[{hz:118,delay:0}],duration:.075,volume:.016,noise:.012,filter:260},
+    splash:{notes:[{hz:420,delay:0,endHz:230}],duration:.19,volume:.022,noise:.034,filter:1150},
+    jump:{notes:[{hz:294,delay:0,endHz:440}],duration:.16,volume:.018},
+    land:{notes:[{hz:150,delay:0,endHz:95}],duration:.1,volume:.016,noise:.012,filter:300},
+    danger:{notes:[{hz:311,delay:0},{hz:233,delay:.1}],duration:.25,volume:.025},
+    bird:{notes:[{hz:1175,delay:0},{hz:1568,delay:.11},{hz:1397,delay:.22}],duration:.31,volume:.013},
+    cricket:{notes:[{hz:2093,delay:0},{hz:1976,delay:.19},{hz:2093,delay:.38}],duration:.5,volume:.006}
+  };
+  function ensureAudio(){
+    const AudioEngine=window.AudioContext||window.webkitAudioContext;
+    if(!AudioEngine)return null;
+    if(!audioContext){
+      audioContext=new AudioEngine();
+      audioMasterGain=audioContext.createGain();audioMasterGain.gain.value=.5;audioMasterGain.connect(audioContext.destination);
+      const ambience=audioContext.createGain();ambience.gain.value=.34;ambience.connect(audioMasterGain);
+      ambientNoiseBuffer=audioContext.createBuffer(1,audioContext.sampleRate*3,audioContext.sampleRate);
+      const noise=ambientNoiseBuffer.getChannelData(0);
+      for(let i=0;i<noise.length;i++)noise[i]=(Math.random()*2-1)*.35;
+      const breeze=audioContext.createBufferSource(),filter=audioContext.createBiquadFilter(),breezeGain=audioContext.createGain();
+      breeze.buffer=ambientNoiseBuffer;breeze.loop=true;filter.type='lowpass';filter.frequency.value=480;
+      breezeGain.gain.value=.026;breeze.connect(filter);filter.connect(breezeGain);breezeGain.connect(ambience);breeze.start();
+      [[174.61,.004],[220,.003]].forEach(([frequency,volume])=>{
+        const tone=audioContext.createOscillator(),gain=audioContext.createGain();
+        tone.type='sine';tone.frequency.value=frequency;gain.gain.value=volume;
+        tone.connect(gain);gain.connect(ambience);tone.start();
+      });
+    }
+    if(audioContext.state==='suspended')audioContext.resume().catch(error=>{
+      if(!audioWarningShown){audioWarningShown=true;console.warn('Wildrun audio could not resume',error)}
+    });
+    return audioContext;
+  }
+  function playSfx(kind){
+    if(!gameSettings.sound)return;
+    try{
+      const context=ensureAudio();
+      if(!context)return;
+      if(kind==='reel'){
+        const now=context.currentTime;
+        if(now-lastReelSoundAt<.075)return;
+        lastReelSoundAt=now;
+      }
+      const cue=soundCues[kind]||soundCues.notice,now=context.currentTime;
+      cue.notes.forEach(note=>{
+        const oscillator=context.createOscillator(),gain=context.createGain();
+        oscillator.type=kind==='step'?'triangle':'sine';
+        oscillator.frequency.setValueAtTime(note.hz,now+note.delay);
+        if(note.endHz)oscillator.frequency.exponentialRampToValueAtTime(note.endHz,now+note.delay+cue.duration);
+        gain.gain.setValueAtTime(.0001,now+note.delay);
+        gain.gain.exponentialRampToValueAtTime(cue.volume,now+note.delay+.015);
+        gain.gain.exponentialRampToValueAtTime(.0001,now+note.delay+cue.duration);
+        oscillator.connect(gain);gain.connect(audioMasterGain);
+        oscillator.start(now+note.delay);oscillator.stop(now+note.delay+cue.duration+.02);
+      });
+      if(cue.noise&&ambientNoiseBuffer){
+        const source=context.createBufferSource(),filter=context.createBiquadFilter(),gain=context.createGain();
+        source.buffer=ambientNoiseBuffer;filter.type='lowpass';filter.frequency.value=cue.filter;
+        gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(cue.noise,now+.025);
+        gain.gain.exponentialRampToValueAtTime(.0001,now+cue.duration);
+        source.connect(filter);filter.connect(gain);gain.connect(audioMasterGain);source.start(now);source.stop(now+cue.duration+.02);
+      }
+    }catch(error){
+      if(!audioWarningShown){audioWarningShown=true;console.warn('Wildrun sound effect unavailable',error)}
+    }
+  }
+  function soundForNotice(text){
+    const message=text.toUpperCase();
+    if(/CAUGHT|CONTRACT COMPLETE|CHAPTER COMPLETE|PRESTIGE |TREASURE|CACHE OPENED|RELIC FOUND|GEODE RECOVERED|UPGRADED|CRAFTED|BOUGHT |SOLD /.test(message))return message.startsWith('CAUGHT')?'catch':'reward';
+    if(message.startsWith('CAST '))return 'cast';
+    if(message.includes('HOOKED')||message.includes('A FISH BIT')||message.startsWith('BOSS FISH'))return 'hook';
+    if(/WRONG MOVE|NOT ENOUGH|NO [A-Z]|COULD NOT|ONLY AVAILABLE|REST AT YOUR CABIN|WANDERED TOO FAR/.test(message))return 'error';
+    if(/PREDATOR HIT|DANGER|ESCAPED|BROKE THE LINE|THE FISH GOT AWAY/.test(message))return 'danger';
+    if(/GATHERED|HARVEST|CRAFTED|USED|READY · NEXT CAST/.test(message))return 'gather';
+    if(/DISCOVERED|RESONANT|ANCIENT RELIC|ENTERED |BACK IN|WELCOME HOME|SLEPT SAFELY/.test(message))return /DISCOVERED|RESONANT|ANCIENT RELIC/.test(message)?'reward':'door';
+    return 'notice';
+  }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(button&&!button.classList.contains('hot-slot'))playSfx('ui');
+  },true);
   const keys={};
   let touchMode=false;
   let touchRunning=false,touchCrouching=false,touchMovePointer=null,touchCastPointer=null,touchCastCharging=false;
@@ -1667,16 +2104,7 @@ function startGame(THREE) {
   });
   function notify(text){
     $('toast').textContent=text;$('toast').classList.add('show');toastTime=2.5;
-    if(!gameSettings.sound)return;
-    try{
-      const AudioEngine=window.AudioContext||window.webkitAudioContext;
-      if(!AudioEngine)return;
-      audioContext=audioContext||new AudioEngine();
-      const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
-      oscillator.type='square';oscillator.frequency.value=660;gain.gain.setValueAtTime(.035,audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.09);
-      oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start();oscillator.stop(audioContext.currentTime+.09);
-    }catch(error){console.warn('Wildrun sound effect unavailable',error)}
+    playSfx(soundForNotice(text));
   }
   function getDailyContract(){
     if(contractDay!==worldDay){contractDay=worldDay;contractProgress=0;contractCompleted=false}
@@ -1700,10 +2128,13 @@ function startGame(THREE) {
       ?`<div class="homecard"><b>📜 MAIN STORY · CHAPTER ${storyStep+1}/${storyChapters.length} · ${chapter.title}</b><p>${chapter.narrative}</p><p>${chapter.objective}</p><p>${chapter.clue}</p><div class="meter"><i style="width:${storyStep/storyChapters.length*100}%"></i></div></div>`
       :'<div class="homecard"><b>🏅 THE OLD TRAIL IS RESTORED</b><p>The ranger’s route is open again. Keep exploring, fishing, and helping the settlements.</p></div>';
     $('dailyContract').innerHTML=`<div class="homecard"><b>📌 ${contract.title} · Day ${worldDay+1}</b>${contract.description}<p>Progress: ${progress}/${contract.goal} · Reward: $${contract.reward} + 2 bait</p><div class="meter"><i style="width:${progress/contract.goal*100}%"></i></div><strong>${contractCompleted?'COMPLETE — REWARD PAID':'Contract reward is paid automatically when complete.'}</strong></div>`;
-    $('adventureProgress').innerHTML=`<div class="homecard"><b>🏕️ WILDERNESS CAMPAIGN · TIER ${homeTier}/5 · PRESTIGE ${prestigeLevel}</b>${landmarks.filter(site=>discoveredLandmarks.has(site.id)).length}/${landmarks.length} landmarks · ${discoveredVillageIds.size} villages discovered · ${claimedVillageTreasures.size} village treasures · ${claimedCaches.size}/${Object.keys(supplyCacheRewards).length} trail caches · ${caveRelicsFound.size}/${GAME_CONFIG.caves.length} cave relics · ${bossesDefeated.size}/${GAME_CONFIG.caves.length} bosses defeated<p>${GAME_CONFIG.caves.map(cave=>`${cave.name}: ${bossesDefeated.has(cave.bossId)?'BOSS DEFEATED':caveRelicsFound.has(cave.id)?'RELIC FOUND':'UNEXPLORED'}`).join(' · ')}</p></div>`;
+    $('adventureProgress').innerHTML=`<div class="homecard"><b>🏕️ WILDERNESS CAMPAIGN · TIER ${homeTier}/5 · PRESTIGE ${prestigeLevel}</b>${landmarks.filter(site=>discoveredLandmarks.has(site.id)).length}/${landmarks.length} landmarks · ${discoveredVillageIds.size} villages discovered · ${claimedVillageTreasures.size} village treasures · ${claimedCaches.size}/${Object.keys(supplyCacheRewards).length} trail caches · ${caveEchoesFound.size}/${GAME_CONFIG.caves.length} cave echoes · ${caveRelicsFound.size}/${GAME_CONFIG.caves.length} cave relics · ${bossesDefeated.size}/${GAME_CONFIG.caves.length} bosses defeated<p>${GAME_CONFIG.caves.map(cave=>`${cave.name}: ${bossesDefeated.has(cave.bossId)?'BOSS DEFEATED':caveRelicsFound.has(cave.id)?'RELIC FOUND':caveEchoesFound.has(cave.id)?'ECHO FOUND':'UNEXPLORED'}`).join(' · ')}</p></div>`;
     $('fishJournal').innerHTML=`<div class="homecard"><b>🐟 SPECIES RECORDED · ${knownFish.size}/${species.length}</b>Known catches fill in their habitat and seasonal notes.</div>`+species.map(fish=>knownFish.has(fish.name)
       ?`<div class="homecard"><b>${fish.icon} ${fish.name}</b>${fish.rarity} · ${fish.min}–${fish.max} kg · ${fish.caveId?GAME_CONFIG.caves.find(cave=>cave.id===fish.caveId).name:fish.water} · ${fish.season||'All seasons'}${fish.time?' · '+fish.time+' fishing':''}</div>`
       :'<div class="homecard"><b>❔ Unknown fish</b>Discover this species by catching it.</div>').join('');
+    $('wildlifeJournal').innerHTML=`<div class="homecard"><b>🦋 SPECIES SPOTTED · ${wildlifeSeen.size}/${WILDLIFE_SPECIES.length}</b>Explore slowly; animals enter the field guide when you get close.</div>`+WILDLIFE_SPECIES.map(item=>wildlifeSeen.has(item.key)
+      ?`<div class="homecard"><b>${item.icon} ${item.name}</b>${item.note}</div>`
+      :'<div class="homecard"><b>❔ Unrecorded wildlife</b>Watch the forest edges and clearings.</div>').join('');
   }
   function applyGameSettings(){
     document.documentElement.style.setProperty('--ui-scale',String(clamp(Number(gameSettings.uiScale)||1,.8,1.25)));
@@ -1722,8 +2153,8 @@ function startGame(THREE) {
         exploredChunks:Array.from(exploredChunks),discoveredLandmarks:Array.from(discoveredLandmarks),claimedCaches:Array.from(claimedCaches),waypointId,
         discoveredVillages:Array.from(discoveredVillageIds),claimedVillageTreasures:Array.from(claimedVillageTreasures),
         cabinUpgrades,ownedCabinThemes:Array.from(ownedCabinThemes),cabinTheme,homeTier,worldDay,gardenHarvestDay,trophyFish:trophyFish?{name:trophyFish.name,color:trophyFish.color}:null,
-        prestigeLevel,playerHealth,bossesDefeated:Array.from(bossesDefeated),caveRelicsFound:Array.from(caveRelicsFound),
-        contractDay,contractProgress,contractCompleted,knownFish:Array.from(knownFish),settings:gameSettings,
+        prestigeLevel,playerHealth,bossesDefeated:Array.from(bossesDefeated),caveRelicsFound:Array.from(caveRelicsFound),caveEchoesFound:Array.from(caveEchoesFound),
+        contractDay,contractProgress,contractCompleted,knownFish:Array.from(knownFish),wildlifeSeen:Array.from(wildlifeSeen),skillPointCatchProgress,settings:gameSettings,
         outsideReturn:playerState.outsideReturn,
         player:{x:player.x,z:player.z,yaw:playerState.yaw,pitch:playerState.pitch},
         inventory:inventorySave,
@@ -1785,6 +2216,7 @@ function startGame(THREE) {
   }
   updateRodAppearance();
   function updateHud(){
+    updateHeldItem();
     $('money').textContent='$'+money.toLocaleString();
     $('fishcount').textContent=fishCaught;
     $('bestcatch').textContent=bestCatch;
@@ -1904,10 +2336,13 @@ function startGame(THREE) {
     }else saveGame();
   }
   function settingsChanged(){
+    const soundWasEnabled=gameSettings.sound;
     gameSettings.sound=$('soundToggle').checked;
     gameSettings.sensitivity=clamp(Number($('sensitivitySlider').value),.5,2);
     gameSettings.uiScale=clamp(Number($('uiScaleSlider').value),.8,1.25);
     gameSettings.reducedMotion=$('reducedMotionToggle').checked;
+    if(audioContext&&audioMasterGain)audioMasterGain.gain.setTargetAtTime(gameSettings.sound ? .5 : 0,audioContext.currentTime,.12);
+    if(gameSettings.sound&&!soundWasEnabled)playSfx('confirm');
     applyGameSettings();saveGame();
   }
   applyGameSettings();
@@ -1916,6 +2351,19 @@ function startGame(THREE) {
     {key:'rod',icon:'🎣',name:'Fishing rod'},
     ...['berries','mushrooms','bait','wood'].map(key=>({key,...GAME_CONFIG.items[key]}))
   ];
+  function updateHeldItem(){
+    const selected=hotbarItems[activeSlot],hasSupply=Boolean(selected&&heldModels[selected.key]&&inventory[selected.key]>0);
+    heldSupply.visible=hasSupply&&fishing==='ready';
+    rod.visible=!heldSupply.visible;
+    Object.entries(heldModels).forEach(([key,model])=>{model.visible=heldSupply.visible&&key===selected.key});
+  }
+  function selectHotbarSlot(slot){
+    const next=clamp(Math.floor(slot),0,hotbarItems.length-1);
+    if(next===activeSlot)return;
+    activeSlot=next;
+    if(activeSlot!==0)chargeStartedAt=0;
+    playSfx('ui');renderHotbar();updateHud();saveGame();
+  }
   function itemCount(slot){
     const key=hotbarItems[slot].key;
     return key==='rod'?'∞':inventory[key];
@@ -1925,15 +2373,17 @@ function startGame(THREE) {
       `<button class="hot-slot${index===activeSlot?' active':''}" data-slot="${index}" title="${index+1}: ${item.name}">${item.icon}<small>${index+1} · ${itemCount(index)}</small></button>`
     ).join('');
     $('hotbar').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
-      activeSlot=Number(button.dataset.slot);renderHotbar();updateHud();
+      selectHotbarSlot(Number(button.dataset.slot));
     }));
+    updateHeldItem();
   }
   function renderCatalogCards(goods,containerId,rods=[]){
     const cards=goods.map(key=>{
       const item=GAME_CONFIG.items[key],owned=ownedGear.has(key),equipped=equippedGear.has(key);
-      const action=item.kind==='gear'?(owned?(equipped?'EQUIPPED · UNEQUIP':'EQUIP'): `BUY · $${item.price}`):`BUY ONE · $${item.price}`;
+      const price=item.price.toLocaleString();
+      const action=item.kind==='gear'?(owned?(equipped?'EQUIPPED · UNEQUIP':'EQUIP'): `BUY · $${price}`):`BUY ONE · $${price}`;
       const disabled=item.kind==='gear'?(!owned&&money<item.price):money<item.price;
-      return `<div class="shopcard"><b>${item.icon} ${item.name}${item.kind==='gear'?` · ${owned?'OWNED':'$'+item.price}`:` · $${item.price}`}</b><br>${item.description}<button data-item="${key}" ${disabled?'disabled':''}>${action}</button></div>`;
+      return `<div class="shopcard"><b>${item.icon} ${item.name}${item.kind==='gear'?` · ${owned?'OWNED':'$'+price}`:` · $${price}`}</b><br>${item.description}<button data-item="${key}" ${disabled?'disabled':''}>${action}</button></div>`;
     });
     rods.forEach(rod=>{
       const owned=ownedRods.has(rod.key),equipped=equippedRod===rod.key;
@@ -1978,12 +2428,21 @@ function startGame(THREE) {
   }
   function renderSkills(){
     $('skillPoints').textContent=skillPoints;
-    $('skillGrid').innerHTML=GAME_CONFIG.skills.map(skill=>{
-      const level=skillLevels[skill.key],locked=skill.requires&&skillLevels[skill.requires]===0,done=level>=skill.max;
-      const disabled=locked||done||skillPoints===0;
-      const action=done?'MAX LEVEL':locked?'LOCKED':`UPGRADE · 1 POINT`;
-      return `<div class="skillcard"><b>${skill.icon} ${skill.name} · ${level}/${skill.max}</b>${skill.description}<button data-skill="${skill.key}" ${disabled?'disabled':''}>${action}</button></div>`;
-    }).join('');
+    $('skillCatchProgress').textContent=`${10-skillPointCatchProgress} catch${skillPointCatchProgress===9?'':'es'}`;
+    const branches=[
+      {name:'ANGLING',keys:['keenEye','strongArms','deepWater','masterAngler']},
+      {name:'PATHFINDING',keys:['trailRunner','deepBreath','sureFooting','pathfinder']},
+      {name:'FIELDCRAFT',keys:['fieldcraft','longCast','woodsman','naturalist']}
+    ];
+    $('skillGrid').innerHTML=branches.map(branch=>`<section class="skillbranch"><h3>${branch.name}</h3><div class="skillbranchnodes">${
+      branch.keys.map((key,index)=>{
+        const skill=GAME_CONFIG.skills.find(item=>item.key===key),level=skillLevels[key];
+        const requirement=skill.requires?GAME_CONFIG.skills.find(item=>item.key===skill.requires).name:'Branch starter';
+        const locked=Boolean(skill.requires&&skillLevels[skill.requires]===0),done=level>=skill.max;
+        const disabled=locked||done||skillPoints===0,action=done?'MAX LEVEL':locked?'LOCKED':'UPGRADE · 1 POINT';
+        return `${index?'<div class="skill-link" aria-hidden="true">↓</div>':''}<div class="skillcard"><b>${skill.icon} ${skill.name} · ${level}/${skill.max}</b>${skill.description}<br><small>${locked?`Requires ${requirement}`:skill.requires?`Unlocked by ${requirement}`:'Starting skill'}</small><button data-skill="${skill.key}" ${disabled?'disabled':''}>${action}</button></div>`;
+      }).join('')
+    }</div></section>`).join('');
     $('skillGrid').querySelectorAll('[data-skill]').forEach(button=>button.addEventListener('click',()=>{
       const skill=GAME_CONFIG.skills.find(item=>item.key===button.dataset.skill);
       if(!skill||skillPoints<1||skillLevels[skill.key]>=skill.max||(skill.requires&&!skillLevels[skill.requires]))return;
@@ -1997,7 +2456,12 @@ function startGame(THREE) {
     else saveGame();
   }
   function toggleSkills(force){
-    playerState.skillsOpen=typeof force==='boolean'?force:!playerState.skillsOpen;
+    const opening=typeof force==='boolean'?force:!playerState.skillsOpen;
+    if(opening){
+      playerState.inventoryOpen=false;playerState.shopOpen=false;playerState.superShopOpen=false;
+      $('inventory').classList.add('hidden');$('shop').classList.add('hidden');$('superShop').classList.add('hidden');
+    }
+    playerState.skillsOpen=opening;
     $('skills').classList.toggle('hidden',!playerState.skillsOpen);
     if(playerState.skillsOpen){document.exitPointerLock?.();renderSkills()}
     else saveGame();
@@ -2039,11 +2503,12 @@ function startGame(THREE) {
   function prestige(){
     if(homeTier<5||bossesDefeated.size<GAME_CONFIG.caves.length){notify('FINISH THE TIER 5 LODGE AND DEFEAT BOTH CAVE BOSSES FIRST');return}
     if(!confirm(`Begin Prestige ${prestigeLevel+1}? Your wallet, fish, skills, map, home tier, boss records, and gathered materials reset. Owned rods, gear, cabin upgrades, and themes remain. The wilderness becomes 65% harder per Prestige.`))return;
-    prestigeLevel++;money=0;fishCaught=0;bestCatch='—';skillPoints=0;playerHealth=100;player.stamina=100;
+    prestigeLevel++;money=0;fishCaught=0;skillPointCatchProgress=0;bestCatch='—';skillPoints=0;playerHealth=100;player.stamina=100;
     Object.keys(skillLevels).forEach(key=>skillLevels[key]=0);
     Object.keys(inventory).forEach(key=>{if(key==='fish')inventory.fish=[];else inventory[key]=0});
     homeTier=1;worldDay=0;gameClock=GAME_CONFIG.clock.startHour/24;gardenHarvestDay=-1;
-    bossesDefeated.clear();caveRelicsFound.clear();knownFish.clear();exploredChunks.clear();discoveredLandmarks.clear();claimedCaches.clear();storyStep=0;
+    bossesDefeated.clear();caveRelicsFound.clear();caveEchoesFound.clear();knownFish.clear();exploredChunks.clear();discoveredLandmarks.clear();claimedCaches.clear();storyStep=0;
+    GAME_CONFIG.caves.forEach(cave=>{if(cave.echoVisual)cave.echoVisual.visible=true});
     discoveredVillageIds.clear();claimedVillageTreasures.clear();
     villageRecords.forEach(village=>{village.discovered=false;if(village.treasure)village.treasure.visual.visible=true});
     landmarks.forEach(site=>{if(site.cacheVisual)site.cacheVisual.visible=true});waypointId=null;trophyFish=null;
@@ -2051,7 +2516,7 @@ function startGame(THREE) {
     playerState.insideHouse=true;playerState.inCave=false;playerState.caveId=null;playerState.outsideReturn=null;
     player.x=insideX;player.z=homeDoorInside.z+1.4;player.vx=player.vz=0;cancelFishing(null);
     pickups.forEach(pickup=>{pickup.got=false;pickup.group.visible=true});generatedGathered.clear();
-    updateHomeTierVisuals();updateTrophyDisplay();updateChunks();
+    updateHomeTierVisuals();updateTrophyDisplay();updateInteriorVisibility();updateChunks();
     saveGame();renderHome();renderHotbar();updateHud();
     notify(`PRESTIGE ${prestigeLevel} · WILDERNESS DIFFICULTY +65%`);
   }
@@ -2289,6 +2754,14 @@ function startGame(THREE) {
     if(!playerState.locked)requestMouseLock();
     useSelectedItem();
   });
+  document.addEventListener('wheel',event=>{
+    if(!playerState.started||playerState.inventoryOpen||playerState.shopOpen||playerState.superShopOpen||
+       playerState.skillsOpen||playerState.mapOpen||playerState.homeOpen||playerState.journalOpen||playerState.settingsOpen)return;
+    if(!event.deltaY)return;
+    event.preventDefault();
+    const direction=event.deltaY>0?1:-1;
+    selectHotbarSlot((activeSlot+direction+hotbarItems.length)%hotbarItems.length);
+  },{passive:false});
   document.addEventListener('mousemove',e=>{
     if(!playerState.locked)return;
     playerState.yaw-=e.movementX*.0022*gameSettings.sensitivity;
@@ -2305,12 +2778,16 @@ function startGame(THREE) {
     if(!playerState.started||playerState.inventoryOpen||playerState.shopOpen||playerState.superShopOpen||playerState.skillsOpen||playerState.mapOpen||playerState.homeOpen||playerState.journalOpen||playerState.settingsOpen)return;
     if(fishing==='bite')hookFish();
     else if(fishing==='boss')performBossAction('brace');
-    else if(player.grounded){player.verticalSpeed=GAME_CONFIG.movement.jump+getBonuses().jumpBonus;player.grounded=false}
+    else if(player.grounded){
+      if(player.stamina<15){notify('TOO TIRED TO JUMP · REST A MOMENT');return}
+      player.stamina-=15;player.verticalSpeed=GAME_CONFIG.movement.jump+getBonuses().jumpBonus;
+      player.grounded=false;playSfx('jump');updateHud();
+    }
   }
   document.addEventListener('keydown',e=>{
     keys[e.code]=true;
     if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();
-    if(/^Digit[1-5]$/.test(e.code)&&!e.repeat){activeSlot=Number(e.code.slice(-1))-1;renderHotbar();updateHud()}
+    if(/^Digit[1-5]$/.test(e.code)&&!e.repeat)selectHotbarSlot(Number(e.code.slice(-1))-1);
     if(e.code==='KeyI'&&playerState.started&&!e.repeat&&!playerState.mapOpen&&!playerState.homeOpen&&!playerState.journalOpen&&!playerState.settingsOpen){if(playerState.shopOpen)toggleShop(false);else toggleInventory()}
     if(e.code==='KeyE'&&!e.repeat)interact();
     if(e.code==='Escape'&&playerState.inventoryOpen)toggleInventory(false);
@@ -2340,6 +2817,7 @@ function startGame(THREE) {
     return new THREE.Vector3(player.x+offset.x,(crouching?1.05:1.7)+player.jumpY+offset.y,player.z+offset.z);
   }
   function cast(power=0){
+    if(player.stamina<5){notify('TOO TIRED TO CAST · REST A MOMENT');return}
     const fx=-Math.sin(playerState.yaw),fz=-Math.cos(playerState.yaw);
     const bonuses=getBonuses(),maxDistance=GAME_CONFIG.fishing.castMax+bonuses.castBonus;
     const strength=clamp(power,0,1);
@@ -2351,6 +2829,7 @@ function startGame(THREE) {
       if(body&&error<bestError){target=body;bestDistance=d;bestError=error;castPos=new THREE.Vector3(x,-.02,z)}
     }
     if(!target){notify('Face the water and cast from the shore');return}
+    player.stamina-=5;
     castOrigin={x:player.x,z:player.z};
     castWater=target;
     const usedBait=baitArmedKey&&inventory[baitArmedKey]>0?baitArmedKey:null;
@@ -2364,6 +2843,7 @@ function startGame(THREE) {
     fishing='waiting';biteTimer=rand(GAME_CONFIG.fishing.waitMin,GAME_CONFIG.fishing.waitMax)*baitFactor*weatherBiteFactor;reelProgress=0;
     if(usedBait)saveGame();
     notify(`CAST ${Math.round(strength*100)}% · ${bestDistance.toFixed(1)}M INTO ${target.name.toUpperCase()}${usedBait?` WITH ${GAME_CONFIG.items[usedBait].name.toUpperCase()}`:''}`);
+    updateHud();
   }
   function cancelFishing(message){
     fishing='ready';bobber.visible=false;line.visible=false;splash.visible=false;castFlight=0;castPos=null;castOrigin=null;castWater=null;fishOnLine=null;castLuckBonus=0;bossSequence=[];bossActionIndex=0;bossErrors=0;
@@ -2413,6 +2893,7 @@ function startGame(THREE) {
     reelAnimation=1;
     if(fishing==='boss'){performBossAction('reel');return}
     if(fishing!=='hooked')return;
+    playSfx('reel');
     reelProgress=Math.min(1,reelProgress+1/reelClicksNeeded);
     if(reelProgress>=1)catchFish();
   }
@@ -2422,6 +2903,7 @@ function startGame(THREE) {
     if(action==='reel')reelAnimation=1;
     const expected=bossSequence[bossActionIndex];
     if(action===expected){
+      playSfx(action==='reel'?'reel':'confirm');
       bossActionIndex++;reelProgress=bossActionIndex/bossSequence.length;
       if(bossActionIndex>=bossSequence.length){catchFish();return}
       if(bossActionIndex%3===0)notify(`${fishOnLine.name.toUpperCase()} IS TIRING · KEEP GOING`);
@@ -2436,7 +2918,10 @@ function startGame(THREE) {
     const fish=fishOnLine||chooseFish();
     const weight=rand(fish.min,fish.max),value=Math.max(1,Math.round(fish.value*weight*(fish.boss?0.1:fish.rarity==='Legendary'?1.5:fish.rarity==='Rare'?1.25:1)));
     const bonuses=getBonuses(),caught={...fish,weight:weight.toFixed(2),value:Math.round(value*(1+bonuses.sellBonus))};
-    inventory.fish.unshift(caught);fishCaught++;skillPoints++;knownFish.add(fish.name);recordContractCatch(fish,weight);
+    inventory.fish.unshift(caught);fishCaught++;skillPointCatchProgress++;
+    const earnedSkillPoint=skillPointCatchProgress>=10;
+    if(earnedSkillPoint){skillPointCatchProgress=0;skillPoints++}
+    knownFish.add(fish.name);recordContractCatch(fish,weight);
     trophyFish=fish;updateTrophyDisplay();
     const bossReward=fish.boss?prestigeReward(800):0;
     if(fish.boss){bossesDefeated.add(fish.bossId);money+=bossReward}
@@ -2444,7 +2929,7 @@ function startGame(THREE) {
     cancelFishing(null);catchAnimation=1.15;caughtFishMaterial.color.setHex(fish.color);
     caughtFishModel.scale.setScalar(clamp(.7+Math.log2(Math.max(.2,weight)+1)*.16,.65,1.3));
     caughtFishModel.rotation.set(0,0,0);caughtFishModel.visible=true;
-    notify(`CAUGHT ${caught.name.toUpperCase()} · ${caught.rarity} · $${caught.value+bossReward} VALUE${fish.boss?` · BOSS TROPHY · BONUS $${bossReward}`:''} · +1 SKILL POINT`);
+    notify(`CAUGHT ${caught.name.toUpperCase()} · ${caught.rarity} · $${caught.value+bossReward} VALUE${fish.boss?` · BOSS TROPHY · BONUS $${bossReward}`:''} · ${earnedSkillPoint?'+1 SKILL POINT':`SKILL POINT ${skillPointCatchProgress}/10`}`);
     advanceStory();saveGame();updateHud();
   }
   function gather(){
@@ -2478,8 +2963,8 @@ function startGame(THREE) {
     for(const c of colliders)if(Math.hypot(x-c.x,z-c.z)<radius+c.r)return false;
     for(const a of animals){
       if(a===ignoreAnimal)continue;
-      if(a.type==='bird'||a.type==='butterfly')continue;
-      const animalRadius=a.type==='deer'?GAME_CONFIG.collision.deer:GAME_CONFIG.collision.rabbit;
+      if(a.flying)continue;
+      const animalRadius=a.collisionRadius;
       if(Math.hypot(x-a.g.position.x,z-a.g.position.z)<radius+animalRadius)return false;
     }
     return true;
@@ -2510,12 +2995,14 @@ function startGame(THREE) {
     const nearbyNpc=getNearbyNpc(),treasureNear=nearbyVillage&&nearbyVillage.treasure&&!claimedVillageTreasures.has(nearbyVillage.id)&&Math.hypot(player.x-nearbyVillage.treasure.x,player.z-nearbyVillage.treasure.z)<3.2;
     if(playerState.inCave){
       const cave=GAME_CONFIG.caves.find(item=>item.id===playerState.caveId),atRelic=cave&&!caveRelicsFound.has(cave.id)&&Math.hypot(player.x-(cave.interiorX-9),player.z-(cave.interiorZ-5))<2.4;
+      const atEcho=cave&&!caveEchoesFound.has(cave.id)&&Math.hypot(player.x-(cave.interiorX+cave.echoX),player.z-(cave.interiorZ+cave.echoZ))<2.5;
       title.textContent=cave?cave.name.toUpperCase():'UNDERGROUND CAVE';
-      text.textContent=atRelic?'Press E to claim the ancient cave relic.':Math.hypot(player.x-(cave.interiorX),player.z-(cave.interiorZ+7.5))<3?'Press E to return to the wilderness.':'Explore the cavern pool; rare fish and a boss may be waiting.';
+      text.textContent=atRelic?'Press E to claim the ancient cave relic.':atEcho?'Press E to collect the resonant geode.':Math.hypot(player.x-(cave.interiorX),player.z-(cave.interiorZ+7.5))<3?'Press E to return to the wilderness.':'Explore the cavern pool; rare fish, a resonant geode, and a boss may be waiting.';
     }else if(playerState.insideHouse){
       const nearDoor=Math.hypot(player.x-homeDoorInside.x,player.z-homeDoorInside.z)<3;
+      const nearDesk=Math.hypot(player.x-homeFieldDesk.x,player.z-homeFieldDesk.z)<2.5;
       title.textContent='COZY CABIN';
-      text.textContent=nearDoor?'Press E to step back outside · H to improve your cabin':'H to rest, decorate, and improve your cabin.';
+      text.textContent=nearDoor?'Press E to step back outside · H to improve your cabin':nearDesk?'Press E to study the ranger map · H to improve your cabin':'Explore your cabin · H to rest, decorate, and improve it.';
     }else if(GAME_CONFIG.caves.some(cave=>Math.hypot(player.x-cave.entranceX,player.z-cave.entranceZ)<5)){
       const cave=GAME_CONFIG.caves.find(item=>Math.hypot(player.x-item.entranceX,player.z-item.entranceZ)<5);
       title.textContent='CAVE ENTRANCE';text.textContent=`Press E to enter ${cave.name}.`;
@@ -2565,6 +3052,14 @@ function startGame(THREE) {
     saveGame();updateHud();
     if(playerState.mapOpen)drawWorldMap();
   }
+  function discoverWildlife(key){
+    const animalInfo=WILDLIFE_SPECIES.find(item=>item.key===key);
+    if(!animalInfo||wildlifeSeen.has(key))return;
+    wildlifeSeen.add(key);
+    notify(`FIELD GUIDE · ${animalInfo.name.toUpperCase()} SPOTTED`);
+    saveGame();
+    if(playerState.journalOpen)renderJournal();
+  }
   function discoverVillage(village){
     if(!village||discoveredVillageIds.has(village.id))return;
     discoveredVillageIds.add(village.id);village.discovered=true;money+=75;
@@ -2578,6 +3073,12 @@ function startGame(THREE) {
     if(playerState.inCave){
       const cave=GAME_CONFIG.caves.find(item=>item.id===playerState.caveId);
       if(!cave)return;
+      if(!caveEchoesFound.has(cave.id)&&Math.hypot(player.x-(cave.interiorX+cave.echoX),player.z-(cave.interiorZ+cave.echoZ))<2.5){
+        caveEchoesFound.add(cave.id);if(cave.echoVisual)cave.echoVisual.visible=false;
+        const reward=prestigeReward(95);money+=reward;inventory.glowLure++;
+        notify(`RESONANT GEODE RECOVERED · +$${reward} · +1 GLOW LURE`);
+        saveGame();updateHud();renderHotbar();updateInteractionHint();if(playerState.journalOpen)renderJournal();return;
+      }
       if(!caveRelicsFound.has(cave.id)&&Math.hypot(player.x-(cave.interiorX-9),player.z-(cave.interiorZ-5))<2.4){
         caveRelicsFound.add(cave.id);money+=prestigeReward(180);inventory.wood+=6;inventory.luckyTea++;
         notify(`ANCIENT RELIC FOUND · +$${prestigeReward(180)} · +6 WOOD · +1 LUCKY TEA`);
@@ -2587,7 +3088,7 @@ function startGame(THREE) {
         const outside=playerState.outsideReturn||{x:cave.entranceX,z:cave.entranceZ+4,yaw:0,pitch:0};
         player.x=outside.x;player.z=outside.z;playerState.yaw=outside.yaw||0;playerState.pitch=outside.pitch||0;
         playerState.inCave=false;playerState.caveId=null;playerState.outsideReturn=null;
-        notify('BACK IN THE WILDERNESS');updateChunks();saveGame();return;
+        updateInteriorVisibility();notify('BACK IN THE WILDERNESS');updateChunks();saveGame();return;
       }
       notify('EXPLORE THE CAVERN OR RETURN TO THE ENTRANCE');return;
     }
@@ -2598,6 +3099,7 @@ function startGame(THREE) {
         playerState.outsideReturn={x:player.x,z:player.z,yaw:playerState.yaw,pitch:playerState.pitch};
         player.x=cave.interiorX;player.z=cave.interiorZ+7.5;playerState.yaw=0;playerState.pitch=-.08;
         playerState.inCave=true;playerState.caveId=cave.id;
+        updateInteriorVisibility();
         notify(`ENTERED ${cave.name.toUpperCase()} · LISTEN FOR SOMETHING LARGE`);
         updateChunks();updateInteractionHint();saveGame();return;
       }
@@ -2643,6 +3145,9 @@ function startGame(THREE) {
       toggleShop(true);return;
     }
     if(playerState.insideHouse){
+      if(Math.hypot(player.x-homeFieldDesk.x,player.z-homeFieldDesk.z)<2.5){
+        toggleJournal(true);return;
+      }
       if(Math.hypot(player.x-homeDoorInside.x,player.z-homeDoorInside.z)>3){
         notify('Walk to the cabin door to go outside');return;
       }
@@ -2661,6 +3166,7 @@ function startGame(THREE) {
     }else{
       gather();return;
     }
+    updateInteriorVisibility();
     player.vx=player.vz=0;player.jumpY=0;player.verticalSpeed=0;player.grounded=true;
     saveGame();updateInteractionHint();
   }
@@ -2671,7 +3177,7 @@ function startGame(THREE) {
     renderer.setSize(Math.max(320,Math.floor(innerWidth*.62)),Math.max(200,Math.floor(innerHeight*.62)),false);
   }
   addEventListener('resize',resize);
-  const clock=new THREE.Clock();let time=0,saveTimer=0;
+  const clock=new THREE.Clock();let time=0,saveTimer=0,hudTimer=0,interactionTimer=0,waterVisualTimer=0,stepDistance=0,ambientSoundTimer=rand(8,16);
   const dayColor=new THREE.Color(0x9dbd9a),nightColor=new THREE.Color(0x111d35),skyColor=new THREE.Color();
   let appliedSeason='';
   function applySeasonVisuals(){
@@ -2732,16 +3238,23 @@ function startGame(THREE) {
     moonDisc.visible=moonGlow.visible=daylight<.72&&!sheltered;
     const glintColor=daylight>.35?0xffdd90:0xc2d6ef;
     sunReflectionMaterial.color.setHex(glintColor);moonReflectionMaterial.color.setHex(glintColor);
-    waterBodies.forEach(body=>{
-      const caveWater=Boolean(body.caveId),inThisCave=caveWater&&playerState.inCave&&body.caveId===playerState.caveId;
-      const visible=playerState.started&&!playerState.insideHouse&&(caveWater?inThisCave:!playerState.inCave)&&Math.hypot(body.x-player.x,body.z-player.z)<100;
-      (body.glints||[]).forEach((glint,index)=>{
-        glint.visible=visible;
-        glint.rotation.z=Math.sin(time*1.4+index)*.08;
-        glint.rotation.y=-sunAngle*.45+index*.17;
-        glint.material.opacity=(glint.material===sunReflectionMaterial ? .54 : .44)*(.72+.28*Math.sin(time*2.1+index));
+    waterVisualTimer+=dt;
+    if(waterVisualTimer>=.12){
+      waterVisualTimer%=.12;
+      waterBodies.forEach(body=>{
+        const caveWater=Boolean(body.caveId),inThisCave=caveWater&&playerState.inCave&&body.caveId===playerState.caveId;
+        const contextVisible=caveWater?inThisCave:!playerState.insideHouse&&!playerState.inCave;
+        const visible=contextVisible&&Math.hypot(body.x-player.x,body.z-player.z)<110;
+        body.meshes.forEach(mesh=>{mesh.visible=visible});
+        (body.glints||[]).forEach((glint,index)=>{
+          glint.visible=visible&&playerState.started;
+          if(!glint.visible)return;
+          glint.rotation.z=Math.sin(time*1.4+index)*.08;
+          glint.rotation.y=-sunAngle*.45+index*.17;
+          glint.material.opacity=(glint.material===sunReflectionMaterial ? .54 : .44)*(.72+.28*Math.sin(time*2.1+index));
+        });
       });
-    });
+    }
   }
   function isNightTime(hour=gameClock*24){
     const extended=Math.min(3,prestigeLevel*.45);
@@ -2752,7 +3265,8 @@ function startGame(THREE) {
     const sheltered=playerState.insideHouse||playerState.inCave;
     const lanternEquipped=getBonuses().lantern;
     predators.forEach(predator=>{
-      predator.g.visible=playerState.started&&night&&!sheltered;
+      const playerDistanceSq=(player.x-predator.x)**2+(player.z-predator.z)**2;
+      predator.g.visible=playerState.started&&night&&!sheltered&&playerDistanceSq<105*105;
       if(!predator.g.visible)return;
       predator.attackCooldown=Math.max(0,predator.attackCooldown-dt);
       predator.turnTimer-=dt;
@@ -2784,17 +3298,30 @@ function startGame(THREE) {
           playerState.inCave=false;playerState.caveId=null;playerState.insideHouse=true;
           playerState.outsideReturn={x:home.x,z:doorWorld.z-1,yaw:0,pitch:0};
           player.x=insideX;player.z=homeDoorInside.z+1.4;player.vx=player.vz=0;
+          updateInteriorVisibility();
           notify(`YOU ESCAPED TO YOUR CABIN · RECOVERED · LOST $${lost}`);
           updateChunks();saveGame();
         }
       }
     });
   }
+  function updateNatureSounds(dt,hour){
+    if(!playerState.started||!gameSettings.sound||playerState.insideHouse||playerState.inCave){
+      ambientSoundTimer=Math.max(ambientSoundTimer,4);return;
+    }
+    ambientSoundTimer-=dt;
+    if(ambientSoundTimer>0)return;
+    ambientSoundTimer=rand(12,26);
+    if(hour>=6&&hour<19)playSfx('bird');
+    else if(Math.random()<.22)playSfx('cricket');
+  }
   function animate(){
     requestAnimationFrame(animate);
+    if(document.hidden)return;
     const dt=Math.min(clock.getDelta(),.04);time+=dt;
     if(playerState.started&&!playerState.inventoryOpen&&!playerState.shopOpen&&!playerState.superShopOpen&&!playerState.skillsOpen&&!playerState.mapOpen&&!playerState.homeOpen&&!playerState.journalOpen&&!playerState.settingsOpen){
       const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0),side=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+      const previousX=player.x,previousZ=player.z;
       const length=Math.hypot(forward,side),sprinting=(keys.ShiftLeft||keys.ShiftRight||touchRunning)&&length>0&&player.stamina>0;
       const crouching=keys.ControlLeft||keys.ControlRight||touchCrouching;
       const bonuses=getBonuses();
@@ -2807,6 +3334,13 @@ function startGame(THREE) {
       const nextX=player.x+player.vx*dt,nextZ=player.z+player.vz*dt;
       if(canOccupy(nextX,player.z))player.x=nextX;else player.vx=0;
       if(canOccupy(player.x,nextZ))player.z=nextZ;else player.vz=0;
+      stepDistance+=Math.hypot(player.x-previousX,player.z-previousZ);
+      const stepInterval=sprinting?1.8:2.45;
+      if(stepDistance>=stepInterval){
+        stepDistance%=stepInterval;
+        const splashing=waterBodies.some(body=>!body.caveId&&inWater(player.x,player.z,body));
+        playSfx(splashing?'splash':'step');
+      }
       updateChunks();
       if(sprinting)player.stamina=Math.max(0,player.stamina-24*bonuses.staminaDrain*dt);
       else player.stamina=Math.min(100,player.stamina+(15+bonuses.staminaRegen)*dt);
@@ -2817,7 +3351,7 @@ function startGame(THREE) {
       if(!player.grounded){
         player.verticalSpeed-=GAME_CONFIG.movement.gravity*dt;
         player.jumpY=Math.max(0,player.jumpY+player.verticalSpeed*dt);
-        if(player.jumpY===0){player.grounded=true;player.verticalSpeed=0}
+        if(player.jumpY===0){player.grounded=true;player.verticalSpeed=0;playSfx('land')}
       }
       if(fishing!=='ready'&&castOrigin&&Math.hypot(player.x-castOrigin.x,player.z-castOrigin.z)>GAME_CONFIG.fishing.tether){
         cancelFishing('YOU WANDERED TOO FAR — YOUR LINE WAS REELED IN');
@@ -2828,8 +3362,16 @@ function startGame(THREE) {
         bobber.position.lerpVectors(castStart,castPos,progress);
         bobber.position.y+=Math.sin(progress*Math.PI)*Math.min(3,castStart.distanceTo(castPos)*.15);
         bobber.scale.setScalar(.3+.7*progress);
-        if(castFlight===0){bobber.position.copy(castPos);bobber.scale.setScalar(1)}
+        if(castFlight===0){bobber.position.copy(castPos);bobber.scale.setScalar(1);startLandingRipples(castPos)}
       }
+      landingRipples.forEach((ring,index)=>{
+        if(!ring.visible)return;
+        rippleAges[index]+=dt;
+        if(rippleAges[index]<0)return;
+        const progress=rippleAges[index]/.72;
+        if(progress>=1){ring.visible=false;rippleAges[index]=Infinity;return}
+        ring.scale.setScalar(.35+progress*2.7);ring.material.opacity=.75*(1-progress);
+      });
       if(fishing==='waiting'){biteTimer-=dt;if(biteTimer<=0){fishing='bite';biteTimer=GAME_CONFIG.fishing.biteSeconds;notify('A FISH BIT! CLICK OR PRESS SPACE TO HOOK!')}}
       else if(fishing==='bite'){biteTimer-=dt;bobber.position.y=.08+Math.sin(time*14)*.17;splash.visible=true;splash.scale.setScalar(1+Math.sin(time*12)*.28);if(biteTimer<=0)cancelFishing('THE FISH GOT AWAY — CAST AGAIN')}
       else if(fishing==='hooked'){
@@ -2863,12 +3405,16 @@ function startGame(THREE) {
         catchAnimation=Math.max(0,catchAnimation-dt);
         rod.rotation.x=-hookAnimation*.45-catchAnimation*.22;
       }else{caughtFishModel.visible=false;rod.rotation.x=-hookAnimation*.45}
-      updateInteractionHint();
+      interactionTimer+=dt;
+      if(interactionTimer>=.18){interactionTimer%=.18;updateInteractionHint()}
       saveTimer+=dt;
       if(saveTimer>=15){saveTimer=0;saveGame()}
     }
     const motionScale=gameSettings.reducedMotion ? .35 : 1;
     animals.forEach(a=>{
+      const nearby=(a.x-player.x)**2+(a.z-player.z)**2<100*100;
+      a.g.visible=nearby&&(!a.nocturnal||isNightTime());
+      if(!nearby)return;
       a.phase+=dt*a.speed*motionScale;a.turnTimer-=dt;
       if(a.turnTimer<=0){
         a.turnTimer=rand(3,8);a.targetX=a.x+rand(-12,12);
@@ -2877,24 +3423,27 @@ function startGame(THREE) {
       }
       const dx=a.targetX-a.x,dz=a.targetZ-a.z,distance=Math.hypot(dx,dz);
       if(distance>.15){
-        const pace=(a.type==='deer'?1.1:a.type==='rabbit'?1.6:2.2)*motionScale;
+        const pace=(a.type==='deer'||a.type==='elk'?1.1:a.type==='rabbit'?1.6:a.flying?1.8:1.25)*motionScale;
         const nx=a.x+dx/distance*pace*dt,nz=a.z+dz/distance*pace*dt;
-        const flying=a.type==='bird'||a.type==='butterfly';
-        if((flying||!waterBodies.some(w=>inWater(nx,nz,w)))&&!colliders.some(c=>Math.hypot(nx-c.x,nz-c.z)<c.r+.5)){a.x=nx;a.z=nz}
+        if((a.flying||!waterBodies.some(w=>inWater(nx,nz,w)))&&!colliders.some(c=>Math.hypot(nx-c.x,nz-c.z)<c.r+.5)){a.x=nx;a.z=nz}
         else a.turnTimer=0;
       }
       a.g.position.x=a.x;a.g.position.z=a.z;
-      if(a.type==='bird'||a.type==='butterfly')a.g.position.y=a.height+Math.sin(a.phase*5)*.22;
+      if(a.flying)a.g.position.y=a.height+Math.sin(a.phase*5)*.22;
       if(distance>.15)a.g.rotation.y=Math.atan2(dx,dz);
-      if(a.type==='bird'){
+      if(a.type==='bird'||a.type==='owl'){
         a.g.children[2].rotation.z=Math.sin(a.phase*9)*.35;
         a.g.children[3].rotation.z=-Math.sin(a.phase*9)*.35;
-      }else if(a.type==='butterfly'){
+      }else if(a.type==='butterfly'||a.type==='firefly'){
         a.g.children[1].rotation.z=Math.sin(a.phase*12)*.55;
         a.g.children[2].rotation.z=-Math.sin(a.phase*12)*.55;
       }else for(let j=2;j<a.g.children.length;j++)a.g.children[j].rotation.x=Math.sin(a.phase*5+j)*.1;
+      if(a.g.visible&&Math.hypot(a.x-player.x,a.z-player.z)<6)discoverWildlife(a.type);
     });
     npcs.forEach(npc=>{
+      const nearby=(npc.x-player.x)**2+(npc.z-player.z)**2<100*100;
+      npc.group.visible=nearby;
+      if(!nearby)return;
       npc.phase+=dt*motionScale;npc.turnTimer-=dt;
       if(npc.turnTimer<=0){
         npc.turnTimer=rand(3,7);
@@ -2912,21 +3461,37 @@ function startGame(THREE) {
       npc.parts.forEach((part,index)=>{part.rotation.x=Math.sin(npc.phase*5+index*Math.PI)*.08});
     });
     fishSwim.forEach(f=>{
+      const nearby=(f.x-player.x)**2+(f.z-player.z)**2<90*90;
+      f.group.visible=nearby;
+      if(!nearby)return;
       f.phase+=dt*f.speed*motionScale;f.group.position.x=f.x+Math.cos(f.phase)*2;
       f.group.position.z=f.z+Math.sin(f.phase*.8)*1.2;f.group.rotation.y=-Math.sin(f.phase)*.8;
     });
-    landmarks.forEach(site=>(site.animations||[]).forEach(animation=>{
-      animation.object.rotation[animation.axis]+=dt*.65*motionScale;
-    }));
-    trees.forEach(t=>{t.g.rotation.z=gameSettings.reducedMotion?0:Math.sin(time*.6+t.phase)*.008});
-    pickups.forEach(p=>{if(!p.got){p.group.rotation.y+=dt*.45*motionScale;p.group.position.y=.04+(gameSettings.reducedMotion?0:Math.sin(time*2+p.phase)*.04)}});
+    landmarks.forEach(site=>{
+      const nearby=(site.x-player.x)**2+(site.z-player.z)**2<150*150;
+      site.group.visible=nearby;
+      if(!nearby)return;
+      (site.animations||[]).forEach(animation=>{animation.object.rotation[animation.axis]+=dt*.65*motionScale});
+    });
+    trees.forEach(t=>{
+      if((t.g.position.x-player.x)**2+(t.g.position.z-player.z)**2>110*110)return;
+      t.g.rotation.z=gameSettings.reducedMotion?0:Math.sin(time*.6+t.phase)*.008;
+    });
+    pickups.forEach(p=>{
+      if(p.got)return;
+      const nearby=(p.x-player.x)**2+(p.z-player.z)**2<110*110;
+      p.group.visible=nearby;
+      if(nearby){p.group.rotation.y+=dt*.45*motionScale;p.group.position.y=.04+(gameSettings.reducedMotion?0:Math.sin(time*2+p.phase)*.04)}
+    });
     const bonuses=getBonuses(),hour=gameClock*24;
     playerLantern.visible=bonuses.lantern&&(hour<6||hour>18||playerState.inCave);
     updateDayNight(dt);
+    updateNatureSounds(dt,hour);
     applySeasonVisuals();updateWeather(dt);
     predatorRepelTimer=Math.max(0,predatorRepelTimer-dt);updatePredators(dt,hour);
     if(toastTime>0){toastTime-=dt;if(toastTime<=0)$('toast').classList.remove('show')}
-    updateHud();
+    hudTimer+=dt;
+    if(hudTimer>=.1){hudTimer%=.1;updateHud()}
     const lineIsOut=fishing!=='ready'&&Boolean(castPos);
     line.visible=lineIsOut;
     if(lineIsOut){
