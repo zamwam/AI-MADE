@@ -395,6 +395,7 @@ const GAME_CONFIG = {
     { name:'Moonwell Leviathan', icon:'🌑', rarity:'Mythic', color:0x79c6d3, min:32, max:92, value:1400, water:'cave', boss:true, bossId:'moonleviathan', caveId:'moonwell-cave', pattern:['reel','brace','reel','brace','reel','brace','brace','reel','brace','reel'] }
   ]
 };
+const ECONOMY={purchaseMultiplier:1.25,fishSaleMultiplier:.9};
 const generatedLandmarkTypes=[
   {type:'arch',name:'Stone Arch',description:'A weatherworn arch frames a quiet stretch of wilderness.'},
   {type:'ruins',name:'Old Ruins',description:'Moss-covered stonework hints at a settlement long forgotten.'},
@@ -450,6 +451,7 @@ function startGame(THREE) {
   const $ = id => document.getElementById(id);
   const rand = (a,b) => a + Math.random() * (b-a);
   const clamp = THREE.MathUtils.clamp;
+  const priceOf=basePrice=>Math.ceil(basePrice*ECONOMY.purchaseMultiplier);
   const SAVE_KEY='wildrunSaveV1';
   let savedState=null;
   try {
@@ -2380,35 +2382,35 @@ function startGame(THREE) {
   function renderCatalogCards(goods,containerId,rods=[]){
     const cards=goods.map(key=>{
       const item=GAME_CONFIG.items[key],owned=ownedGear.has(key),equipped=equippedGear.has(key);
-      const price=item.price.toLocaleString();
-      const action=item.kind==='gear'?(owned?(equipped?'EQUIPPED · UNEQUIP':'EQUIP'): `BUY · $${price}`):`BUY ONE · $${price}`;
-      const disabled=item.kind==='gear'?(!owned&&money<item.price):money<item.price;
-      return `<div class="shopcard"><b>${item.icon} ${item.name}${item.kind==='gear'?` · ${owned?'OWNED':'$'+price}`:` · $${price}`}</b><br>${item.description}<button data-item="${key}" ${disabled?'disabled':''}>${action}</button></div>`;
+      const price=priceOf(item.price),priceLabel=price.toLocaleString();
+      const action=item.kind==='gear'?(owned?(equipped?'EQUIPPED · UNEQUIP':'EQUIP'): `BUY · $${priceLabel}`):`BUY ONE · $${priceLabel}`;
+      const disabled=item.kind==='gear'?(!owned&&money<price):money<price;
+      return `<div class="shopcard"><b>${item.icon} ${item.name}${item.kind==='gear'?` · ${owned?'OWNED':'$'+priceLabel}`:` · $${priceLabel}`}</b><br>${item.description}<button data-item="${key}" ${disabled?'disabled':''}>${action}</button></div>`;
     });
     rods.forEach(rod=>{
-      const owned=ownedRods.has(rod.key),equipped=equippedRod===rod.key;
-      const action=owned?(equipped?'EQUIPPED':'EQUIP'):`BUY · $${rod.price}`;
-      cards.push(`<div class="shopcard"><b>${rod.icon} ${rod.name} · ${owned?'OWNED':'$'+rod.price}</b><br>${rod.description}<br>Luck +${Math.round(rod.luck*100)}% · Cast +${rod.castBonus}m · Reel +${Math.round(rod.reelBonus*100)}%<button data-rod="${rod.key}" ${!owned&&money<rod.price?'disabled':''}>${action}</button></div>`);
+      const owned=ownedRods.has(rod.key),equipped=equippedRod===rod.key,price=priceOf(rod.price),priceLabel=price.toLocaleString();
+      const action=owned?(equipped?'EQUIPPED':'EQUIP'):`BUY · $${priceLabel}`;
+      cards.push(`<div class="shopcard"><b>${rod.icon} ${rod.name} · ${owned?'OWNED':'$'+priceLabel}</b><br>${rod.description}<br>Luck +${Math.round(rod.luck*100)}% · Cast +${rod.castBonus}m · Reel +${Math.round(rod.reelBonus*100)}%<button data-rod="${rod.key}" ${!owned&&money<price?'disabled':''}>${action}</button></div>`);
     });
     const container=$(containerId);
     if(containerId==='shopCards')$('shopMoney').textContent='$'+money.toLocaleString();
     container.innerHTML=cards.join('');
     container.querySelectorAll('[data-item]').forEach(button=>button.addEventListener('click',()=>{
-      const key=button.dataset.item,item=GAME_CONFIG.items[key];
+      const key=button.dataset.item,item=GAME_CONFIG.items[key],price=priceOf(item.price);
       if(item.kind==='gear'&&ownedGear.has(key)){
         if(equippedGear.has(key))equippedGear.delete(key);else equippedGear.add(key);
         saveGame();renderCatalogCards(goods,containerId,rods);updateHud();notify(`${item.name.toUpperCase()} ${equippedGear.has(key)?'EQUIPPED':'UNEQUIPPED'}`);return;
       }
-      if(money<item.price){notify('NOT ENOUGH COINS');return}
-      money-=item.price;
+      if(money<price){notify('NOT ENOUGH COINS');return}
+      money-=price;
       if(item.kind==='gear'){ownedGear.add(key);equippedGear.add(key)}
       else inventory[key]=(inventory[key]||0)+1;
       saveGame();renderCatalogCards(goods,containerId,rods);renderHotbar();updateHud();notify(`BOUGHT ${item.name.toUpperCase()}`);
     }));
     container.querySelectorAll('[data-rod]').forEach(button=>button.addEventListener('click',()=>{
-      const rod=GAME_CONFIG.rods.find(item=>item.key===button.dataset.rod);
+      const rod=GAME_CONFIG.rods.find(item=>item.key===button.dataset.rod),price=priceOf(rod.price);
       if(ownedRods.has(rod.key))equippedRod=rod.key;
-      else if(money>=rod.price){money-=rod.price;ownedRods.add(rod.key);equippedRod=rod.key}
+      else if(money>=price){money-=price;ownedRods.add(rod.key);equippedRod=rod.key}
       else{notify('NOT ENOUGH COINS');return}
       updateRodAppearance();saveGame();renderCatalogCards(goods,containerId,rods);updateHud();notify(`${rod.name.toUpperCase()} EQUIPPED`);
     }));
@@ -2493,7 +2495,7 @@ function startGame(THREE) {
   function upgradeHomeTier(){
     const tier=HOME_TIERS.find(item=>item.tier===homeTier+1);
     if(!tier)return;
-    const cost=Math.ceil(tier.cost*prestigeDifficulty()),wood=tier.wood+prestigeLevel*2;
+    const cost=priceOf(tier.cost*prestigeDifficulty()),wood=tier.wood+prestigeLevel*2;
     if(money<cost||inventory.wood<wood||fishCaught<tier.fish||bossesDefeated.size<tier.bosses){
       notify('MORE COINS, LUMBER, FISHING EXPERIENCE, OR BOSS TROPHIES ARE NEEDED');return;
     }
@@ -2541,21 +2543,21 @@ function startGame(THREE) {
     $('homeMoney').textContent='$'+money.toLocaleString();
     const nextTier=HOME_TIERS.find(item=>item.tier===homeTier+1);
     if(nextTier){
-      const cost=Math.ceil(nextTier.cost*prestigeDifficulty()),wood=nextTier.wood+prestigeLevel*2;
+      const cost=priceOf(nextTier.cost*prestigeDifficulty()),wood=nextTier.wood+prestigeLevel*2;
       const bossesReady=bossesDefeated.size>=nextTier.bosses;
-      $('homeProgress').innerHTML=`<b>HOME TIER ${homeTier} / 5 · ${nextTier.name}</b>${nextTier.description}<p>Requirements: $${cost} · ${wood} wood · ${nextTier.fish} fish caught · ${nextTier.bosses} boss ${nextTier.bosses===1?'trophy':'trophies'}</p><button id="buildHomeTier" ${money<cost||inventory.wood<wood||fishCaught<nextTier.fish||!bossesReady?'disabled':''}>BUILD TIER ${nextTier.tier}</button>`;
+      $('homeProgress').innerHTML=`<b>HOME TIER ${homeTier} / 5 · ${nextTier.name}</b>${nextTier.description}<p>Requirements: $${cost.toLocaleString()} · ${wood} wood · ${nextTier.fish} fish caught · ${nextTier.bosses} boss ${nextTier.bosses===1?'trophy':'trophies'}</p><button id="buildHomeTier" ${money<cost||inventory.wood<wood||fishCaught<nextTier.fish||!bossesReady?'disabled':''}>BUILD TIER ${nextTier.tier}</button>`;
       $('buildHomeTier').addEventListener('click',upgradeHomeTier);
     }else $('homeProgress').innerHTML='<b>HOME TIER 5 / 5 · WILDRUN LODGE</b>Campaign complete. Both cave bosses are the final prestige challenge.';
     const prestigeReady=homeTier>=5&&bossesDefeated.size>=GAME_CONFIG.caves.length;
     $('prestigeProgress').innerHTML=`<b>PRESTIGE ${prestigeLevel}</b>Difficulty multiplier: ×${prestigeDifficulty().toFixed(2)}. Prestige resets your run while keeping owned rods, gear, cabin comforts, and decor.<p>Requirement: Tier 5 lodge and both cave bosses defeated.</p><button id="prestigeButton" ${prestigeReady?'':'disabled'}>PRESTIGE · RESET & RAISE DIFFICULTY</button>`;
     $('prestigeButton').addEventListener('click',prestige);
     $('homeUpgrades').innerHTML=CABIN_UPGRADES.map(upgrade=>{
-      const owned=cabinUpgrades[upgrade.key];
-      return `<div class="homecard"><b>${upgrade.icon} ${upgrade.name}</b>${upgrade.description}<button data-home-upgrade="${upgrade.key}" ${owned||money<upgrade.cost?'disabled':''}>${owned?'INSTALLED':`UPGRADE · $${upgrade.cost}`}</button></div>`;
+      const owned=cabinUpgrades[upgrade.key],price=priceOf(upgrade.cost);
+      return `<div class="homecard"><b>${upgrade.icon} ${upgrade.name}</b>${upgrade.description}<button data-home-upgrade="${upgrade.key}" ${owned||money<price?'disabled':''}>${owned?'INSTALLED':`UPGRADE · $${price.toLocaleString()}`}</button></div>`;
     }).join('');
     $('cabinThemes').innerHTML=Object.entries(CABIN_THEMES).map(([key,theme])=>{
-      const owned=ownedCabinThemes.has(key),active=cabinTheme===key;
-      return `<div class="homecard"><b>🎨 ${theme.name}</b>${active?'Current cabin palette':`Warm interior and exterior color set.`}<button data-cabin-theme="${key}" ${!owned&&money<theme.cost?'disabled':''}>${active?'APPLIED':owned?'APPLY':`UNLOCK · $${theme.cost}`}</button></div>`;
+      const owned=ownedCabinThemes.has(key),active=cabinTheme===key,price=priceOf(theme.cost);
+      return `<div class="homecard"><b>🎨 ${theme.name}</b>${active?'Current cabin palette':`Warm interior and exterior color set.`}<button data-cabin-theme="${key}" ${!owned&&money<price?'disabled':''}>${active?'APPLIED':owned?'APPLY':`UNLOCK · $${price.toLocaleString()}`}</button></div>`;
     }).join('');
     $('characterStyles').innerHTML=Object.entries(CHARACTER_STYLES).map(([key,style])=>
       `<button type="button" data-character-style="${key}" class="${characterStyle===key?'active':''}">${style.name}</button>`
@@ -2568,8 +2570,10 @@ function startGame(THREE) {
     $('gardenHarvest').disabled=gardenHarvestDay===worldDay;
     $('homeUpgrades').querySelectorAll('[data-home-upgrade]').forEach(button=>button.addEventListener('click',()=>{
       const upgrade=CABIN_UPGRADES.find(item=>item.key===button.dataset.homeUpgrade);
-      if(!upgrade||cabinUpgrades[upgrade.key]||money<upgrade.cost)return;
-      money-=upgrade.cost;cabinUpgrades[upgrade.key]=true;
+      if(!upgrade)return;
+      const price=priceOf(upgrade.cost);
+      if(cabinUpgrades[upgrade.key]||money<price)return;
+      money-=price;cabinUpgrades[upgrade.key]=true;
       if(upgrade.key==='porch')buildCabinPorch();
       if(upgrade.key==='garden')buildCabinGarden();
       if(upgrade.key==='trophyWall')updateTrophyDisplay();
@@ -2579,9 +2583,10 @@ function startGame(THREE) {
     $('cabinThemes').querySelectorAll('[data-cabin-theme]').forEach(button=>button.addEventListener('click',()=>{
       const key=button.dataset.cabinTheme,theme=CABIN_THEMES[key];
       if(!theme)return;
+      const price=priceOf(theme.cost);
       if(!ownedCabinThemes.has(key)){
-        if(money<theme.cost)return;
-        money-=theme.cost;ownedCabinThemes.add(key);
+        if(money<price)return;
+        money-=price;ownedCabinThemes.add(key);
       }
       applyCabinTheme(key);saveGame();renderHome();updateHud();notify(`${theme.name.toUpperCase()} CABIN THEME APPLIED`);
     }));
@@ -2916,7 +2921,7 @@ function startGame(THREE) {
   }
   function catchFish(){
     const fish=fishOnLine||chooseFish();
-    const weight=rand(fish.min,fish.max),value=Math.max(1,Math.round(fish.value*weight*(fish.boss?0.1:fish.rarity==='Legendary'?1.5:fish.rarity==='Rare'?1.25:1)));
+    const weight=rand(fish.min,fish.max),value=Math.max(1,Math.round(fish.value*weight*(fish.boss?0.1:fish.rarity==='Legendary'?1.5:fish.rarity==='Rare'?1.25:1)*ECONOMY.fishSaleMultiplier));
     const bonuses=getBonuses(),caught={...fish,weight:weight.toFixed(2),value:Math.round(value*(1+bonuses.sellBonus))};
     inventory.fish.unshift(caught);fishCaught++;skillPointCatchProgress++;
     const earnedSkillPoint=skillPointCatchProgress>=10;
