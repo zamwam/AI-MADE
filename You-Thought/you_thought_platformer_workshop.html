@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOU THOUGHT — Platformer Workshop</title>
+<style>
+:root{--bg:#10131b;--panel:#191e2a;--panel2:#202737;--line:#30394b;--text:#e9eef8;--muted:#98a4b8;--accent:#8b7cff;--green:#55d6a1;--red:#ff657a;--yellow:#f2c66d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 Inter,Segoe UI,Arial,sans-serif;height:100vh;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button{border:1px solid var(--line);background:#252d3d;border-radius:8px;padding:8px 11px;cursor:pointer}button:hover{border-color:var(--accent);background:#30394d}button.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:700}button.danger{color:#ff9aa7}button.active{background:#5145a5;border-color:#a89fff}
+.top{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#151a24}.brand{font-weight:800;letter-spacing:1.5px}.brand span{color:var(--accent)}.topgroup{display:flex;gap:8px;align-items:center}.status{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:218px minmax(300px,1fr) 290px;height:calc(100vh - 58px)}.sidebar{background:var(--panel);padding:14px;overflow:auto}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:8px 0 12px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool{min-height:60px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px}.tool b{font-size:13px}.tool small{font-size:11px;color:var(--muted)}.tool .ico{font-size:18px}.section{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.center{display:flex;flex-direction:column;min-width:0;background:#0c1017}.canvasbar{height:46px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px}.canvaswrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:18px;background-image:radial-gradient(#283044 1px,transparent 1px);background-size:18px 18px}.stage{position:relative;box-shadow:0 18px 60px #0009;border:1px solid #39445a;max-width:100%;max-height:100%}canvas{display:block;max-width:100%;max-height:100%;background:#141b29;image-rendering:pixelated}.bottom{height:32px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:var(--muted);font-size:11px}.field{margin:10px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#111722;border:1px solid var(--line);border-radius:7px;padding:8px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}.field textarea{min-height:65px;resize:vertical}.row{display:flex;gap:7px}.row>*{flex:1;min-width:0}.check{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.check input{width:auto}.empty{color:var(--muted);font-size:13px;line-height:1.6;padding:12px;background:#111722;border-radius:8px}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#2b3345;color:#c5cce0;font-size:10px}.eventcard{background:#111722;border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0}.eventcard strong{font-size:12px}.eventcard small{color:var(--muted)}.modalback{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:5}.modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(480px,92vw);box-shadow:0 20px 80px #000b}.modal h2{margin:0 0 8px}.modal p{color:var(--muted)}.toast{position:fixed;bottom:45px;left:50%;transform:translateX(-50%);background:#252d3d;border:1px solid var(--line);padding:9px 14px;border-radius:8px;display:none;z-index:8}.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:170px 1fr}.right{display:none}.sidebar{padding:9px}.tool{min-height:54px}.tool small{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">YOU <span>THOUGHT</span> <span class="pill">PLATFORMER WORKSHOP</span></div>
+ <div class="topgroup"><span class="status" id="saveStatus">Unsaved project</span><button id="newBtn">New</button><button id="saveBtn">Save project</button><button id="loadBtn">Load</button><button class="primary" id="playBtn">▶ Playtest</button></div>
+</header>
+<div class="layout">
+ <aside class="sidebar left">
+  <h3>Build tools</h3>
+  <div class="tools" id="tools">
+   <button class="tool active" data-tool="select"><span class="ico">↖</span><b>Select</b><small>Move / edit objects</small></button>
+   <button class="tool" data-tool="platform"><span class="ico">▬</span><b>Platform</b><small>Solid ground</small></button>
+   <button class="tool" data-tool="hazard"><span class="ico">▲</span><b>Hazard</b><small>Resets player</small></button>
+   <button class="tool" data-tool="exit"><span class="ico">🚪</span><b>Exit</b><small>Finish the level</small></button>
+   <button class="tool" data-tool="sign"><span class="ico">🪧</span><b>Sign</b><small>Press E to read</small></button>
+   <button class="tool" data-tool="button"><span class="ico">●</span><b>Button</b><small>Triggers actions</small></button>
+   <button class="tool" data-tool="spawn"><span class="ico">◆</span><b>Player start</b><small>Starting position</small></button>
+  </div>
+  <div class="section"><h3>Level settings</h3>
+   <div class="field"><label>Level name</label><input id="levelName" value="First Test Level"></div>
+   <div class="row"><div class="field"><label>Width</label><input id="worldW" type="number" min="640" max="2400" step="80" value="960"></div><div class="field"><label>Height</label><input id="worldH" type="number" min="360" max="1200" step="40" value="540"></div></div>
+   <label class="check"><input type="checkbox" id="gridToggle" checked> Show editor grid</label>
+  </div>
+  <div class="section"><h3>Quick start</h3><p class="hint">Choose a tool, then click the canvas to place it. Select an object to edit it. Drag objects to reposition them. Use Playtest to try your level.</p><p class="hint">Controls: A/D or ←/→ move · Space/W/↑ jump · E interact · Esc stop.</p></div>
+ </aside>
+ <main class="center">
+  <div class="canvasbar"><div><span id="modeLabel">EDITOR</span> <span class="pill" id="toolLabel">SELECT</span></div><div class="topgroup"><button id="zoomOut">−</button><span id="zoomLabel" class="status">100%</span><button id="zoomIn">+</button><button id="deleteBtn" class="danger">Delete selected</button></div></div>
+  <div class="canvaswrap"><div class="stage"><canvas id="game" width="960" height="540"></canvas></div></div>
+  <div class="bottom"><span id="coords">X: 0 · Y: 0</span><span>YOU THOUGHT ENGINE · prototype 0.1</span><span id="objectCount">0 objects</span></div>
+ </main>
+ <aside class="sidebar right">
+  <h3>Inspector</h3>
+  <div id="inspector"><div class="empty">Nothing selected. Choose Select and click an object, or place something using the build tools.</div></div>
+ </aside>
+</div>
+<div class="modalback" id="messageModal"><div class="modal"><h2 id="modalTitle">Message</h2><p id="modalText"></p><button class="primary" id="modalOk">Continue</button></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let world={width:960,height:540,name:'First Test Level',objects:[],spawn:{x:70,y:430}};
+let selected=null,tool='select',zoom=1,playing=false,keys={},player={x:70,y:430,w:26,h:36,vx:0,vy:0,onGround:false},cameraX=0,drag=null,last=0,raf=0;
+let nextId=1,nearInteract=null,toastTimer;
+const defaults={
+ platform:{x:0,y:0,w:160,h:24,color:'#66758f',solid:true},
+ hazard:{x:0,y:0,w:90,h:22,color:'#ff536d'},
+ exit:{x:0,y:0,w:46,h:70,color:'#55d6a1'},
+ sign:{x:0,y:0,w:34,h:42,color:'#e6b75c',text:'Do not trust the floor.'},
+ button:{x:0,y:0,w:34,h:24,color:'#8b7cff',label:'Button',trigger:'interact',action:'message',value:'You pressed the button.'}
+};
+const uid=()=>nextId++;
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',1900)}
+function setTool(t){if(playing)return;tool=t;document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));$('toolLabel').textContent=t.toUpperCase()}
+function resizeCanvas(){canvas.width=world.width;canvas.height=world.height;draw()}
+function rect(o){return {x:o.x,y:o.y,w:o.w,h:o.h}}
+function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function selectedObj(){return world.objects.find(o=>o.id===selected)}
+function updateCount(){$('objectCount').textContent=world.objects.length+' objects'}
+function mark(){ $('saveStatus').textContent='Unsaved changes'}
+function addObject(type,x,y){
+ if(type==='spawn'){world.spawn={x,y};selected='spawn';renderInspector();mark();return}
+ const d=structuredClone(defaults[type]);const o={id:uid(),type,...d,x:Math.round(x/20)*20,y:Math.round(y/20)*20};
+ if(type==='platform'){o.w=160;o.h=22}
+ if(type==='hazard'){o.w=90;o.h=20}
+ if(type==='exit'){o.w=46;o.h=70}
+ if(type==='sign'){o.w=34;o.h=42}
+ if(type==='button'){o.w=38;o.h=25}
+ world.objects.push(o);selected=o.id;renderInspector();updateCount();mark()
+}
+function worldPos(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+function findObject(p){for(let i=world.objects.length-1;i>=0;i--){const o=world.objects[i];if(p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h)return o}return null}
+canvas.addEventListener('pointerdown',e=>{
+ if(playing)return;const p=worldPos(e);canvas.setPointerCapture(e.pointerId);
+ if(tool==='select'){const o=findObject(p);selected=o?o.id:null;if(!o&&Math.abs(p.x-world.spawn.x)<24&&Math.abs(p.y-world.spawn.y)<30)selected='spawn';drag=selected?{x:p.x,y:p.y,obj:selectedObj(),spawn:selected==='spawn'}:null;renderInspector();draw();return}
+ addObject(tool,p.x,p.y);draw()
+});
+canvas.addEventListener('pointermove',e=>{const p=worldPos(e);$('coords').textContent=`X: ${Math.round(p.x)} · Y: ${Math.round(p.y)}`;if(drag&&drag.obj){drag.obj.x=Math.round((drag.obj.x+p.x-drag.x)/10)*10;drag.obj.y=Math.round((drag.obj.y+p.y-drag.y)/10)*10;drag.x=p.x;drag.y=p.y;renderInspector();mark();draw()}else if(drag?.spawn){world.spawn.x=Math.round((world.spawn.x+p.x-drag.x)/10)*10;world.spawn.y=Math.round((world.spawn.y+p.y-drag.y)/10)*10;drag.x=p.x;drag.y=p.y;renderInspector();mark();draw()}});
+canvas.addEventListener('pointerup',()=>{drag=null});
+document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+function field(label,key,value,type='text',extra=''){return `<div class="field"><label>${label}</label><input data-key="${key}" type="${type}" value="${esc(value??'')}" ${extra}></div>`}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderInspector(){
+ const box=$('inspector');let o=selectedObj();
+ if(selected==='spawn'){box.innerHTML='<span class="pill">PLAYER START</span><p class="hint">This is where the player appears when the level starts.</p>'+field('X position','sx',world.spawn.x,'number')+field('Y position','sy',world.spawn.y,'number');bindFields(null);return}
+ if(!o){box.innerHTML='<div class="empty">Nothing selected. Select an object on the canvas to edit its properties.</div>';return}
+ let h=`<span class="pill">${o.type.toUpperCase()} · ID ${o.id}</span><div class="row">${field('X','x',o.x,'number')}${field('Y','y',o.y,'number')}</div><div class="row">${field('Width','w',o.w,'number')}${field('Height','h',o.h,'number')}</div>`;
+ if(o.type==='platform')h+=field('Color','color',o.color,'color')+'<label class="check"><input data-key="solid" type="checkbox" '+(o.solid?'checked':'')+'> Solid collision</label>';
+ if(o.type==='hazard')h+=field('Color','color',o.color,'color')+'<p class="hint">Touching this resets the player to the start.</p>';
+ if(o.type==='exit')h+=field('Color','color',o.color,'color')+field('Victory message','message',o.message||'You escaped.','text');
+ if(o.type==='sign')h+=field('Sign text','text',o.text,'textarea')+'<p class="hint">The player presses E nearby to read this sign.</p>';
+ if(o.type==='button'){
+ h+=field('Button label','label',o.label,'text')+`<div class="field"><label>Activation</label><select data-key="trigger"><option value="interact" ${o.trigger==='interact'?'selected':''}>Press E nearby</option><option value="touch" ${o.trigger==='touch'?'selected':''}>Touch button</option></select></div>`;
+ h+=`<div class="field"><label>Action</label><select data-key="action">${[['message','Show message'],['toggle','Toggle object visibility'],['teleport','Teleport player'],['move','Move object'],['gravity','Change gravity'],['kill','Reset player'],['win','Complete level']].map(([v,l])=>`<option value="${v}" ${o.action===v?'selected':''}>${l}</option>`).join('')}</select></div>`;
+ h+=field('Target object ID (toggle/move)','target',o.target||'','number')+field('Value / message','value',o.value||'You activated it.','text');
+ if(o.action==='teleport')h+=`<div class="row">${field('Teleport X','tx',o.tx??world.spawn.x,'number')}${field('Teleport Y','ty',o.ty??world.spawn.y,'number')}</div>`;
+ if(o.action==='move')h+=`<div class="row">${field('Destination X','tx',o.tx??o.x,'number')}${field('Destination Y','ty',o.ty??o.y,'number')}</div>`;
+ if(o.action==='gravity')h+=field('Gravity multiplier','gravity',o.gravity??1,'number');
+ }
+ h+=`<div class="section"><button class="danger" id="removeObject">Delete object</button></div>`;
+ box.innerHTML=h;bindFields(o);$('removeObject').onclick=()=>deleteSelected();
+}
+function bindFields(o){
+ $('inspector').querySelectorAll('[data-key]').forEach(el=>{const key=el.dataset.key;el.addEventListener('change',()=>{const val=el.type==='checkbox'?el.checked:el.type==='number'||el.type==='range'?Number(el.value):el.type==='color'?el.value:el.value;if(o)o[key]=val;else if(key==='sx')world.spawn.x=val;else if(key==='sy')world.spawn.y=val;if(key==='action')renderInspector();mark();draw()})})
+}
+function deleteSelected(){if(selected==='spawn'){toast('Player start cannot be deleted');return}world.objects=world.objects.filter(o=>o.id!==selected);selected=null;renderInspector();updateCount();mark();draw()}
+$('deleteBtn').onclick=deleteSelected;
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#141b29';ctx.fillRect(0,0,canvas.width,canvas.height);
+ if($('gridToggle').checked){ctx.strokeStyle='#202a3d';ctx.lineWidth=1;for(let x=0;x<world.width;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,world.height);ctx.stroke()}for(let y=0;y<world.height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(world.width,y);ctx.stroke()}}
+ ctx.fillStyle='#252f43';ctx.fillRect(0,world.height-20,world.width,20);
+ for(const o of world.objects){drawObject(o);if(!playing&&o.id===selected){ctx.strokeStyle='#fff';ctx.setLineDash([5,4]);ctx.lineWidth=2;ctx.strokeRect(o.x-3,o.y-3,o.w+6,o.h+6);ctx.setLineDash([])}}
+ if(!playing){ctx.fillStyle='#8b7cff';ctx.beginPath();ctx.moveTo(world.spawn.x,world.spawn.y);ctx.lineTo(world.spawn.x-10,world.spawn.y-15);ctx.lineTo(world.spawn.x+10,world.spawn.y-15);ctx.closePath();ctx.fill();ctx.fillStyle='#c7c0ff';ctx.font='11px Arial';ctx.fillText('START',world.spawn.x-17,world.spawn.y-21)}
+ if(playing){ctx.fillStyle='#f4f6ff';ctx.fillRect(player.x,player.y,player.w,player.h);ctx.fillStyle='#141b29';ctx.fillRect(player.x+16,player.y+9,4,4)}
+}
+function drawObject(o){
+ ctx.save();ctx.fillStyle=o.color||'#8b7cff';ctx.strokeStyle='#10131b';ctx.lineWidth=2;
+ if(o.type==='platform'){ctx.fillRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#ffffff25';ctx.fillRect(o.x,o.y,o.w,4)}
+ if(o.type==='hazard'){ctx.beginPath();let n=Math.max(1,Math.floor(o.w/18));for(let i=0;i<n;i++){let x=o.x+i*o.w/n;ctx.moveTo(x,o.y+o.h);ctx.lineTo(x+o.w/n/2,o.y);ctx.lineTo(x+o.w/n,o.y+o.h)}ctx.fill()}
+ if(o.type==='exit'){ctx.fillRect(o.x,o.y,o.w,o.h);ctx.fillStyle='#173a31';ctx.fillRect(o.x+8,o.y+8,o.w-16,o.h-8);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(o.x+o.w-13,o.y+o.h/2,2,0,Math.PI*2);ctx.fill()}
+ if(o.type==='sign'){ctx.fillRect(o.x+14,o.y+22,6,o.h-22);ctx.fillRect(o.x,o.y,o.w,o.h-18);ctx.fillStyle='#352817';ctx.font='bold 15px Arial';ctx.fillText('!',o.x+13,o.y+17)}
+ if(o.type==='button'){ctx.fillRect(o.x,o.y+8,o.w,o.h-8);ctx.beginPath();ctx.arc(o.x+o.w/2,o.y+8,o.w/2,Math.PI,0);ctx.fill()}
+ ctx.restore()
+}
+function showModal(title,msg){$('modalTitle').textContent=title;$('modalText').textContent=msg;$('messageModal').style.display='flex'}
+$('modalOk').onclick=()=>$('messageModal').style.display='none';
+function startPlay(){playing=true;player={x:world.spawn.x,y:world.spawn.y-36,w:26,h:36,vx:0,vy:0,onGround:false,gravity:1};nearInteract=null;$('modeLabel').textContent='PLAYTEST';$('playBtn').textContent='■ Stop';$('playBtn').classList.add('danger');$('deleteBtn').disabled=true;setTool('select');$('inspector').innerHTML='<div class="empty">Playtest running.<br>Move: A/D or arrows<br>Jump: Space, W or Up<br>Interact: E<br>Stop: Esc</div>';last=performance.now();cancelAnimationFrame(raf);loop(last)}
+function stopPlay(){playing=false;cancelAnimationFrame(raf);$('modeLabel').textContent='EDITOR';$('playBtn').textContent='▶ Playtest';$('playBtn').classList.remove('danger');$('deleteBtn').disabled=false;renderInspector();draw()}
+$('playBtn').onclick=()=>playing?stopPlay():startPlay();
+function resetPlayer(){player.x=world.spawn.x;player.y=world.spawn.y-36;player.vx=player.vy=0;player.gravity=1}
+function activate(o){
+ switch(o.action){
+ case'message':showModal(o.label||'Game message',o.value||'');break;
+ case'toggle':{let t=world.objects.find(x=>x.id===Number(o.target));if(t)t.hidden=!t.hidden;else toast('Target ID not found');break}
+ case'teleport':player.x=Number(o.tx)||0;player.y=Number(o.ty)||0;player.vx=player.vy=0;break;
+ case'move':{let t=world.objects.find(x=>x.id===Number(o.target));if(t){t.x=Number(o.tx)||0;t.y=Number(o.ty)||0}else toast('Target ID not found');break}
+ case'gravity':player.gravity=Number(o.gravity)||1;break;
+ case'kill':resetPlayer();break;
+ case'win':showModal('Level complete',o.value||'You escaped.');break;
+ }
+ draw()
+}
+function interact(){if(!nearInteract)return;const o=nearInteract;if(o.type==='sign')showModal('Sign',o.text||'');if(o.type==='button'&&o.trigger==='interact')activate(o)}
+window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(playing&&e.key.toLowerCase()==='e')interact();if(playing&&e.key==='Escape')stopPlay();if(!playing&&e.key==='Delete')deleteSelected()});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function loop(now){if(!playing)return;let dt=Math.min((now-last)/16.67,2);last=now;
+ const left=keys.a||keys.arrowleft,right=keys.d||keys.arrowright,jump=keys[' ']||keys.w||keys.arrowup;
+ player.vx=left?-3.5:right?3.5:0;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(world.width-player.w,player.x));
+ if(jump&&player.onGround){player.vy=-10.5;player.onGround=false}
+ player.vy+=0.48*(player.gravity||1)*dt;player.y+=player.vy*dt;player.onGround=false;
+ const prevY=player.y-player.vy*dt;
+ for(const o of world.objects){if(o.hidden)continue;if(o.type==='platform'&&o.solid!==false){if(player.x+player.w>o.x&&player.x<o.x+o.w&&prevY+player.h<=o.y+8&&player.y+player.h>=o.y&&player.vy>=0){player.y=o.y-player.h;player.vy=0;player.onGround=true}}}
+ if(player.y>world.height+80)resetPlayer();
+ nearInteract=null;
+ for(const o of world.objects){if(o.hidden)continue;if(!hit(player,rect(o)))continue;
+  if(o.type==='hazard')resetPlayer();
+  if(o.type==='exit')showModal('Level complete',o.message||'You escaped.');
+  if(o.type==='button'&&o.trigger==='touch'&&!o._touching){activate(o);o._touching=true}
+ }
+ for(const o of world.objects){if(o._touching&&!hit(player,rect(o)))o._touching=false;if((o.type==='sign'||o.type==='button'&&o.trigger==='interact')&&Math.abs((player.x+player.w/2)-(o.x+o.w/2))<65&&Math.abs((player.y+player.h/2)-(o.y+o.h/2))<65)nearInteract=o}
+ draw();if(nearInteract){ctx.fillStyle='#fff';ctx.font='12px Arial';ctx.fillText('E  INTERACT',player.x-10,player.y-12)}
+ raf=requestAnimationFrame(loop)
+}
+$('zoomIn').onclick=()=>{zoom=Math.min(1.5,zoom+.1);$('zoomLabel').textContent=Math.round(zoom*100)+'%';canvas.style.width=(world.width*zoom)+'px';canvas.style.height=(world.height*zoom)+'px'};
+$('zoomOut').onclick=()=>{zoom=Math.max(.5,zoom-.1);$('zoomLabel').textContent=Math.round(zoom*100)+'%';canvas.style.width=(world.width*zoom)+'px';canvas.style.height=(world.height*zoom)+'px'};
+$('worldW').onchange=$('worldH').onchange=()=>{world.width=Math.max(640,Math.min(2400,Number($('worldW').value)||960));world.height=Math.max(360,Math.min(1200,Number($('worldH').value)||540));resizeCanvas();mark()};
+$('levelName').onchange=()=>{world.name=$('levelName').value;mark()};
+$('gridToggle').onchange=draw;
+function serialize(){return {version:1,world}}
+$('saveBtn').onclick=()=>{world.name=$('levelName').value;const blob=new Blob([JSON.stringify(serialize(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(world.name||'platformer-level').replace(/[^a-z0-9-_]/gi,'_')+'.json';a.click();URL.revokeObjectURL(a.href);$('saveStatus').textContent='Project exported';toast('Project saved as JSON')};
+$('loadBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const w=data.world||data;if(!Array.isArray(w.objects))throw Error('Invalid project');world=w;nextId=Math.max(1,...world.objects.map(o=>o.id+1));$('levelName').value=world.name||'Loaded level';$('worldW').value=world.width;$('worldH').value=world.height;selected=null;resizeCanvas();renderInspector();updateCount();$('saveStatus').textContent='Loaded project';toast('Project loaded')}catch(err){showModal('Could not load project','This file does not look like a valid YOU THOUGHT project.')}e.target.value=''};
+$('newBtn').onclick=()=>{if(!confirm('Start a new level? Unsaved changes will be lost.'))return;world={width:960,height:540,name:'New Level',objects:[],spawn:{x:70,y:430}};selected=null;$('levelName').value=world.name;$('worldW').value=960;$('worldH').value=540;resizeCanvas();renderInspector();updateCount();mark()};
+function init(){world.objects.push({id:uid(),type:'platform',x:0,y:500,w:960,h:40,color:'#66758f',solid:true},{id:uid(),type:'platform',x:210,y:420,w:150,h:20,color:'#66758f',solid:true},{id:uid(),type:'platform',x:430,y:340,w:150,h:20,color:'#66758f',solid:true},{id:uid(),type:'hazard',x:600,y:480,w:120,h:20,color:'#ff536d'},{id:uid(),type:'exit',x:850,y:430,w:46,h:70,color:'#55d6a1'},{id:uid(),type:'sign',x:100,y:458,w:34,h:42,color:'#e6b75c',text:'Welcome. The platforms are perfectly safe. Probably.'});updateCount();renderInspector();draw()}
+init();
+})();
+</script>
+</body>
+</html>

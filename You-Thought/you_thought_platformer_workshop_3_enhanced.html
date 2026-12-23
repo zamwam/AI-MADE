@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOU THOUGHT | Platformer Workshop 2</title>
+<style>
+:root{--bg:#0d1119;--panel:#171e2a;--panel2:#202a3a;--line:#303d51;--text:#edf2fb;--muted:#9aa9bd;--accent:#907dff;--good:#55d6a1;--bad:#ff657a;--gold:#f0c56b}
+*{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--text);font:13px/1.45 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{border:1px solid var(--line);background:#263246;border-radius:7px;padding:7px 10px;cursor:pointer}button:hover{border-color:var(--accent);background:#303d55}button.primary{background:var(--accent);border-color:var(--accent);font-weight:700}button.danger{color:#ff9aa7}button:disabled{opacity:.4;cursor:not-allowed}
+header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#141b26;border-bottom:1px solid var(--line)}.logo{font-weight:900;letter-spacing:1.6px;font-size:15px}.logo em{font-style:normal;color:var(--accent)}.top-actions{display:flex;align-items:center;gap:7px}.muted{color:var(--muted)}.tiny{font-size:11px}.layout{height:calc(100vh - 56px);display:grid;grid-template-columns:230px minmax(300px,1fr) 300px}.side{background:var(--panel);overflow:auto;padding:12px}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}h3{margin:7px 0 10px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.3px}.section{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}.search{width:100%;background:#0f1621;border:1px solid var(--line);padding:8px;border-radius:7px;margin-bottom:8px}.palette-group{margin:10px 0}.group-title{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:8px 0 6px}.palette{display:grid;grid-template-columns:1fr 1fr;gap:6px}.item{padding:8px 7px;min-height:54px;text-align:left;display:flex;flex-direction:row;align-items:center;gap:7px}.item .emoji{font-size:17px;width:22px;text-align:center}.item b{display:block;font-size:11px}.item small{display:block;color:var(--muted);font-size:9px}.item.active{border-color:var(--accent);background:#382f69}.center{display:flex;flex-direction:column;min-width:0;background:#0a0e15}.toolbar{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;border-bottom:1px solid var(--line)}.toolbar .cluster{display:flex;gap:5px;align-items:center}.canvas-wrap{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;justify-content:flex-start;padding:24px;background-image:radial-gradient(#293448 1px,transparent 1px);background-size:18px 18px}.stage{margin:auto;box-shadow:0 15px 60px #0009;border:1px solid #45516a}canvas{display:block;image-rendering:pixelated;background:#141b29}.statusbar{height:28px;border-top:1px solid var(--line);padding:5px 10px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.field{margin:9px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.field input,.field select,.field textarea{width:100%;background:#0f1621;border:1px solid var(--line);border-radius:6px;padding:7px;outline:none}.field textarea{min-height:65px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pill{font-size:9px;background:#303a50;color:#d7dded;padding:3px 7px;border-radius:20px}.hint,.empty{background:#101722;color:var(--muted);padding:10px;border-radius:7px;font-size:11px;line-height:1.6}.empty{margin-top:8px}.check{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:11px;margin:8px 0}.check input{width:auto}.inspector-actions{display:flex;gap:6px;margin-top:12px}.inspector-actions button{flex:1}.context{position:fixed;z-index:20;display:none;min-width:190px;background:#1a2332;border:1px solid #46536b;border-radius:9px;padding:5px;box-shadow:0 12px 35px #000b}.context button{width:100%;display:flex;justify-content:space-between;text-align:left;background:transparent;border:0;padding:8px}.context button:hover{background:#303d55}.context hr{border:0;border-top:1px solid var(--line);margin:4px}.modalback{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:30}.modal{width:min(520px,94vw);max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 20px 80px #000b}.modal h2{margin:0 0 7px}.modal p{color:var(--muted)}.modal-foot{display:flex;justify-content:flex-end;gap:7px;margin-top:14px}.toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#263246;border:1px solid #46536b;padding:9px 14px;border-radius:8px;display:none;z-index:40}.hidden{display:none!important}.kbd{border:1px solid #4b5870;background:#111722;padding:1px 5px;border-radius:4px;font-size:10px;color:#d8e0ee}.event-row{border:1px solid var(--line);padding:9px;border-radius:7px;margin:8px 0;background:#111722}.event-row strong{font-size:11px}.event-row p{margin:4px 0;color:var(--muted);font-size:10px}
+@media(max-width:1000px){.layout{grid-template-columns:185px minmax(250px,1fr)}.right{display:none}.side{padding:8px}}@media(max-width:650px){header{padding:0 7px}.top-actions .muted{display:none}.layout{grid-template-columns:145px minmax(220px,1fr)}.item{padding:6px 4px}.item small{display:none}}
+</style>
+<style id="workshop-enhancement-styles">
+:root{--bg:#090d16;--panel:#121a28;--panel2:#192437;--line:#293850;--accent:#9b8cff;--accent2:#6c5ce7}
+body{background:radial-gradient(ellipse at 50% -20%,#202b48 0%,#0b1120 48%,#080c14 100%);font-size:13px}
+header{height:62px;padding:0 18px;background:rgba(13,19,31,.94);backdrop-filter:blur(16px);border-bottom-color:#293650;box-shadow:0 8px 30px #0003}
+.logo{font-size:16px;letter-spacing:1.8px}.logo em{color:#aa9cff}
+.layout{height:calc(100vh - 62px);grid-template-columns:258px minmax(300px,1fr) 326px}
+.side{background:rgba(17,25,39,.96);padding:15px;scrollbar-width:thin;scrollbar-color:#394866 transparent}
+.left{border-right-color:#293850}.right{border-left-color:#293850}
+button{border-radius:9px;background:linear-gradient(180deg,#25334a,#1d293d);border-color:#35445e;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+button:hover{background:#334360;border-color:#8d7cff;box-shadow:0 4px 14px #0003}
+button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(135deg,#8d7aff,#6d5ce7);border-color:#a99cff;box-shadow:0 5px 18px #7664ef33}
+button.primary:hover{background:linear-gradient(135deg,#a394ff,#7868f2)}
+.search,.field input,.field select,.field textarea{background:#0b1220;border-color:#2b3b55;border-radius:8px}
+.search:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#9b8cff;box-shadow:0 0 0 3px #9b8cff20}
+.item{border-radius:10px;min-height:57px;background:#1a2639;border-color:#2c3b54}
+.item:hover{background:#263650}.item.active{background:linear-gradient(135deg,#3b356e,#292d53);border-color:#a294ff;box-shadow:inset 0 0 0 1px #a294ff35}
+.item .emoji{width:25px}.item b{font-size:11px}
+.center{background:#080d16}.toolbar{height:48px;background:#101827;border-bottom-color:#293850}
+.canvas-wrap{padding:30px;background-color:#0b111d;background-image:radial-gradient(#34415a 1px,transparent 1px);background-size:22px 22px}
+.stage{border:1px solid #53617e;border-radius:5px;overflow:hidden;box-shadow:0 24px 80px #000b,0 0 0 5px #ffffff05}
+.statusbar{height:31px;background:#101827;border-top-color:#293850}
+.section{border-top-color:#293850}
+.pill{background:#2a3550;color:#dcd8ff;border:1px solid #3c4867}
+.hint,.empty{background:linear-gradient(135deg,#111c2c,#0e1725);border:1px solid #26364f;border-radius:10px}
+.event-row{background:#101a2a;border-color:#2a3a54;border-radius:10px}
+.modal{background:#141e2f;border-color:#3a4965;border-radius:16px}
+.context{background:#172238;border-color:#4b5b7a;border-radius:11px}
+.context button{border-radius:7px}
+.enhance-card{margin-top:12px;padding:11px;background:linear-gradient(145deg,#18253a,#111a29);border:1px solid #2d3d59;border-radius:11px}
+.enhance-card h3{margin:0 0 9px;color:#b6c2d8}
+.enhance-row{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:7px 0}
+.enhance-row button{flex:1}
+.object-tree{display:flex;flex-direction:column;gap:4px;max-height:240px;overflow:auto;margin-top:8px}
+.tree-item{width:100%;display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;background:#111b2b;border:1px solid transparent;border-radius:7px}
+.tree-item.selected{background:#302c59;border-color:#887aff}
+.tree-item .tree-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree-item .tree-id{font-size:9px;color:#8594ad}
+.tree-item .tree-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.mini-label{font-size:10px;color:#91a0b8;text-transform:uppercase;letter-spacing:1px}
+.enhance-card input[type=range]{width:100%;accent-color:#9b8cff}
+.shortcut-grid{display:grid;grid-template-columns:1fr auto;gap:7px 12px;font-size:11px;color:#aab7ca}
+.shortcut-grid kbd{border:1px solid #465573;border-radius:5px;padding:2px 6px;background:#0b1321;color:#e2e8f5}
+#saveState{padding:4px 8px;border-radius:20px;background:#18263a;border:1px solid #30435f}
+@media(max-width:1100px){.layout{grid-template-columns:220px minmax(250px,1fr)}.right{display:none}}
+@media(max-width:650px){header{height:56px}.layout{height:calc(100vh - 56px);grid-template-columns:132px minmax(220px,1fr)}.side{padding:7px}.logo{font-size:12px}.top-actions{gap:3px}.top-actions button{padding:6px}.item{min-height:48px}.item b{font-size:10px}}
+</style>
+
+</head>
+<body>
+<header><div class="logo">YOU <em>THOUGHT</em> <span class="pill">WORKSHOP 2.0</span></div><div class="top-actions"><span class="muted tiny" id="saveState">Unsaved</span><button id="newBtn">New</button><button id="saveBtn">Save</button><button id="loadBtn">Load</button><button id="playBtn" class="primary">▶ Playtest</button></div></header>
+<div class="layout">
+<aside class="side left"><h3>Object library</h3><input class="search" id="paletteSearch" placeholder="Search 50+ objects..."><div id="palette"></div>
+<div class="section"><h3>Level settings</h3><div class="field"><label>Level name</label><input id="levelName" value="First Test Level"></div><div class="grid2"><div class="field"><label>Width</label><input id="worldW" type="number" min="640" max="4000" step="80" value="1200"></div><div class="field"><label>Height</label><input id="worldH" type="number" min="360" max="2000" step="40" value="640"></div></div><label class="check"><input type="checkbox" id="gridToggle" checked> Editor grid</label><label class="check"><input type="checkbox" id="snapToggle" checked> Snap to grid</label><div class="field"><label>Grid size</label><select id="gridSize"><option>10</option><option selected>20</option><option>40</option><option>80</option></select></div></div>
+<div class="section"><h3>Quick controls</h3><div class="hint">Place: choose an object, click canvas.<br>Select: <span class="kbd">V</span> · Delete: <span class="kbd">Del</span><br>Undo: <span class="kbd">Ctrl Z</span> · Redo: <span class="kbd">Ctrl Y</span><br>Duplicate: <span class="kbd">Ctrl D</span><br>Save: <span class="kbd">Ctrl S</span> · Play: <span class="kbd">F5</span><br>Context menu: right-click object.</div></div></aside>
+<main class="center"><div class="toolbar"><div class="cluster"><span id="mode">EDITOR</span><span class="pill" id="activeTool">SELECT</span><span class="muted tiny" id="selectionLabel"></span></div><div class="cluster"><button id="undoBtn" title="Undo Ctrl+Z">↶</button><button id="redoBtn" title="Redo Ctrl+Y">↷</button><button id="zoomOut">−</button><span class="muted tiny" id="zoomText">100%</span><button id="zoomIn">+</button><button id="fitBtn">Fit</button></div></div><div class="canvas-wrap" id="canvasWrap"><div class="stage"><canvas id="game" width="1200" height="640"></canvas></div></div><div class="statusbar"><span id="coords">X 0 · Y 0</span><span id="objectCount">0 objects</span><span>WASD / Arrows · Space jump · E interact · Esc stop</span></div></main>
+<aside class="side right"><h3>Inspector</h3><div id="inspector"><div class="empty">Select an object to edit its properties. Every object has its own settings.</div></div><div class="section"><h3>Event rules</h3><p class="hint">Create simple event logic without writing code. Example: player enters a trigger → hide a platform.</p><button id="addRule" class="primary" style="width:100%">＋ Add event rule</button><div id="rulesList"></div></div><div class="section"><h3>Project tools</h3><button id="exportCode" style="width:100%">Export level JSON</button><p class="hint">Project files store your objects, settings, and event rules. Save regularly.</p></div></aside>
+</div>
+<div class="context" id="contextMenu"><button data-act="edit">Edit properties <span>Enter</span></button><button data-act="duplicate">Duplicate <span>Ctrl+D</span></button><button data-act="copy">Copy <span>Ctrl+C</span></button><button data-act="front">Bring to front</button><button data-act="back">Send to back</button><hr><button data-act="delete" style="color:#ff9aa7">Delete <span>Del</span></button></div>
+<div class="modalback" id="modal"><div class="modal"><h2 id="modalTitle">Message</h2><p id="modalBody"></p><div id="modalExtra"></div><div class="modal-foot"><button id="modalCancel">Cancel</button><button id="modalOk" class="primary">OK</button></div></div></div><div class="toast" id="toast"></div><input id="fileInput" class="hidden" type="file" accept=".json,application/json">
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
+const TYPES=[
+['Terrain','platform','▰','Solid platform'],['Terrain','oneway','▱','One-way platform'],['Terrain','movingPlatform','↔','Moving platform'],['Terrain','crumble','▤','Crumbling platform'],['Terrain','conveyor','⇢','Conveyor belt'],['Terrain','bounce','⌃','Bounce pad'],['Terrain','ice','❄','Slippery ground'],['Terrain','wall','▥','Solid wall'],['Terrain','fakePlatform','▱','Fake platform'],['Terrain','trapdoor','▱','Trapdoor'],
+['Danger','hazard','▲','Spike hazard'],['Danger','movingHazard','✦','Moving hazard'],['Danger','laser','╱','Laser beam'],['Danger','fallingBlock','⬇','Falling block'],['Danger','crusher','⬇','Crusher'],['Danger','saw','⚙','Saw blade'],['Danger','fire','♨','Fire vent'],['Danger','acid','≈','Acid pool'],['Danger','fakeHazard','!','Fake hazard'],
+['Logic','button','●','Button'],['Logic','switch','◉','Switch'],['Logic','lever','╱','Lever'],['Logic','pressure','▣','Pressure plate'],['Logic','trigger','◎','Trigger zone'],['Logic','timer','◷','Timed trigger'],['Logic','checkpoint','⚑','Checkpoint'],['Logic','fakeCheckpoint','⚑','Fake checkpoint'],['Logic','key','◆','Key collectible'],['Logic','lockedDoor','▣','Locked door'],['Logic','door','▯','Door'],['Logic','portal','◉','Teleport portal'],
+['World','exit','🚪','Level exit'],['World','sign','🪧','Sign / message'],['World','text','T','Floating text'],['World','cameraZone','▣','Camera zone'],['World','gravityZone','↓','Gravity zone'],['World','windZone','≋','Wind zone'],['World','darkZone','◐','Darkness zone'],['World','background','▧','Backdrop object'],['World','decoration','✧','Decoration'],
+['Actors','enemy','☠','Patrol enemy'],['Actors','chaser','◉','Chaser enemy'],['Actors','npc','☺','NPC'],['Actors','movingSaw','⚙','Moving saw'],
+['Trolls','fakeExit','🚪','Fake exit'],['Trolls','teleportTrap','⇄','Teleport trap'],['Trolls','vanishingFloor','▱','Vanishing floor'],['Trolls','fakeSign','🪧','Lying sign'],['Trolls','controlSwap','⌨','Control swap zone'],['Trolls','screenGlitch','▨','Screen glitch zone'],['Trolls','fakeWin','★','Fake victory'],['Trolls','jumpscare','☻','Surprise message']
+];
+const COLORS={platform:'#65758f',oneway:'#8b9db7',movingPlatform:'#9c87ff',crumble:'#c28a62',conveyor:'#63b6b0',bounce:'#57d6a1',ice:'#75c8ee',wall:'#536078',fakePlatform:'#9a8e83',trapdoor:'#a88d6d',hazard:'#ff536d',movingHazard:'#ff806d',laser:'#ff4f82',fallingBlock:'#c56d79',crusher:'#b34d66',saw:'#e7a84e',fire:'#f27b43',acid:'#7edb83',fakeHazard:'#8a8b9a',button:'#907dff',switch:'#8b7cff',lever:'#d5ae65',pressure:'#9c87ff',trigger:'#55d6a1',timer:'#e1b45e',checkpoint:'#55d6a1',fakeCheckpoint:'#b99b69',key:'#f2cf66',lockedDoor:'#b783a0',door:'#9babc3',portal:'#b48bff',exit:'#55d6a1',sign:'#e5b966',text:'#edf2fb',cameraZone:'#638db7',gravityZone:'#8c7bce',windZone:'#65b9ce',darkZone:'#5e637c',background:'#35425b',decoration:'#8b9bb4',enemy:'#e46e7c',chaser:'#e46e7c',npc:'#66c7a5',movingSaw:'#e7a84e',fakeExit:'#b58b74',teleportTrap:'#ba82ed',vanishingFloor:'#b6a0c4',fakeSign:'#d3a66c',controlSwap:'#9d84e8',screenGlitch:'#b68ce0',fakeWin:'#d9c276',jumpscare:'#ec698d'};
+const DEFAULT_SIZE={platform:[150,22],oneway:[150,16],movingPlatform:[120,18],crumble:[120,18],conveyor:[150,22],bounce:[60,22],ice:[150,20],wall:[30,120],fakePlatform:[150,20],trapdoor:[100,18],hazard:[90,20],movingHazard:[34,34],laser:[120,8],fallingBlock:[42,42],crusher:[70,100],saw:[36,36],fire:[38,35],acid:[120,18],fakeHazard:[90,20],button:[38,25],switch:[30,38],lever:[30,38],pressure:[48,12],trigger:[100,90],timer:[40,40],checkpoint:[24,65],fakeCheckpoint:[24,65],key:[22,22],lockedDoor:[45,80],door:[45,80],portal:[48,70],exit:[48,75],sign:[38,46],text:[130,30],cameraZone:[200,150],gravityZone:[150,150],windZone:[180,100],darkZone:[180,120],background:[120,80],decoration:[50,50],enemy:[34,36],chaser:[34,36],npc:[32,38],movingSaw:[36,36],fakeExit:[48,75],teleportTrap:[65,30],vanishingFloor:[130,18],fakeSign:[38,46],controlSwap:[160,120],screenGlitch:[160,120],fakeWin:[50,50],jumpscare:[50,50]};
+const LABEL=Object.fromEntries(TYPES.map(x=>[x[1],x[3]]));
+let world={width:1200,height:640,name:'First Test Level',spawn:{x:70,y:540},objects:[],rules:[],settings:{gravity:.55,playerSpeed:3.7,jumpPower:11,background:'#141b29'}};
+let selected=null,tool='select',zoom=1,playing=false,keys={},player={},drag=null,raf=0,last=0,near=null,toastTimer,history=[],historyIndex=-1,clipboard=null,nextId=1,contextTarget=null,usedKeys={};
+const clone=o=>JSON.parse(JSON.stringify(o)),uid=()=>nextId++;
+const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+const obj=()=>world.objects.find(o=>o.id===selected);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',1800)}
+function mark(){ $('saveState').textContent='Unsaved changes';}
+function snap(v){if(!$('snapToggle').checked)return Math.round(v);let g=Number($('gridSize').value)||20;return Math.round(v/g)*g}
+function drawPalette(){let q=$('paletteSearch').value.toLowerCase(),groups={};TYPES.filter(t=>(t[1]+' '+t[3]+' '+t[0]).toLowerCase().includes(q)).forEach(t=>(groups[t[0]]??=[]).push(t));$('palette').innerHTML=Object.entries(groups).map(([g,items])=>`<div class="palette-group"><div class="group-title">${g} · ${items.length}</div><div class="palette">${items.map(t=>`<button class="item ${tool===t[1]?'active':''}" data-type="${t[1]}" title="${t[3]}"><span class="emoji">${t[2]}</span><span><b>${t[3]}</b><small>${t[1]}</small></span></button>`).join('')}</div></div>`).join('');$('palette').querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>setTool(b.dataset.type))}
+function setTool(t){if(playing)return;tool=t;$('activeTool').textContent=t.toUpperCase();$('palette').querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('active',b.dataset.type===t));canvas.style.cursor=t==='select'?'default':'crosshair'}
+function updateCount(){$('objectCount').textContent=world.objects.length+' objects'}
+function snapshot(){return JSON.stringify({world,selected,nextId})}
+function pushHistory(){let s=snapshot();if(history[historyIndex]===s)return;history=history.slice(0,historyIndex+1);history.push(s);if(history.length>80)history.shift();historyIndex=history.length-1;updateHistoryButtons()}
+function updateHistoryButtons(){$('undoBtn').disabled=historyIndex<=0;$('redoBtn').disabled=historyIndex>=history.length-1}
+function restore(s){let d=JSON.parse(s);world=d.world;selected=d.selected;nextId=d.nextId;$('levelName').value=world.name;$('worldW').value=world.width;$('worldH').value=world.height;resizeCanvas();renderInspector();updateCount();mark()}
+function undo(){if(historyIndex>0){historyIndex--;restore(history[historyIndex])}}
+function redo(){if(historyIndex<history.length-1){historyIndex++;restore(history[historyIndex])}}
+function defaultsFor(type,x,y){let [w,h]=DEFAULT_SIZE[type]||[40,40];let o={id:uid(),type,x:snap(x),y:snap(y),w,h,color:COLORS[type]||'#907dff',visible:true,enabled:true};Object.assign(o,{
+platform:{solid:true},oneway:{solid:true},movingPlatform:{solid:true,moveX:120,moveY:0,speed:1.2,solid:true},crumble:{solid:true,delay:.45},conveyor:{solid:true,speed:2},bounce:{power:16},ice:{solid:true,friction:.05},fakePlatform:{solid:false,vanishOnTouch:true},trapdoor:{solid:true,delay:.3},
+hazard:{},movingHazard:{moveX:100,moveY:0,speed:1.5},laser:{active:true},fallingBlock:{},crusher:{moveY:130,speed:2},saw:{},fire:{},acid:{},fakeHazard:{fake:true},
+button:{label:'Button',trigger:'interact',action:'message',value:'You pressed the button.',target:0},switch:{label:'Switch',trigger:'interact',action:'toggle',target:0},lever:{label:'Lever',trigger:'interact',action:'toggle',target:0},pressure:{trigger:'touch',action:'toggle',target:0},trigger:{trigger:'enter',action:'message',value:'Triggered!',target:0,once:false},timer:{delay:2,action:'message',value:'Time is up!'},checkpoint:{},fakeCheckpoint:{fake:true},key:{},lockedDoor:{requiresKey:true},door:{open:false},portal:{destX:500,destY:300},exit:{message:'Level complete!'},sign:{text:'Do not trust the floor.'},text:{text:'Change this text',fontSize:18},cameraZone:{zoom:1.2},gravityZone:{gravity:1.8},windZone:{force:1.2},darkZone:{},background:{},decoration:{},
+enemy:{speed:1.2,range:100},chaser:{speed:1.5},npc:{text:'Hello there.'},movingSaw:{moveX:130,moveY:0,speed:1.5},
+fakeExit:{message:'Nice try.'},teleportTrap:{destX:70,destY:500},vanishingFloor:{solid:true,delay:.3},fakeSign:{text:'Jump now. Definitely.'},controlSwap:{},screenGlitch:{},fakeWin:{message:'Did you really think it was over?'},jumpscare:{message:'BOO!'}
+}[type]||{});return o}
+function addObject(type,x,y){if(type==='spawn'){world.spawn={x:snap(x),y:snap(y)};selected='spawn'}else{let o=defaultsFor(type,x,y);world.objects.push(o);selected=o.id}pushHistory();renderInspector();updateCount();draw();mark()}
+function resizeCanvas(){canvas.width=world.width;canvas.height=world.height;canvas.style.width=(world.width*zoom)+'px';canvas.style.height=(world.height*zoom)+'px';draw()}
+function worldPoint(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+function findAt(p){for(let i=world.objects.length-1;i>=0;i--){let o=world.objects[i];if(o.visible!==false&&p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h)return o}return null}
+function placeOrSelect(e){if(playing)return;let p=worldPoint(e);if(tool==='select'){let o=findAt(p);if(o){selected=o.id;drag={x:p.x,y:p.y,id:o.id,ox:o.x,oy:o.y,moved:false}}else if(Math.abs(p.x-world.spawn.x)<20&&Math.abs(p.y-world.spawn.y)<28){selected='spawn';drag={x:p.x,y:p.y,id:'spawn',ox:world.spawn.x,oy:world.spawn.y,moved:false}}else selected=null;renderInspector();draw();return}addObject(tool,p.x,p.y)}
+canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);placeOrSelect(e)});
+canvas.addEventListener('pointermove',e=>{let p=worldPoint(e);$('coords').textContent=`X ${Math.round(p.x)} · Y ${Math.round(p.y)}`;if(!drag||playing)return;let dx=p.x-drag.x,dy=p.y-drag.y;if(Math.abs(dx)+Math.abs(dy)>1)drag.moved=true;if(drag.id==='spawn'){world.spawn.x=snap(drag.ox+dx);world.spawn.y=snap(drag.oy+dy)}else{let o=world.objects.find(x=>x.id===drag.id);if(o){o.x=snap(drag.ox+dx);o.y=snap(drag.oy+dy)}}renderInspector();draw()});
+canvas.addEventListener('pointerup',()=>{if(drag?.moved){pushHistory();mark()}drag=null});
+canvas.addEventListener('contextmenu',e=>{e.preventDefault();if(playing)return;let p=worldPoint(e),o=findAt(p);selected=o?o.id:null;contextTarget=selected;renderInspector();draw();let m=$('contextMenu');m.style.display='block';m.style.left=clamp(e.clientX,5,innerWidth-205)+'px';m.style.top=clamp(e.clientY,5,innerHeight-260)+'px'});
+window.addEventListener('pointerdown',e=>{if(!e.target.closest('#contextMenu'))$('contextMenu').style.display='none'});
+$('contextMenu').addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b)return;let a=b.dataset.act;$('contextMenu').style.display='none';if(a==='edit')renderInspector();if(a==='duplicate')duplicate();if(a==='copy')copyObject();if(a==='delete')deleteSelected();if(a==='front'||a==='back'){let i=world.objects.findIndex(o=>o.id===selected);if(i>=0){let [o]=world.objects.splice(i,1);a==='front'?world.objects.push(o):world.objects.unshift(o);pushHistory();draw();mark()}}});
+function field(label,key,value,type='text',opts={}){if(type==='select')return `<div class="field"><label>${label}</label><select data-prop="${key}">${opts.options.map(([v,l])=>`<option value="${v}" ${String(value)===String(v)?'selected':''}>${l}</option>`).join('')}</select></div>`;if(type==='checkbox')return `<label class="check"><input data-prop="${key}" type="checkbox" ${value?'checked':''}> ${label}</label>`;return `<div class="field"><label>${label}</label><input data-prop="${key}" type="${type}" value="${esc(value??'')}" ${type==='number'?'step="any"':''}></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function commonInspector(o){return `<div class="pill">${LABEL[o.type]||o.type} · ID ${o.id}</div><div class="grid2">${field('X','x',o.x,'number')}${field('Y','y',o.y,'number')}${field('Width','w',o.w,'number')}${field('Height','h',o.h,'number')}</div>${field('Color','color',o.color,'color')}${field('Visible','visible',o.visible!==false,'checkbox')}${field('Enabled','enabled',o.enabled!==false,'checkbox')}`}
+function specificInspector(o){let h='';const actionOpts=[['message','Show message'],['toggle','Toggle target visibility'],['move','Move target'],['teleport','Teleport player'],['gravity','Change gravity'],['kill','Reset player'],['win','Complete level'],['fakeWin','Fake victory'],['spawnHazard','Spawn hazard']];
+if(['platform','oneway','movingPlatform','crumble','conveyor','ice','fakePlatform','trapdoor'].includes(o.type))h+=field('Solid collision','solid',o.solid!==false,'checkbox');
+if(o.type==='movingPlatform'||o.type==='movingHazard'||o.type==='crusher'||o.type==='movingSaw')h+=`<div class="grid2">${field('Move X','moveX',o.moveX||0,'number')}${field('Move Y','moveY',o.moveY||0,'number')}${field('Speed','speed',o.speed||1,'number')}</div>`;
+if(o.type==='conveyor')h+=field('Belt speed','speed',o.speed||2,'number');
+if(o.type==='bounce')h+=field('Bounce power','power',o.power||16,'number');
+if(['crumble','trapdoor','vanishingFloor'].includes(o.type))h+=field('Delay (seconds)','delay',o.delay||.4,'number');
+if(o.type==='sign'||o.type==='fakeSign'||o.type==='npc')h+=field('Message','text',o.text||'','textarea');
+if(o.type==='text')h+=field('Displayed text','text',o.text||'','textarea')+field('Font size','fontSize',o.fontSize||18,'number');
+if(o.type==='exit'||o.type==='fakeExit'||o.type==='fakeWin'||o.type==='jumpscare')h+=field('Message','message',o.message||'','textarea');
+if(['button','switch','lever','pressure','trigger','timer'].includes(o.type)){h+=field('Label','label',o.label||o.type,'text');h+=field('Activation','trigger',o.trigger||'interact','select',{options:[['interact','Press E nearby'],['touch','Touch / overlap'],['enter','Enter trigger area'],['timer','Timer'] ]});h+=field('Action','action',o.action||'message','select',{options:actionOpts});h+=field('Target object ID','target',o.target||0,'number');h+=field('Message / value','value',o.value||'','textarea');if(['move','teleport'].includes(o.action))h+=`<div class="grid2">${field('Destination X','destX',o.destX||0,'number')}${field('Destination Y','destY',o.destY||0,'number')}</div>`;if(o.action==='gravity')h+=field('Gravity multiplier','gravity',o.gravity||1,'number');}
+if(o.type==='portal'||o.type==='teleportTrap')h+=`<div class="grid2">${field('Destination X','destX',o.destX||0,'number')}${field('Destination Y','destY',o.destY||0,'number')}</div>`;
+if(o.type==='gravityZone')h+=field('Gravity multiplier','gravity',o.gravity||1.8,'number');
+if(o.type==='windZone')h+=field('Wind force','force',o.force||1.2,'number');
+if(o.type==='cameraZone')h+=field('Zoom','zoom',o.zoom||1.2,'number');
+if(o.type==='enemy'||o.type==='chaser')h+=field('Movement speed','speed',o.speed||1.2,'number')+field('Patrol range','range',o.range||100,'number');
+if(o.type==='lockedDoor')h+=field('Requires key','requiresKey',o.requiresKey!==false,'checkbox');
+if(o.type==='door')h+=field('Starts open','open',!!o.open,'checkbox');
+if(o.type==='laser')h+=field('Laser active','active',o.active!==false,'checkbox');
+if(o.type==='trigger'||o.type==='timer')h+=field('Only trigger once','once',!!o.once,'checkbox');
+return h}
+function renderInspector(){let box=$('inspector'),o=obj();if(selected==='spawn'){box.innerHTML='<span class="pill">PLAYER SPAWN</span>'+field('X','spawnX',world.spawn.x,'number')+field('Y','spawnY',world.spawn.y,'number')+'<p class="hint">Player spawn position for this level.</p>';bindInspector(null);return}if(!o){box.innerHTML='<div class="empty">Select an object on the canvas to edit it. Right-click an object for quick actions.</div>';return}box.innerHTML=commonInspector(o)+specificInspector(o)+`<div class="inspector-actions"><button id="dupIns">Duplicate</button><button class="danger" id="delIns">Delete</button></div>`;bindInspector(o);$('dupIns').onclick=duplicate;$('delIns').onclick=deleteSelected;$('selectionLabel').textContent=LABEL[o.type]||o.type}
+function bindInspector(o){$('inspector').querySelectorAll('[data-prop]').forEach(el=>el.addEventListener('change',()=>{let k=el.dataset.prop,v=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;if(o)o[k]=v;else if(k==='spawnX')world.spawn.x=v;else if(k==='spawnY')world.spawn.y=v;pushHistory();mark();draw();if(k==='action'||k==='type')renderInspector()}))}
+function deleteSelected(){if(selected==='spawn'){toast('Spawn cannot be deleted');return}if(selected==null)return;world.objects=world.objects.filter(o=>o.id!==selected);selected=null;pushHistory();renderInspector();updateCount();draw();mark()}
+function duplicate(){let o=obj();if(!o)return;let c=clone(o);c.id=uid();c.x+=24;c.y+=24;world.objects.push(c);selected=c.id;pushHistory();renderInspector();updateCount();draw();mark()}
+function copyObject(){let o=obj();if(o){clipboard=clone(o);toast('Object copied')}}
+function pasteObject(){if(!clipboard)return;let o=clone(clipboard);o.id=uid();o.x+=24;o.y+=24;world.objects.push(o);selected=o.id;pushHistory();renderInspector();updateCount();draw();mark()}
+function drawObject(o){if(o.visible===false)return;ctx.save();ctx.globalAlpha=o.type==='fakePlatform'||o.type==='fakeHazard'||o.type==='fakeExit'?.5:1;ctx.fillStyle=o.color||'#907dff';ctx.strokeStyle='#10131b';ctx.lineWidth=2;
+let x=o.x,y=o.y,w=o.w,h=o.h;
+switch(o.type){
+case'platform':case'oneway':case'movingPlatform':case'crumble':case'conveyor':case'ice':case'fakePlatform':case'trapdoor':case'vanishingFloor':ctx.fillRect(x,y,w,h);ctx.fillStyle='#ffffff30';ctx.fillRect(x,y,w,3);if(o.type==='conveyor'){ctx.fillStyle='#14202c';for(let i=8;i<w;i+=22){ctx.beginPath();ctx.moveTo(x+i,y+h/2);ctx.lineTo(x+i+9,y+h/2-4);ctx.lineTo(x+i+9,y+h/2+4);ctx.fill()}}break;
+case'hazard':case'fakeHazard':ctx.beginPath();for(let i=0;i<Math.max(1,Math.floor(w/18));i++){let xx=x+i*w/Math.max(1,Math.floor(w/18));ctx.moveTo(xx,y+h);ctx.lineTo(xx+w/Math.max(1,Math.floor(w/18))/2,y);ctx.lineTo(xx+w/Math.max(1,Math.floor(w/18)),y+h)}ctx.fill();break;
+case'saw':case'movingSaw':case'movingHazard':ctx.beginPath();ctx.arc(x+w/2,y+h/2,Math.min(w,h)/2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();break;
+case'laser':ctx.fillRect(x,y,w,h);ctx.shadowColor=o.color;ctx.shadowBlur=14;ctx.fillRect(x,y,w,h);break;
+case'fire':case'acid':ctx.fillRect(x,y,w,h);break;
+case'button':case'pressure':ctx.fillRect(x,y+h/3,w,h*2/3);ctx.beginPath();ctx.arc(x+w/2,y+h/3,w/2,Math.PI,0);ctx.fill();break;
+case'exit':case'fakeExit':case'door':case'lockedDoor':ctx.fillRect(x,y,w,h);ctx.fillStyle='#172233';ctx.fillRect(x+7,y+7,w-14,h-7);ctx.fillStyle='#fff';ctx.fillRect(x+w-14,y+h/2,3,3);break;
+case'sign':case'fakeSign':ctx.fillRect(x+w/2-3,y+h*.48,6,h*.52);ctx.fillRect(x,y,w,h*.55);ctx.fillStyle='#352817';ctx.font='bold 14px Arial';ctx.fillText('!',x+w/2-3,y+h*.4);break;
+case'checkpoint':case'fakeCheckpoint':ctx.fillRect(x+4,y+5,4,h-5);ctx.beginPath();ctx.moveTo(x+8,y+5);ctx.lineTo(x+w,y+13);ctx.lineTo(x+8,y+25);ctx.fill();break;
+case'key':ctx.beginPath();ctx.arc(x+w*.35,y+h*.35,7,0,Math.PI*2);ctx.fill();ctx.fillRect(x+w*.35,y+h*.35-2,w*.6,5);break;
+case'portal':case'teleportTrap':ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();break;
+case'text':ctx.font=`${o.fontSize||18}px Arial`;ctx.fillText(o.text||'Text',x,y+h);break;
+case'enemy':case'chaser':case'npc':ctx.fillRect(x+4,y+8,w-8,h-8);ctx.beginPath();ctx.arc(x+w/2,y+8,8,Math.PI,0);ctx.fill();break;
+case'background':case'decoration':ctx.globalAlpha=.65;ctx.fillRect(x,y,w,h);break;
+default:ctx.fillRect(x,y,w,h);ctx.fillStyle='#fff';ctx.font='bold 13px Arial';ctx.fillText((LABEL[o.type]||o.type).slice(0,2).toUpperCase(),x+4,y+Math.min(h-4,16));
+}
+if(!playing&&o.id===selected){ctx.globalAlpha=1;ctx.strokeStyle='#fff';ctx.setLineDash([5,4]);ctx.strokeRect(x-3,y-3,w+6,h+6);ctx.setLineDash([])}
+ctx.restore()}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle=world.settings.background||'#141b29';ctx.fillRect(0,0,canvas.width,canvas.height);if($('gridToggle').checked&&!playing){let g=Number($('gridSize').value)||20;ctx.strokeStyle='#ffffff0b';ctx.lineWidth=1;for(let x=0;x<world.width;x+=g){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,world.height);ctx.stroke()}for(let y=0;y<world.height;y+=g){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(world.width,y);ctx.stroke()}}
+ctx.fillStyle='#283348';ctx.fillRect(0,world.height-16,world.width,16);world.objects.forEach(drawObject);
+if(!playing){ctx.fillStyle='#907dff';ctx.beginPath();ctx.moveTo(world.spawn.x,world.spawn.y);ctx.lineTo(world.spawn.x-9,world.spawn.y-15);ctx.lineTo(world.spawn.x+9,world.spawn.y-15);ctx.fill();ctx.fillStyle='#cfc8ff';ctx.font='11px Arial';ctx.fillText('SPAWN',world.spawn.x-19,world.spawn.y-20)}
+else{ctx.fillStyle='#f2f4ff';ctx.fillRect(player.x,player.y,player.w,player.h);ctx.fillStyle='#151a25';ctx.fillRect(player.x+16,player.y+9,4,4);if(near){ctx.fillStyle='#fff';ctx.font='12px Arial';ctx.fillText('E  INTERACT',player.x-10,player.y-12)}}}
+function showMessage(title,msg){$('modalTitle').textContent=title;$('modalBody').textContent=msg;$('modalExtra').innerHTML='';$('modal').style.display='flex'}
+$('modalOk').onclick=()=>{$('modal').style.display='none'};$('modalCancel').onclick=()=>$('modal').style.display='none';
+function action(o){doRule('button',o);switch(o.action){case'message':showMessage(o.label||'Message',o.value||'Triggered.');break;case'toggle':{let t=world.objects.find(x=>x.id===Number(o.target));if(t)t.visible=t.visible===false;else toast('Target ID not found');break}case'move':{let t=world.objects.find(x=>x.id===Number(o.target));if(t){t.x=Number(o.destX)||0;t.y=Number(o.destY)||0}else toast('Target ID not found');break}case'teleport':player.x=Number(o.destX)||0;player.y=Number(o.destY)||0;player.vx=player.vy=0;break;case'gravity':player.gravity=Number(o.gravity)||1;break;case'kill':resetPlayer();break;case'win':showMessage('Level complete',o.value||'You escaped.');break;case'fakeWin':showMessage('YOU THOUGHT',o.value||'Did you really think it was over?');break;case'spawnHazard':world.objects.push(defaultsFor('hazard',player.x+30,player.y+25));break}draw()}
+function resetPlayer(){player.x=world.spawn.x;player.y=world.spawn.y-player.h;player.vx=player.vy=0;player.gravity=1}
+function startPlay(){playing=true;player={x:world.spawn.x,y:world.spawn.y-36,w:26,h:36,vx:0,vy:0,onGround:false,gravity:1,checkpoint:clone(world.spawn),keys:0,platformCooldown:{}};near=null;$('mode').textContent='PLAYTEST';$('playBtn').textContent='■ Stop';$('playBtn').classList.remove('primary');$('inspector').innerHTML='<div class="empty">Playtest active.<br>Move: A/D or arrows<br>Jump: Space / W / ↑<br>Interact: E<br>Stop: Esc</div>';$('palette').style.opacity='.45';last=performance.now();cancelAnimationFrame(raf);loop(last)}
+function stopPlay(){playing=false;cancelAnimationFrame(raf);$('mode').textContent='EDITOR';$('playBtn').textContent='▶ Playtest';$('playBtn').classList.add('primary');$('palette').style.opacity='1';near=null;renderInspector();draw()}
+function interact(){if(!near)return;let o=near;if(o.type==='sign'||o.type==='fakeSign'||o.type==='npc')showMessage(o.type==='fakeSign'?'The sign is lying': 'Message',o.text||'');else if(['button','switch','lever','pressure','trigger','timer'].includes(o.type))action(o)}
+function doRule(eventName,subject){for(let r of world.rules||[]){if(r.event!==eventName||r.used&&r.once)continue;if(r.subject&&r.subject!=='any'&&Number(r.subject)!==subject.id)continue;let target=world.objects.find(o=>o.id===Number(r.target));if(r.action==='hide'&&target)target.visible=false;if(r.action==='show'&&target)target.visible=true;if(r.action==='move'&&target){target.x=Number(r.x)||0;target.y=Number(r.y)||0}if(r.action==='message')showMessage('Event',r.value||'Event triggered');if(r.action==='teleport'){player.x=Number(r.x)||0;player.y=Number(r.y)||0}if(r.action==='gravity')player.gravity=Number(r.value)||1;r.used=true}}
+function physics(now){let dt=Math.min((now-last)/16.67,2);last=now;for(let m of world.objects){if(['movingPlatform','movingHazard','movingSaw','crusher'].includes(m.type)&&m.visible!==false){if(m._originX===undefined){m._originX=m.x;m._originY=m.y}let phase=now/1000*(Number(m.speed)||1);m.x=m._originX+Math.sin(phase)*(Number(m.moveX)||0);m.y=m._originY+Math.sin(phase)*(Number(m.moveY)||0)}}let left=keys.a||keys.arrowleft,right=keys.d||keys.arrowright,jump=keys[' ']||keys.w||keys.arrowup;let controlSwap=world.objects.some(o=>o.type==='controlSwap'&&hit(player,o));if(controlSwap)[left,right]=[right,left];
+player.vx=left?-world.settings.playerSpeed:right?world.settings.playerSpeed:0;player.x=clamp(player.x+player.vx*dt,0,world.width-player.w);if(jump&&player.onGround&&!usedKeys.jump){player.vy=-world.settings.jumpPower;player.onGround=false}usedKeys.jump=!!jump;
+let prev={x:player.x,y:player.y};let grav=world.settings.gravity*player.gravity;for(let z of world.objects){if(z.visible!==false&&z.type==='gravityZone'&&hit(player,z))grav=world.settings.gravity*(z.gravity||1)}player.vy+=grav*dt;player.y+=player.vy*dt;player.onGround=false;
+for(let o of world.objects){if(o.visible===false||o.enabled===false)continue;if(['platform','oneway','movingPlatform','crumble','conveyor','ice','trapdoor','vanishingFloor','wall','fakePlatform','bounce'].includes(o.type)&&o.solid!==false){if(hit(player,o)&&prev.y+player.h<=o.y+10&&player.vy>=0){if(o.type==='fakePlatform'){if(o.vanishOnTouch!==false)o.visible=false;continue}player.y=o.y-player.h;player.vy=0;player.onGround=true;if(o.type==='bounce')player.vy=-Number(o.power||16);if(o.type==='conveyor')player.x+=Number(o.speed||2)*dt;if(o.type==='crumble'||o.type==='trapdoor'||o.type==='vanishingFloor'){o._timer=(o._timer||0)+dt/60;if(o._timer>(o.delay||.4))o.visible=false}}}}
+for(let o of world.objects){if(o.visible===false||o.enabled===false)continue;if(!hit(player,o))continue;
+if(['hazard','movingHazard','saw','movingSaw','fire','acid','laser','crusher','fallingBlock','enemy','chaser'].includes(o.type))resetPlayer();
+if(o.type==='checkpoint'&&!o._saved){player.checkpoint={x:o.x,y:o.y};o._saved=true;toast('Checkpoint reached')}
+if(o.type==='fakeCheckpoint')showMessage('Checkpoint','Checkpoint saved! (Probably not.)');
+if(o.type==='key'){player.keys++;o.visible=false;toast('Key collected')}
+if(o.type==='lockedDoor'&&player.keys>0){player.keys--;o.visible=false}else if(o.type==='lockedDoor')toast('Locked. Find a key.');
+if(o.type==='exit')showMessage('Level complete',o.message||'You escaped.');
+if(o.type==='fakeExit'||o.type==='fakeWin')showMessage('YOU THOUGHT',o.message||'Nice try.');
+if(o.type==='portal'||o.type==='teleportTrap'){player.x=Number(o.destX)||0;player.y=Number(o.destY)||0}
+if(o.type==='button'&&o.trigger==='touch'&&!o._pressed){action(o);o._pressed=true}
+if(o.type==='pressure'&&!o._pressed){action(o);o._pressed=true}
+if(o.type==='trigger'&&!o._entered){action(o);o._entered=true;doRule('enter',o)}
+if(o.type==='jumpscare'&&!o._shown){showMessage('SURPRISE',o.message||'BOO!');o._shown=true}
+if(o.type==='fakePlatform'||o.type==='fakeHazard'){}
+}
+for(let o of world.objects){if(!hit(player,o)){o._pressed=false;o._entered=false}}
+near=null;for(let o of world.objects){if(o.visible===false)continue;if(['sign','fakeSign','npc','button','switch','lever'].includes(o.type)&&Math.abs(player.x+player.w/2-(o.x+o.w/2))<65&&Math.abs(player.y+player.h/2-(o.y+o.h/2))<65)near=o}
+for(let o of world.objects){if(o.type==='windZone'&&hit(player,o))player.vx+=Number(o.force||1)*.15}
+if(player.y>world.height+100)resetPlayer();draw();raf=requestAnimationFrame(loop)}
+function loop(t){if(!playing)return;physics(t)}
+function applyZoom(){canvas.style.width=(world.width*zoom)+'px';canvas.style.height=(world.height*zoom)+'px';$('zoomText').textContent=Math.round(zoom*100)+'%'}
+$('zoomIn').onclick=()=>{zoom=clamp(zoom+.1,.3,1.5);applyZoom()};$('zoomOut').onclick=()=>{zoom=clamp(zoom-.1,.3,1.5);applyZoom()};$('fitBtn').onclick=()=>{let w=$('canvasWrap');zoom=Math.min((w.clientWidth-50)/world.width,(w.clientHeight-50)/world.height,1);applyZoom()};
+$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;
+$('playBtn').onclick=()=>playing?stopPlay():startPlay();
+$('deleteBtn')?.addEventListener('click',deleteSelected);
+$('gridToggle').onchange=draw;$('gridSize').onchange=draw;
+$('paletteSearch').oninput=drawPalette;
+$('worldW').onchange=$('worldH').onchange=()=>{world.width=clamp(Number($('worldW').value)||1200,640,4000);world.height=clamp(Number($('worldH').value)||640,360,2000);resizeCanvas();pushHistory();mark()};
+$('levelName').onchange=()=>{world.name=$('levelName').value;pushHistory();mark()};
+function exportProject(){let data={format:'YOU_THOUGHT_WORKSHOP',version:2,world};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(world.name||'level').replace(/[^a-z0-9-_]/gi,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('saveState').textContent='Exported';toast('Project exported')}
+$('saveBtn').onclick=exportProject;$('exportCode').onclick=exportProject;$('loadBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),w=d.world||d;if(!Array.isArray(w.objects))throw Error();world=w;world.rules??=[];world.settings??={gravity:.55,playerSpeed:3.7,jumpPower:11,background:'#141b29'};nextId=Math.max(1,...world.objects.map(o=>Number(o.id)||0))+1;selected=null;$('levelName').value=world.name;$('worldW').value=world.width;$('worldH').value=world.height;resizeCanvas();renderInspector();updateCount();pushHistory();toast('Project loaded')}catch{showMessage('Load failed','This does not appear to be a valid Workshop project.')}e.target.value=''};
+$('newBtn').onclick=()=>{if(!confirm('Create a new level? Export your current work first if you need it.'))return;world={width:1200,height:640,name:'Untitled Level',spawn:{x:70,y:540},objects:[],rules:[],settings:{gravity:.55,playerSpeed:3.7,jumpPower:11,background:'#141b29'}};selected=null;nextId=1;$('levelName').value=world.name;$('worldW').value=1200;$('worldH').value=640;resizeCanvas();renderInspector();updateCount();pushHistory();mark()};
+function addRule(){let r={id:uid(),event:'enter',subject:'any',action:'hide',target:0,x:0,y:0,value:'Triggered',once:true};world.rules.push(r);renderRules();pushHistory();mark()}
+function renderRules(){$('rulesList').innerHTML=(world.rules||[]).map((r,i)=>`<div class="event-row"><strong>WHEN <select data-rule="${i}" data-k="event"><option value="enter" ${r.event==='enter'?'selected':''}>object entered</option><option value="button" ${r.event==='button'?'selected':''}>button activated</option></select></strong><div class="field"><label>Object ID (any = all)</label><input data-rule="${i}" data-k="subject" value="${esc(r.subject??'any')}"></div><div class="field"><label>Then action</label><select data-rule="${i}" data-k="action">${[['hide','Hide target'],['show','Show target'],['move','Move target'],['teleport','Teleport player'],['gravity','Change gravity'],['message','Show message']].map(([v,l])=>`<option value="${v}" ${r.action===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="field"><label>Target ID</label><input data-rule="${i}" data-k="target" type="number" value="${r.target||0}"></div><div class="grid2"><div class="field"><label>X / value</label><input data-rule="${i}" data-k="x" value="${esc(r.x??0)}"></div><div class="field"><label>Y</label><input data-rule="${i}" data-k="y" value="${esc(r.y??0)}"></div></div><div class="field"><label>Message / gravity value</label><input data-rule="${i}" data-k="value" value="${esc(r.value||'')}"></div><label class="check"><input type="checkbox" data-rule="${i}" data-k="once" ${r.once?'checked':''}> Run once</label><button data-remove-rule="${i}" class="danger">Remove rule</button></div>`).join('');$('rulesList').querySelectorAll('[data-rule]').forEach(el=>el.onchange=()=>{let r=world.rules[Number(el.dataset.rule)],k=el.dataset.k;r[k]=el.type==='checkbox'?el.checked:el.type==='number'?Number(el.value):el.value;pushHistory();mark()});$('rulesList').querySelectorAll('[data-remove-rule]').forEach(b=>b.onclick=()=>{world.rules.splice(Number(b.dataset.removeRule),1);renderRules();pushHistory();mark()})}
+$('addRule').onclick=addRule;
+window.addEventListener('keydown',e=>{if(e.target&&(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable))return;let k=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)&&playing)e.preventDefault();if(playing){keys[k]=true;if(k==='e')interact();if(k==='escape')stopPlay();return}if(ctrl&&k==='z'){e.preventDefault();undo();return}if(ctrl&&(k==='y'||(e.shiftKey&&k==='z'))){e.preventDefault();redo();return}if(ctrl&&k==='s'){e.preventDefault();exportProject();return}if(ctrl&&k==='d'){e.preventDefault();duplicate();return}if(ctrl&&k==='c'){copyObject();return}if(ctrl&&k==='v'){pasteObject();return}if(k==='delete'||k==='backspace'){deleteSelected();return}if(k==='escape'){$('contextMenu').style.display='none';setTool('select');return}if(k==='f5'){e.preventDefault();startPlay();return}if(k==='v')setTool('select');if(k==='p')setTool('platform');if(k==='h')setTool('hazard');if(k==='s'&&!ctrl)setTool('sign');if(k==='b')setTool('button');if(k==='e')setTool('exit');if(selected&&['arrowup','arrowdown','arrowleft','arrowright'].includes(k)){let o=obj();let step=e.shiftKey?10:1;if(o){o.x+=k==='arrowleft'?-step:k==='arrowright'?step:0;o.y+=k==='arrowup'?-step:k==='arrowdown'?step:0;renderInspector();draw();pushHistory();mark()}}});
+window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+function init(){let base=[['platform',0,600,1200,40],['platform',210,500,150,20],['platform',440,410,150,20],['hazard',640,580,140,20],['exit',1080,525,48,75],['sign',90,555,38,46],['movingPlatform',720,420,110,18],['fakePlatform',900,490,110,18],['button',390,565,38,25]];base.forEach(([t,x,y,w,h])=>{let o=defaultsFor(t,x,y);o.w=w;o.h=h;if(t==='sign')o.text='Welcome. The platforms are perfectly safe. Probably.';if(t==='button'){o.label='Press me';o.action='message';o.value='That was probably a mistake.'}world.objects.push(o)});nextId=Math.max(...world.objects.map(o=>o.id))+1;$('worldW').value=world.width;$('worldH').value=world.height;drawPalette();renderInspector();renderRules();updateCount();resizeCanvas();pushHistory();$('saveState').textContent='Ready'}
+
+// ── WORKSHOP PLUS: additive quality-of-life features ─────────────────────
+const enhancementStyle=document.createElement('style');
+enhancementStyle.textContent='';
+document.head.insertAdjacentHTML('beforeend',`<style>
+.enhance-card .field{margin:7px 0}.enhance-card .field label{font-size:10px}
+.tree-empty{padding:9px;color:#91a0b8;font-size:11px;background:#0e1725;border-radius:7px}
+</style>`);
+
+// Add an object hierarchy and world tuning without replacing existing tools.
+const treeCard=document.createElement('section');
+treeCard.className='enhance-card';
+treeCard.innerHTML=`<h3>Scene hierarchy</h3>
+<input class="search" id="treeSearch" placeholder="Filter placed objects..." style="margin:0">
+<div class="object-tree" id="objectTree"></div>
+<div class="enhance-row"><button id="treeDuplicate">Duplicate</button><button id="treeDelete" class="danger">Delete</button></div>`;
+$('palette').parentNode.insertBefore(treeCard,$('palette').nextSibling);
+
+const tuneCard=document.createElement('section');
+tuneCard.className='enhance-card';
+tuneCard.innerHTML=`<h3>Player & world tuning</h3>
+<div class="field"><label>Gravity <b id="gravityReadout"></b></label><input id="gravityTune" type="range" min="0.1" max="1.5" step="0.05"></div>
+<div class="field"><label>Player speed <b id="speedReadout"></b></label><input id="speedTune" type="range" min="1" max="9" step="0.1"></div>
+<div class="field"><label>Jump power <b id="jumpReadout"></b></label><input id="jumpTune" type="range" min="5" max="20" step="0.5"></div>
+<div class="field"><label>World background</label><input id="backgroundTune" type="color" style="height:34px;padding:3px"></div>
+<p class="tiny muted">Changes apply to the current project and are included in exports.</p>`;
+$('palette').parentNode.insertBefore(tuneCard,treeCard.nextSibling);
+
+const projectCard=document.createElement('section');
+projectCard.className='enhance-card';
+projectCard.innerHTML=`<h3>Workshop utilities</h3>
+<div class="enhance-row"><button id="exportPng">Export canvas PNG</button></div>
+<div class="enhance-row"><button id="centerSelection">Center selection</button><button id="snapSelection">Snap selection</button></div>
+<div class="enhance-row"><button id="selectAllObjects">Select first object</button><button id="helpShortcuts">Shortcuts</button></div>
+<label class="check"><input type="checkbox" id="autosaveToggle" checked> Autosave in this browser</label>
+<div class="tiny muted" id="autosaveStatus">Autosave is enabled.</div>`;
+$('inspector').parentNode.appendChild(projectCard);
+
+function refreshObjectTree(){
+  const host=$('objectTree');if(!host)return;
+  const q=($('treeSearch')?.value||'').toLowerCase();
+  const rows=world.objects.filter(o=>(LABEL[o.type]+' '+o.type+' '+o.id).toLowerCase().includes(q));
+  host.innerHTML=rows.length?rows.map(o=>`<button class="tree-item ${selected===o.id?'selected':''}" data-tree-id="${o.id}">
+    <span class="tree-dot" style="background:${esc(o.color||'#907dff')}"></span>
+    <span class="tree-name">${esc(LABEL[o.type]||o.type)}</span><span class="tree-id">#${o.id}</span>
+    <span class="tree-id">${o.visible===false?'◌':'●'}</span></button>`).join(''):'<div class="tree-empty">No matching objects. Place an item from the library.</div>';
+  host.querySelectorAll('[data-tree-id]').forEach(b=>b.onclick=()=>{
+    selected=Number(b.dataset.treeId);renderInspector();draw();refreshObjectTree();
+    const o=obj();if(o){$('coords').textContent=`Selected · X ${Math.round(o.x)} · Y ${Math.round(o.y)}`}
+  });
+}
+const originalRenderInspector=renderInspector;
+renderInspector=function(){originalRenderInspector();refreshObjectTree()};
+$('treeSearch').addEventListener('input',refreshObjectTree);
+$('treeDuplicate').onclick=duplicate;
+$('treeDelete').onclick=deleteSelected;
+
+function syncTuning(){
+  $('gravityTune').value=world.settings.gravity??.55;
+  $('speedTune').value=world.settings.playerSpeed??3.7;
+  $('jumpTune').value=world.settings.jumpPower??11;
+  $('backgroundTune').value=world.settings.background||'#141b29';
+  $('gravityReadout').textContent=Number($('gravityTune').value).toFixed(2);
+  $('speedReadout').textContent=Number($('speedTune').value).toFixed(1);
+  $('jumpReadout').textContent=Number($('jumpTune').value).toFixed(1);
+}
+function tune(key,value){world.settings[key]=value;draw();mark();pushHistory()}
+$('gravityTune').oninput=e=>{$('gravityReadout').textContent=Number(e.target.value).toFixed(2);tune('gravity',Number(e.target.value))};
+$('speedTune').oninput=e=>{$('speedReadout').textContent=Number(e.target.value).toFixed(1);tune('playerSpeed',Number(e.target.value))};
+$('jumpTune').oninput=e=>{$('jumpReadout').textContent=Number(e.target.value).toFixed(1);tune('jumpPower',Number(e.target.value))};
+$('backgroundTune').oninput=e=>tune('background',e.target.value);
+
+$('exportPng').onclick=()=>{
+  try{const a=document.createElement('a');a.download=(world.name||'level').replace(/[^a-z0-9-_]/gi,'_')+'.png';a.href=canvas.toDataURL('image/png');a.click();toast('Canvas image exported')}
+  catch(err){showMessage('PNG export failed','The browser could not export this canvas.')}
+};
+$('centerSelection').onclick=()=>{
+  const o=obj();if(!o){toast('Select an object first');return}
+  const wrap=$('canvasWrap'),r=canvas.getBoundingClientRect(),scale=zoom;
+  wrap.scrollLeft=Math.max(0,(o.x+o.w/2)*scale-wrap.clientWidth/2);
+  wrap.scrollTop=Math.max(0,(o.y+o.h/2)*scale-wrap.clientHeight/2);
+  draw();
+};
+$('snapSelection').onclick=()=>{
+  const o=obj();if(!o){toast('Select an object first');return}
+  o.x=snap(o.x);o.y=snap(o.y);o.w=Math.max(1,snap(o.w));o.h=Math.max(1,snap(o.h));
+  renderInspector();draw();pushHistory();mark();toast('Object snapped to grid');
+};
+$('selectAllObjects').onclick=()=>{
+  if(!world.objects.length){toast('There are no objects yet');return}
+  selected=world.objects[0].id;renderInspector();draw();refreshObjectTree();
+  toast('Selected first object. Use the scene hierarchy to choose others.');
+};
+$('helpShortcuts').onclick=()=>{
+  $('modalTitle').textContent='Keyboard shortcuts';
+  $('modalBody').textContent='';
+  $('modalExtra').innerHTML=`<div class="shortcut-grid">
+  <span>Select tool</span><kbd>V</kbd><span>Place platform / hazard / sign / button / exit</span><kbd>P / H / S / B / E</kbd>
+  <span>Delete selected</span><kbd>Delete</kbd><span>Duplicate / copy / paste</span><kbd>Ctrl+D / C / V</kbd>
+  <span>Undo / redo</span><kbd>Ctrl+Z / Ctrl+Y</kbd><span>Save project JSON</span><kbd>Ctrl+S</kbd>
+  <span>Playtest / stop</span><kbd>F5 / Esc</kbd><span>Move selection by 1 / 10 px</span><kbd>Arrow / Shift+Arrow</kbd>
+  <span>Interact in playtest</span><kbd>E</kbd><span>Jump</span><kbd>Space / W / ↑</kbd></div>`;
+  $('modal').style.display='flex';
+};
+
+const AUTOSAVE_KEY='youThoughtWorkshop_autosave_v2';
+let autosaveBusy=false;
+function saveAutosave(){
+  if(autosaveBusy||!$('autosaveToggle')?.checked)return;
+  autosaveBusy=true;
+  try{
+    localStorage.setItem(AUTOSAVE_KEY,JSON.stringify({savedAt:Date.now(),world,nextId}));
+    $('autosaveStatus').textContent='Autosaved locally · '+new Date().toLocaleTimeString();
+  }catch(e){$('autosaveStatus').textContent='Browser storage unavailable.'}
+  autosaveBusy=false;
+}
+$('autosaveToggle').onchange=()=>{if($('autosaveToggle').checked){saveAutosave();toast('Browser autosave enabled')}else{$('autosaveStatus').textContent='Browser autosave is off.'}};
+const priorMark=mark;
+mark=function(){priorMark();if($('autosaveStatus'))$('autosaveStatus').textContent='Changes pending autosave…'};
+setInterval(saveAutosave,5000);
+window.addEventListener('beforeunload',saveAutosave);
+
+function offerRecovery(){
+  try{
+    const raw=localStorage.getItem(AUTOSAVE_KEY);if(!raw)return;
+    const saved=JSON.parse(raw);
+    if(!saved.world||!Array.isArray(saved.world.objects))return;
+    const stamp=new Date(saved.savedAt||0).toLocaleString();
+    if(confirm('A browser autosave was found ('+stamp+'). Restore it?')){
+      world=saved.world;nextId=saved.nextId||1;selected=null;
+      $('levelName').value=world.name||'Recovered Level';$('worldW').value=world.width;$('worldH').value=world.height;
+      resizeCanvas();renderInspector();renderRules();updateCount();pushHistory();toast('Autosave restored');
+    }
+  }catch(e){}
+}
+syncTuning();
+refreshObjectTree();
+// ── End Workshop Plus ─────────────────────────────────────────────────────
+
+init();
+syncTuning();refreshObjectTree();offerRecovery();
+})();
+</script></body></html>
