@@ -1,0 +1,20 @@
+{
+  "name": "the-things-you-remember",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "node server.js",
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=dist/game.js",
+    "test": "node test/play.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "playwright": "^1"
+  }
+}

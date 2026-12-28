@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Things You Remember</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink: #d8d2c4; --dim: #8b857a; --red: #8c2f27; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: var(--ink); font: 16px/1.5 Georgia, 'Times New Roman', serif; }
+  canvas { display: block; }
+  #vignette, #grain { position: fixed; inset: 0; pointer-events: none; }
+  #vignette { background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75) 100%); }
+  #grain { inset: -100px; width: calc(100% + 200px); height: calc(100% + 200px); opacity: .07; animation: grain .5s steps(5) infinite; }
+  @keyframes grain { 0% { transform: translate(0,0) } 20% { transform: translate(-40px,25px) } 40% { transform: translate(30px,-50px) } 60% { transform: translate(-60px,-20px) } 80% { transform: translate(45px,40px) } }
+  #ui .hud { position: fixed; inset: 0; pointer-events: none; display: none; text-shadow: 0 0 6px #000; }
+  .cross { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 2px; background: rgba(230,225,210,.45); }
+  .cross.hot { width: 10px; height: 10px; margin: -5px; border-radius: 5px; background: transparent; border: 1px solid #eee; }
+  .prompt { position: absolute; top: calc(50% + 24px); width: 100%; text-align: center; letter-spacing: .06em; }
+  .subs { position: absolute; bottom: 9%; left: 10%; right: 10%; text-align: center; font-size: 19px; font-style: italic; opacity: 0; transition: opacity .5s; }
+  .toast { position: absolute; right: 24px; bottom: 24px; color: var(--dim); opacity: 0; transition: opacity .5s; }
+  .objective { position: absolute; left: 24px; top: 20px; max-width: 420px; color: var(--ink); opacity: 0; transition: opacity 1s; }
+  .saveicon { position: absolute; right: 24px; top: 20px; color: var(--dim); font-size: 13px; opacity: 0; transition: opacity .4s; }
+  .lockhint { position: absolute; left: 24px; bottom: 24px; color: var(--dim); }
+  .show { opacity: 1 !important; }
+  .card { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity 1.2s; text-shadow: 0 0 14px #000; }
+  .card h2 { margin: 6px; font-weight: normal; letter-spacing: .3em; font-size: 34px; text-align: center; }
+  .card small { letter-spacing: .5em; color: var(--dim); }
+  .fader { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .5s; }
+  .fader.on { opacity: 1; }
+  .panel { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(2,2,3,.82); }
+  .box { max-width: min(680px, 92vw); max-height: 92vh; overflow: auto; padding: 24px 30px; }
+  .menu .box { margin-right: auto; margin-left: 7vw; }
+  .panel.menu { background: linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.35)); }
+  .panel.ending, .panel.gone { background: #000; }
+  .panel.inspect { background: transparent; align-items: flex-end; pointer-events: none; }
+  .panel.inspect .box { pointer-events: auto; text-align: center; background: rgba(0,0,0,.8); margin-bottom: 3vh; padding: 10px 24px; }
+  h1 { font-weight: normal; font-size: clamp(28px, 5vw, 46px); letter-spacing: .12em; margin: 0 0 4px; }
+  h2 { font-weight: normal; letter-spacing: .25em; }
+  h3, h4 { font-weight: normal; letter-spacing: .12em; margin: 6px 0 12px; }
+  h4 { color: var(--dim); margin-top: 18px; }
+  .hint { color: var(--dim); font-size: 14px; }
+  button { font: inherit; color: var(--ink); background: rgba(255,255,255,.04); border: 1px solid #3c3832; padding: 6px 14px; cursor: pointer; }
+  button:hover, button:focus-visible { border-color: var(--ink); background: rgba(255,255,255,.1); outline: none; }
+  button:disabled { opacity: .3; cursor: default; }
+  button.sel { border-color: var(--ink); }
+  button.danger { border-color: var(--red); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+  .inspect .row { justify-content: center; }
+  .col { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; align-items: flex-start; }
+  .col button { min-width: 220px; text-align: left; letter-spacing: .08em; }
+  .paper { white-space: pre-wrap; background: #d9d2bf; color: #22201c; padding: 28px 32px; box-shadow: 0 8px 40px #000; }
+  .paper.dark { background: none; color: var(--ink); box-shadow: none; padding: 0; }
+  .screen { font-family: ui-monospace, monospace; font-size: 14px; background: #0c1822; border: 1px solid #2d4b66; padding: 14px; width: min(560px, 84vw); min-height: 260px; }
+  .screen input, .screen button { font-family: inherit; }
+  input, select { font: inherit; background: #111; color: var(--ink); border: 1px solid #3c3832; padding: 4px 8px; }
+  details { margin: 4px 0; } summary { cursor: pointer; } details p, pre { white-space: pre-wrap; color: #bdb7a9; margin: 6px 0 10px 16px; }
+  .notebook .box { width: min(680px, 94vw); height: 86vh; background: #0d0c0a; border: 1px solid #2c2822; }
+  .settings label { display: flex; justify-content: space-between; gap: 30px; align-items: center; margin: 8px 0; min-width: min(360px, 80vw); }
+  .digits { font-size: 54px; text-align: center; letter-spacing: .1em; }
+  .endtext { white-space: pre-wrap; max-width: 560px; font-size: 18px; margin: 18px 0; }
+</style>
+</head>
+<body>
+  <div id="vignette"></div>
+  <canvas id="grain" width="512" height="512"></canvas>
+  <div id="ui"></div>
+  <script>
+    (function () {
+      var g = document.getElementById('grain').getContext('2d'), d = g.createImageData(512, 512);
+      for (var i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 255; }
+      g.putImageData(d, 0, 0);
+    })();
+  </script>
+  <script src="dist/game.js"></script>
+</body>
+</html>
